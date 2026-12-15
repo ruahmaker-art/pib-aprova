@@ -1124,6 +1124,18 @@ html:has(body.pbck-body),body.pbck-body{margin:0;background:#0b0b0c!important;mi
 .vp-q{margin:16px 0 10px}.vp-q>div{display:flex;gap:6px;margin-top:8px}.vp-q button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;background:#0b0b0c;color:#fff}.vp-q button.on{background:#ecf35a;color:#16181d}
 #pbck #vpObs{width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px;font:inherit;background:#0b0b0c;color:#fff;min-height:64px}
 .vp-send{width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:800;background:#ff6a1f;color:#fff;margin-top:10px}.vp-note{opacity:.6;font-size:12.5px;text-align:center}
+.pa-q{flex:1;min-width:220px;max-width:420px;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;background:#fff}
+.pa-n{color:var(--mut,#6b6f7b);font-size:13px;font-weight:600}
+.pa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.pa-c{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(20,20,40,.06);display:flex;flex-direction:column;gap:12px;animation:pbIn .35s both;animation-delay:calc(var(--j)*30ms)}
+.pa-top{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.pa-av{width:48px;height:48px;border-radius:15px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.pa-tx{display:flex;flex-direction:column;min-width:0;flex:1}.pa-tx b{font-size:16px;line-height:1.2}.pa-tx small{color:var(--mut,#6b6f7b);font-size:13px;margin-top:2px}
+.pa-ed{font-size:12px;font-weight:700;color:var(--mut,#6b6f7b);opacity:0;transition:.2s}.pa-c:hover .pa-ed{opacity:1}
+.pa-inf{display:flex;flex-direction:column;gap:4px;font-size:14px}.pa-vz{color:var(--mut,#9a9daa)}.pa-obs{color:var(--mut,#6b6f7b);font-size:13px}
+.pa-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pa-bt .btn{height:36px;padding:0 14px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.pa-bt .pa-wa{background:#22c55e;color:#fff}
+@keyframes pbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -1422,7 +1434,7 @@ let WEEK=[],semOff=0;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).pad
 const BOOK=[{dia:1,h:2,l:2,c:"Ensaio Relíquias",cor:"#ffc83d"},{dia:2,h:1,l:3,c:"TalkCast Concept",cor:"#2541d4"},{dia:3,h:4,l:2,c:"Ensaio família",cor:"#ff7a1a"},{dia:5,h:0,l:8,c:"Diária · editorial",cor:"#1fb45a"}];
 const HRS=["8h","10h","12h","14h","16h","18h","20h"],DIAS=["Seg 7","Ter 8","Qua 9","Qui 10","Sex 11","Sáb 12"];
 let mode="equipe",view="quadro",cview="aprovar",aberto=null;
-const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Ministérios"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
+const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Ministérios"],["pastores","Pastores"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
 const CT=[["aprovar","Aprovar"],["aprovados","Aprovados"],["pedir","Pedir"],["agenda","Studio"]];
 
 function tabs(){$("#tabs").innerHTML=mode=="equipe"?ET.map(([k,l])=>`<a href="#${k}" class="${k==view?"on":""}">${l}</a>`).join(""):"";$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente")}
@@ -2168,7 +2180,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos}[view]||Quadro)()}
+function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos,pastores:Pastores}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -2183,7 +2195,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15c";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -4112,8 +4124,8 @@ function pbDedupe(){const vis={};for(let k=CULTOS.length-1;k>=0;k--){const c=CUL
   const tira=n(c)>n(o)||(n(c)==n(o)&&c.id<o.id)?o:c;const i=CULTOS.indexOf(tira);CULTOS.splice(i,1);const e=EV.findIndex(v=>v.culto==tira.id);if(e>=0)EV.splice(e,1);return pbDedupe()}vis[key]=k}
  const g={};for(let k=EV.length-1;k>=0;k--){const v=EV[k];if(!v.gid)continue;if(g[v.gid])EV.splice(k,1);else g[v.gid]=1}}
 let agSyncT=0;
-async function agendaGoogle(force){if(typeof pronto=="undefined"||!pronto||TOKC)return;if(!force&&Date.now()-agSyncT<20*60e3)return;agSyncT=Date.now();
- try{const {data:txt,error}=await sb.rpc("agenda_ics",{});if(error||!txt)return;
+let agAviso=0;async function agendaGoogle(force){if(TOKC)return;if(typeof pronto=="undefined"||!pronto){if(force)setTimeout(()=>agendaGoogle(true),4000);return}if(!force&&Date.now()-agSyncT<20*60e3)return;agSyncT=Date.now();
+ try{const {data:txt,error}=await sb.rpc("agenda_ics",{});if(error||!txt)return;if(!/SUMMARY:(?!Busy\r?$)/m.test(txt)){if(!agAviso++)toast("A agenda do Google está compartilhada só como \"ocupado\". Falta trocar o link da agenda.");return}
   const de=Date.now()-40*864e5,ate=Date.now()+150*864e5,oc=["taironi","tairone","conversa pastoral","café pastoral","jantar"];
   const evs=pbParseICS(txt,de,ate).filter(e=>!/^(busy|ocupado|\(sem título\))$/i.test(e.titulo.trim())&&!oc.some(w=>e.titulo.toLowerCase().includes(w)));
   if(!evs.length)return;const keep=new Set(),hj=hojeISO();let novos=0;
@@ -4620,6 +4632,40 @@ function vpDesenha(){const b=$("#vpb"),d=VP;if(!d){b.innerHTML=`<div class="ck-m
  b.querySelectorAll(".vp-cs input").forEach(x=>x.onchange=()=>x.closest("label").classList.toggle("on",x.checked));
  b.querySelectorAll("[data-mx]").forEach(x=>x.onclick=()=>{b.querySelectorAll("[data-mx]").forEach(y=>y.classList.remove("on"));x.classList.add("on")});
  const env=$("#vpEnv");if(env)env.onclick=()=>{const ids=[...b.querySelectorAll(".vp-cs input:checked")].map(x=>x.value),mx=+(b.querySelector("[data-mx].on")||{}).dataset?.mx||2;call("vol_disp",{mes:d.mes_disp,ids,mx,obs:$("#vpObs").value.trim()},"Disponibilidade enviada. Obrigado! 🙏")}}
+
+/* ===== PIB: Pastores ===== */
+let PASTORES=[];COLS.pastor=()=>PASTORES;let paBusca="";
+const PA_CORES=["#2f5b5e","#7c3aed","#e5484d","#d98a00","#12a594","#ff7a1a","#3b5bdb","#b5487a"];
+const paNome=p=>((p.tit?p.tit+" ":"")+p.n).trim();
+const paIni=p=>p.n.split(" ").filter(Boolean).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const paDig=t=>String(t||"").replace(/\D/g,"");
+const paTel=t=>{const d=paDig(t);return d.length==11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length==10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:(t||"")};
+const paWa=t=>{const d=paDig(t);return d?"https://wa.me/"+(d.length<=11?"55"+d:d):""};
+const paOrd=()=>PASTORES.slice().sort((a,b)=>(a.ord??99)-(b.ord??99)||a.n.localeCompare(b.n));
+const paAniv=p=>{if(!p.nasc)return"";const [,m,d]=p.nasc.split("-");return d&&m?`${d}/${m}`:""};
+function Pastores(){const m=$("#main");m.className="wrap pbw";const q=paBusca.toLowerCase();
+ const L=paOrd().filter(p=>!q||(paNome(p)+" "+(p.fun||"")+" "+paDig(p.tel)).toLowerCase().includes(q));
+ m.innerHTML=`<div class="pb-hd"><div><h1>Pastores</h1><p class="lead">Rede de pastoreio da PIB Cuiabá com função e contato de cada pastor.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="paCop">Copiar lista</button><button class="btn" id="paNovo">+ Pastor</button></div></div>
+ <div class="pb-bar"><input id="paQ" class="pa-q" placeholder="Buscar por nome, função ou telefone" value="${esc(paBusca)}"><span class="pa-n">${PASTORES.length} pastores</span></div>
+ <div class="pa-grid">${L.map((p,i)=>`<div class="pa-c" style="--c:${PA_CORES[i%PA_CORES.length]};--j:${i}">
+  <button class="pa-top" data-pe="${p.id}"><span class="pa-av">${esc(paIni(p))}</span><span class="pa-tx"><b>${esc(paNome(p))}</b><small>${esc(p.fun||"Rede de pastoreio")}</small></span><span class="pa-ed">Editar</span></button>
+  <div class="pa-inf">${p.tel?`<span>📱 ${esc(paTel(p.tel))}</span>`:'<span class="pa-vz">Sem telefone</span>'}${p.email?`<span>✉️ ${esc(p.email)}</span>`:""}${paAniv(p)?`<span>🎂 ${paAniv(p)}</span>`:""}${p.obs?`<span class="pa-obs">${esc(p.obs)}</span>`:""}</div>
+  <div class="pa-bt">${p.tel?`<a class="btn pa-wa" href="${paWa(p.tel)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn pb-ghost" href="tel:${paDig(p.tel)}">Ligar</a><button class="btn pb-ghost" data-pc="${p.id}">Copiar</button>`:`<button class="btn pb-ghost" data-pe="${p.id}">+ Telefone</button>`}</div>
+ </div>`).join("")||'<p class="lead">Nenhum pastor encontrado.</p>'}</div>`;
+ const qi=$("#paQ");qi.oninput=()=>{paBusca=qi.value;const s=qi.selectionStart;Pastores();const n=$("#paQ");n.focus();n.setSelectionRange(s,s)};
+ $("#paNovo").onclick=()=>paModal();
+ $("#paCop").onclick=()=>{const t=paOrd().map(p=>`${paNome(p)}${p.fun?" · "+p.fun:""}${p.tel?" · "+paTel(p.tel):""}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(t);toast("Lista dos pastores copiada")};
+ m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>paModal(PASTORES.find(p=>p.id==b.dataset.pe)));
+ m.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{const p=PASTORES.find(x=>x.id==b.dataset.pc);navigator.clipboard&&navigator.clipboard.writeText(paNome(p)+" · "+paTel(p.tel));toast("Contato copiado")})}
+function paModal(p){const novo=!p;p=p||{id:pbNovoId(),tit:"Pr.",n:"",fun:"Rede de pastoreio",tel:"",email:"",nasc:"",obs:"",ord:PASTORES.length+1};
+ modal(`<div class="mh"><h2>${novo?"Novo pastor":esc(paNome(p))}</h2><button class="close" data-x>✕</button></div>
+ <div class="pb-2"><label class="pb-f"><span>Título</span><select id="paT">${["Pr.","Pra.",""].map(t=>`<option value="${t}" ${t==(p.tit||"")?"selected":""}>${t||"Sem título"}</option>`).join("")}</select></label><label class="pb-f"><span>Nome</span><input id="paN" value="${esc(p.n)}" placeholder="Nome e sobrenome"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Função</span><input id="paF" value="${esc(p.fun||"")}" placeholder="Ex.: Pastor presidente"></label><label class="pb-f"><span>WhatsApp</span><input id="paW" value="${esc(paTel(p.tel))}" inputmode="tel" placeholder="(65) 99999-0000"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>E-mail</span><input id="paE" value="${esc(p.email||"")}" inputmode="email" placeholder="opcional"></label><label class="pb-f"><span>Aniversário</span><input id="paB" type="date" value="${esc(p.nasc||"")}"></label></div>
+ <label class="pb-f"><span>Observação</span><textarea id="paO" rows="2" placeholder="Ex.: melhor horário para contato">${esc(p.obs||"")}</textarea></label>
+ <div class="mf">${novo?"":'<button class="btn pb-ghost" id="paDel" style="margin-right:auto;color:#e5484d">Remover</button>'}<button class="btn pb-ghost" data-x>Cancelar</button><button class="btn pri" id="paOk">Salvar</button></div>`);
+ $("#paOk").onclick=()=>{const n=$("#paN").value.trim();if(!n)return toast("Coloque o nome");Object.assign(p,{tit:$("#paT").value,n,fun:$("#paF").value.trim(),tel:paDig($("#paW").value),email:$("#paE").value.trim(),nasc:$("#paB").value,obs:$("#paO").value.trim()});if(novo)PASTORES.push(p);fecharM();toast("Salvo");Pastores()};
+ const d=$("#paDel");if(d)d.onclick=()=>{if(!confirm("Remover "+paNome(p)+" da lista?"))return;PASTORES.splice(PASTORES.indexOf(p),1);fecharM();toast("Removido");Pastores()}}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
