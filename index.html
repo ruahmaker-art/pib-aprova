@@ -1059,6 +1059,52 @@ a.glb-h{text-decoration:none;display:inline-flex;align-items:center;justify-cont
 #pbUp{display:inline-flex;align-items:center;gap:6px;border:0;background:#16181d;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;margin-left:auto}
 #pbUp:active{transform:scale(.96)}#pbUp+.sample{margin-left:8px}
 @media(max-width:700px){#pbUp span{display:none}#pbUp{padding:9px}}
+/* ---- QR, checklist, relatório, processos, agentes ---- */
+.pb-qr{display:flex;justify-content:center;background:#fff;border-radius:18px;padding:12px}.pb-qr svg{width:260px;height:260px}
+.pb-qrl{font-size:12px;color:var(--sub);word-break:break-all;text-align:center}
+.pb-chkb{margin-left:10px;border:0;border-radius:20px;padding:6px 12px;font-weight:700;font-size:12.5px;cursor:pointer;background:#f1f2f6;color:var(--ink)}.pb-chkb.ok{background:var(--mint)}
+.pb-ckgh small{margin-left:auto}
+.pb-chl{display:flex;flex-direction:column;gap:6px}.pb-chl label{display:flex;gap:12px;align-items:center;background:#f6f7fb;border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}.pb-chl label.on{background:var(--mint)}.pb-chl input{width:20px;height:20px;accent-color:#1fb45a}
+.pb-relg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pb-ta{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14.5px;width:100%;resize:vertical;box-sizing:border-box}
+.pb-done{background:var(--mint)!important;box-shadow:none!important}
+.pb-tri{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.pb-tri span{background:#fff;border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px;box-shadow:inset 3px 0 0 var(--c)}.pb-tri b{font-size:18px;color:var(--ink)}
+.pb-ani{background:var(--peach);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.pb-et{position:absolute;top:14px;right:14px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--c);border-radius:20px;padding:3px 9px}
+.pb-vc .pb-vm{top:auto;bottom:14px}
+.pb-rt{width:100%;border-collapse:collapse;font-size:14px}.pb-rt th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);padding:8px 6px;border-bottom:1px solid var(--line)}
+.pb-rt td{padding:10px 6px;border-bottom:1px solid #f1f2f6}.pb-rt td b{display:block;text-transform:capitalize}.pb-rt td small{color:var(--sub);font-size:12px}
+.pb-mini-b{border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;background:#f1f2f6}.pb-mini-b.warn{background:var(--yel)}
+.pb-rp{font-size:13.5px;margin:6px 0}.pb-rp i{color:var(--sub)}
+.pb-chkg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pb-pops{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pb-pop{border:0;background:#fff;border-radius:22px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:transform .15s}.pb-pop:hover{transform:translateY(-2px)}
+.pb-pop small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ora)}.pb-pop b{font-size:17px}.pb-pop span{font-size:13px;color:var(--sub)}.pb-pop em{font-style:normal;font-size:12px;color:var(--sub);margin-top:6px}
+.pb-eqc{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:12px 0 4px}
+.pb-eq,.pb-emp{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#f6f7fb;border-radius:12px;padding:10px 12px;margin-bottom:6px;cursor:pointer;text-align:left;flex-wrap:wrap}
+.pb-eq b{flex:1}.pb-eq small{color:var(--sub);font-size:12px}.pb-eq em,.pb-emp em{font-style:normal;font-size:12px;font-weight:800;background:#fff;border-radius:20px;padding:3px 9px}.pb-eq em.r{background:#fde3e3;color:#c0262d}
+.pb-emp{flex-direction:column;align-items:flex-start;gap:2px;position:relative}.pb-emp small,.pb-emp span{font-size:12.5px;color:var(--sub)}.pb-emp em{position:absolute;top:10px;right:10px}.pb-emp.retirado{background:var(--sky)}.pb-emp.atr{background:#fde3e3}
+.pb-eqp{display:flex;flex-direction:column;gap:6px;max-height:36vh;overflow:auto}.pb-eqp label{display:flex;align-items:center;gap:10px;background:#f6f7fb;border-radius:12px;padding:8px 12px}.pb-eqp label span{flex:1;display:flex;flex-direction:column;font-weight:600}.pb-eqp small{color:var(--sub);font-weight:500}.pb-eqp input{width:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px}.pb-eqp .off{opacity:.5}
+.pb-ags{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+.pb-ag{background:#16181d;color:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px}.pb-ag .i{font-size:24px}.pb-ag b{font-size:16px}.pb-ag small{opacity:.7;font-size:12.5px;line-height:1.35}
+.pb-ag div{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pb-ag em{font-style:normal;font-size:11.5px;background:#ffffff1a;border-radius:20px;padding:3px 9px}.pb-ag i{font-style:normal;font-size:11px;opacity:.55;margin-top:4px}
+.pb-ag:nth-child(1){background:#2541d4}.pb-ag:nth-child(2){background:#e93d82}.pb-ag:nth-child(3){background:#ff6a1f}.pb-ag:nth-child(4){background:#16181d}
+@media(max-width:900px){.pb-relg{grid-template-columns:repeat(2,1fr)}.pb-chkg{grid-template-columns:1fr}.pb-ags{grid-template-columns:repeat(2,1fr)}.pb-rt{font-size:12.5px}}
+/* página pública do check-in */
+html:has(body.pbck-body),body.pbck-body{margin:0;background:#0b0b0c!important;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff}
+#pbck{max-width:520px;margin:0 auto;padding:22px 16px 60px}
+#pbck .ck-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}#pbck .ck-top img{width:46px;height:46px;border-radius:12px}#pbck .ck-top small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-weight:700}#pbck .ck-top b{font-size:20px}
+#pbck .ck-cu{background:#ff6a1f;border-radius:20px;padding:16px 18px;margin-bottom:14px}#pbck .ck-cu small{text-transform:capitalize;font-weight:700;opacity:.85}#pbck .ck-cu b{display:block;font-size:24px;letter-spacing:-.02em}
+#pbck .ck-eu{width:100%;border:0;border-radius:20px;padding:18px;background:#ecf35a;color:#16181d;display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:16px;margin-bottom:12px;cursor:pointer}#pbck .ck-eu em{font-style:normal;font-weight:800;background:#16181d;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px}
+#pbck #ckq{width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;background:#1d1f25;color:#fff;margin-bottom:12px}
+#pbck .ck-l{display:flex;flex-direction:column;gap:8px}
+#pbck .ck-p{border:0;border-radius:18px;padding:12px 14px;background:#1d1f25;color:#fff;display:flex;align-items:center;gap:12px;font:inherit;text-align:left;cursor:pointer}#pbck .ck-p .t{flex:1;display:flex;flex-direction:column}#pbck .ck-p b{font-size:16px}#pbck .ck-p small{opacity:.6;font-size:12.5px}
+#pbck .ck-p em{font-style:normal;font-weight:800;font-size:13px;background:#ffffff1a;border-radius:12px;padding:8px 12px}#pbck .ck-p.dentro{background:#173a26}#pbck .ck-p.dentro em{background:#1fb45a}#pbck .ck-p.saiu{opacity:.45}
+#pbck .ck-x{margin-top:18px;background:#1d1f25;border-radius:16px;padding:14px}#pbck .ck-x summary{font-weight:700;cursor:pointer}#pbck .ck-x select,#pbck .ck-x button{width:100%;margin-top:10px;border:0;border-radius:12px;padding:13px;font:inherit;font-size:15px}#pbck .ck-x button{background:#ff6a1f;color:#fff;font-weight:800}#pbck .ck-x p{opacity:.6;font-size:13px}
+#pbck .ck-msg,#pbck .ck-load{background:#1d1f25;border-radius:20px;padding:26px;text-align:center}#pbck .ck-msg b{font-size:19px}#pbck .ck-msg p{opacity:.7}
+#pbck .ck-ok{border-radius:24px;padding:34px 22px;text-align:center;background:#1fb45a}#pbck .ck-ok.out{background:#2541d4}#pbck .ck-ok.ja{background:#1d1f25}
+#pbck .ck-ic{font-size:64px;line-height:1}#pbck .ck-ok b{display:block;font-size:26px;margin-top:10px}#pbck .ck-ok small{opacity:.8;display:block}#pbck .ck-ok button{display:block;margin:18px auto 0;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-weight:800;background:#fff;color:#16181d}
+#pbck .ck-vz{opacity:.6;text-align:center}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -1357,7 +1403,7 @@ let WEEK=[],semOff=0;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).pad
 const BOOK=[{dia:1,h:2,l:2,c:"Ensaio Relíquias",cor:"#ffc83d"},{dia:2,h:1,l:3,c:"TalkCast Concept",cor:"#2541d4"},{dia:3,h:4,l:2,c:"Ensaio família",cor:"#ff7a1a"},{dia:5,h:0,l:8,c:"Diária · editorial",cor:"#1fb45a"}];
 const HRS=["8h","10h","12h","14h","16h","18h","20h"],DIAS=["Seg 7","Ter 8","Qua 9","Qui 10","Sex 11","Sáb 12"];
 let mode="equipe",view="quadro",cview="aprovar",aberto=null;
-const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Ministérios"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["galerias","Galeria"],["metricas","Métricas"]];
+const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Ministérios"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
 const CT=[["aprovar","Aprovar"],["aprovados","Aprovados"],["pedir","Pedir"],["agenda","Studio"]];
 
 function tabs(){$("#tabs").innerHTML=mode=="equipe"?ET.map(([k,l])=>`<a href="#${k}" class="${k==view?"on":""}">${l}</a>`).join(""):"";$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente")}
@@ -2103,7 +2149,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin}[view]||Quadro)()}
+function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -2118,7 +2164,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-14b";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15a";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3206,8 +3252,8 @@ function estEditar(){modal(`<div class="mh"><h2>Registrar ideia de melhoria</h2>
 async function estPonte(q){if(!souSocio())return{ok:false,txt:"Só os sócios"};
  if(q.op=="est_dados")return{ok:true,hoje:iso(new Date()),saude:estSaude(),sugestoes:SUG.map(s=>({id:s.id,titulo:s.titulo,porque:s.porque,area:s.area,impacto:s.impacto,esforco:s.esforco,st:s.st,origem:s.origem,criado:s.criado,por:s.por||""}))};
  if(q.op=="est_sugerir"){const t=String(q.titulo||"").trim();if(!t)return{ok:false,txt:"titulo vazio"};if(SUG.some(s=>s.titulo.toLowerCase()==t.toLowerCase()&&["nova","aprovada","andamento"].includes(s.st)))return{ok:false,txt:"já existe uma sugestão aberta igual"};
-  const s={id:Date.now()+Math.floor(Math.random()*99),titulo:t.slice(0,160),porque:String(q.porque||"").slice(0,800),como:String(q.como||"").slice(0,800),area:String(q.area||"App").slice(0,40),impacto:["alto","médio","baixo"].includes(q.impacto)?q.impacto:"médio",esforco:["alto","médio","baixo"].includes(q.esforco)?q.esforco:"",st:"nova",origem:"Estrategista",criado:new Date().toISOString()};
-  SUG.push(s);await salvarJa();try{avisar("🧭 Estrategista sugere",s.titulo,"estrategia",false,true)}catch(e){notif("🧭 Estrategista sugere",s.titulo,"estrategia","🧭")}return{ok:true,id:s.id}}
+  const s={id:Date.now()+Math.floor(Math.random()*99),titulo:t.slice(0,160),porque:String(q.porque||"").slice(0,800),como:String(q.como||"").slice(0,800),area:String(q.area||"App").slice(0,40),impacto:["alto","médio","baixo"].includes(q.impacto)?q.impacto:"médio",esforco:["alto","médio","baixo"].includes(q.esforco)?q.esforco:"",st:"nova",origem:(["TI","Criatividade","Operacional","Estratégico"].includes(q.agente)?q.agente:"Estrategista"),criado:new Date().toISOString()};
+  SUG.push(s);await salvarJa();try{avisar("🧭 "+(s.origem=="Estrategista"?"Estrategista":"Agente "+s.origem)+" sugere",s.titulo,"estrategia",false,true)}catch(e){notif("🧭 Estrategista sugere",s.titulo,"estrategia","🧭")}return{ok:true,id:s.id}}
  if(q.op=="bk_salvar")return await bkSalvar(false);
  return{ok:false,txt:"op desconhecida"}}
 
@@ -4276,6 +4322,186 @@ function pbBotaoAtualizar(){const top=document.querySelector("header.top");if(!t
  const me=document.getElementById("me");if(me)top.insertBefore(b,me);else top.appendChild(b)}
 pbBotaoAtualizar();setInterval(pbBotaoAtualizar,3000);
 
+/* =====================================================================
+   PIB Aprova · QR de check-in, processos da igreja, agentes
+   ===================================================================== */
+const TOKK=new URLSearchParams(location.search).get("ck");
+CFG.ck=CFG.ck||{};
+CFG.proc=CFG.proc||{};
+let POPS=[],EQUIP=[],EMPR=[];COLS.pop=()=>POPS;COLS.equip=()=>EQUIP;COLS.empr=()=>EMPR;
+const ETAPAS=[["interessado","Interessado","#9aa0ad"],["entrevista","Entrevista","#7c6cf0"],["treinamento","Treinamento","#2541d4"],["acompanhamento","Acompanhamento","#d98a00"],["ativo","Ativo","#1fb45a"],["pausa","Em pausa","#e5484d"]];
+const etapaDe=v=>ETAPAS.find(e=>e[0]==(v.etapa||"ativo"))||ETAPAS[4];
+const podeEscalar=v=>["ativo","acompanhamento","treinamento"].includes(v.etapa||"ativo");
+const CHK_PADRAO={
+ "Comunicação":["Telão ligado e testado","Letras e slides carregados","Transmissão do YouTube testada","Câmeras com bateria e cartão","Áudio da transmissão conferido","Contagem regressiva no telão","Stories de abertura postados"],
+ "Adoração":["Passagem de som feita","Repertório e tons conferidos com a ordem","Retornos ok","Microfones com pilha","Letras enviadas para a projeção"],
+ "Recepção e Diaconia":["Portas abertas 30 min antes","Cartões de visitante separados","Envelopes de oferta","Santa Ceia preparada (quando houver)","Estacionamento sinalizado"],
+ "PIB Kids":["Salas abertas e limpas","Lista de check-in das crianças","Material da aula separado","Lanche conferido","Etiquetas de responsável prontas"]};
+const chkModelo=m=>(CFG.proc.chk&&CFG.proc.chk[m]&&CFG.proc.chk[m].length)?CFG.proc.chk[m]:(CHK_PADRAO[m]||[]);
+const POPS_PADRAO=[
+ ["Pedido de arte e divulgação","Todos os ministérios","Comunicação",["O líder pede pelo link do ministério (aba Pedir) com pelo menos 10 dias de antecedência do evento.","A Comunicação responde em até 48h e coloca o pedido no quadro de Demandas com responsável e prazo.","A prévia vai para o líder aprovar no app. Ajustes também são pedidos pelo app, nunca só no WhatsApp.","Aprovado, a peça é publicada e o card vai para Concluído."]],
+ ["Abertura técnica do culto","Comunicação e Adoração","Líder da Comunicação",["Equipe chega no horário da escala e faz check-in pelo QR da entrada.","Passagem de som e checklist de cada ministério antes do prelúdio.","Ordem de culto aberta no Ao vivo; a projeção segue a linha que está acesa.","No fim, check-out e relatório do culto preenchido pelo responsável."]],
+ ["Cobertura de evento (foto e vídeo)","Comunicação","Fotografia",["Demanda criada com data, local e o que precisa ser entregue.","Escala de fotógrafo e vídeo confirmada até 3 dias antes.","Stories durante o evento; fotos tratadas sobem para a Galeria em até 48h.","Seleção para o Instagram vai para aprovação."]],
+ ["Recebimento de visitante","Recepção e Diaconia","Líder da Recepção",["Visitante recebido na porta e convidado a preencher o cartão.","Cartões entregues ao responsável no fim do culto.","Número de visitantes registrado no relatório do culto.","Contato em até 48h pela equipe de integração."]],
+ ["Entrada de novo voluntário","Todos os ministérios","Líder do ministério",["Interessado cadastrado em Escalas → Voluntários com etapa Interessado.","Conversa com o líder (Entrevista) e apresentação dos processos do ministério.","Treinamento e pelo menos 2 cultos de Acompanhamento ao lado de alguém experiente.","Virou Ativo: entra na escala do mês."]],
+ ["Empréstimo de equipamento","Todos os ministérios","Responsável pelo patrimônio",["Pedido feito em Processos → Equipamentos com pelo menos 3 dias de antecedência.","Retirada registrada (quem, quando, o que) e conferida na saída.","Devolução conferida e registrada; avaria vira observação no item."]]];
+function popsSeed(){if(POPS.length||CFG.proc.popsSeed)return;CFG.proc.popsSeed=1;POPS_PADRAO.forEach(([t,min,resp,p],i)=>POPS.push({id:pbNovoId()+i,t,min,resp,passos:p,rev:hojeISO()}))}
+
+/* ---------- QR de check-in: equipe ---------- */
+function ckTok(){if(!CFG.ck.tok){const A="abcdefghijkmnpqrstuvwxyz23456789";CFG.ck.tok=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>A[b%32]).join("")}return CFG.ck.tok}
+const ckLink=()=>location.origin+location.pathname+"?ck="+ckTok();
+async function ckQRModal(){const url=ckLink();let svg="";try{svg=await qrSVG(url,280)}catch(e){svg='<p class="tag">Não consegui gerar o QR agora. Use o link abaixo.</p>'}
+ modal(`<div class="mh"><h2>QR do check-in</h2><button class="close" data-x>✕</button></div>
+ <p class="tag">Imprima e cole na entrada. O voluntário aponta a câmera, toca no próprio nome e o check-in entra na escala do culto que está acontecendo. Na saída, escaneia de novo para o check-out.</p>
+ <div class="pb-qr">${svg}</div><div class="pb-qrl">${esc(url)}</div>
+ <div class="pb-acts2" style="justify-content:space-between"><button class="btn pb-ghost pb-del" id="qrNovo">Gerar QR novo</button><span style="display:flex;gap:8px"><button class="btn pb-ghost" id="qrCp">Copiar link</button><button class="btn" id="qrPr">Imprimir cartaz</button></span></div>`);
+ $("#qrCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url);toast("Link copiado")};
+ $("#qrNovo").onclick=()=>{if(!confirm("Gerar um QR novo? O cartaz antigo para de funcionar."))return;CFG.ck.tok="";ckTok();fecharM();setTimeout(ckQRModal,300)};
+ $("#qrPr").onclick=()=>{const w=window.open("","_blank");if(!w)return toast("Libere pop-ups para imprimir");w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Check-in · PIB Cuiabá</title><style>@page{size:A4;margin:0}body{margin:0;font-family:Inter,Arial,sans-serif;color:#0b0b0c}.p{width:210mm;height:297mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10mm}.k{font-size:13pt;letter-spacing:.3em;text-transform:uppercase;color:#ff6a1f;font-weight:800}h1{font-size:44pt;margin:0;letter-spacing:-.03em;line-height:1}.qr svg{width:120mm;height:120mm}.s{font-size:15pt;color:#444;max-width:150mm}.wm{font-size:26pt;font-weight:900}.wm i{font-style:normal;font-weight:300}</style></head><body><div class="p"><div class="k">Voluntários</div><h1>Chegou para servir?<br>Faça seu check-in</h1><div class="qr">${svg}</div><div class="s">Aponte a câmera do celular, toque no seu nome e pronto. Na saída, escaneie de novo.</div><div class="wm">PIB <i>//</i> CBA</div></div><script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}}
+
+/* ---------- QR de check-in: página do voluntário (sem login) ---------- */
+let CKP=null;
+async function checkinPublico(){document.title="Check-in · PIB Cuiabá";document.body.className="pbck-body";
+ document.body.innerHTML=`<div id="pbck"><div class="ck-top"><img src="${SYMD}" alt=""><div><small>Check-in dos voluntários</small><b>PIB Cuiabá</b></div></div><div id="ckb"><div class="ck-load">Carregando…</div></div></div>`;
+ try{const {data,error}=await sb.rpc("checkin_ver",{tok:TOKK});if(error)throw error;CKP=data;ckpDesenha()}catch(e){$("#ckb").innerHTML=`<div class="ck-msg"><b>Não consegui abrir o check-in.</b><p>${esc(e.message||"Verifique a internet e escaneie de novo.")}</p></div>`}}
+function ckpDesenha(fim){const b=$("#ckb"),d=CKP;
+ if(!d){b.innerHTML=`<div class="ck-msg"><b>Esse QR não vale mais.</b><p>Peça o QR novo para a liderança.</p></div>`;return}
+ if(!d.culto){const p=d.prox;b.innerHTML=`<div class="ck-msg"><b>Nenhum culto acontecendo agora.</b><p>${p?`O próximo é ${esc(p.nome)} em ${D(p.d).toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})} às ${esc(p.h)}.`:"Volte no dia do culto."}</p></div>`;return}
+ if(fim){b.innerHTML=`<div class="ck-ok ${fim.acao}"><div class="ck-ic">${fim.acao=="out"?"👋":"✓"}</div><b>${fim.acao=="in"?`Check-in feito às ${fim.h}`:fim.acao=="out"?`Check-out às ${fim.h}`:"Você já fez check-in e check-out"}</b><p>${fim.acao=="in"?`Bom serviço, ${esc(fim.n.split(" ")[0])}! Na saída, escaneie de novo.`:fim.acao=="out"?`Obrigado por servir hoje, ${esc(fim.n.split(" ")[0])}!`:"Até o próximo culto!"}</p><small>${esc(d.culto.nome)} · ${esc(d.culto.h)}</small><button id="ckVolta">Voltar</button></div>`;$("#ckVolta").onclick=()=>checkinPublico();return}
+ let eu=null;try{eu=localStorage.getItem("pib_vol")}catch(e){}
+ const L=d.lista||[],meu=eu&&L.find(x=>String(x.v)==eu);
+ const st=x=>x.k?(x.k.out?"saiu":"dentro"):"falta";
+ b.innerHTML=`<div class="ck-cu"><small>${D(d.culto.d).toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})}</small><b>${esc(d.culto.nome)} · ${esc(d.culto.h)}</b></div>
+ ${meu?`<button class="ck-eu ${st(meu)}" data-ck="${meu.v}|${esc(meu.m)}|${esc(meu.f)}"><span>Você é <b>${esc(meu.n)}</b>?</span><em>${st(meu)=="falta"?"Fazer check-in":st(meu)=="dentro"?"Fazer check-out":"Já saiu"}</em></button>`:""}
+ <input id="ckq" placeholder="Procure seu nome" autocomplete="off">
+ <div class="ck-l">${L.map(x=>`<button class="ck-p ${st(x)}" data-ck="${x.v}|${esc(x.m)}|${esc(x.f)}" data-n="${esc(x.n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""))}"><span class="pb-av" style="--c:${minCor(x.m)};width:40px;height:40px;font-size:15px">${esc(ini(x.n))}</span><span class="t"><b>${esc(x.n)}</b><small>${esc(x.m)} · ${esc(x.f)}</small></span><em>${st(x)=="falta"?"Entrar":st(x)=="dentro"?"Sair":"✓"}</em></button>`).join("")||'<p class="ck-vz">Ninguém escalado neste culto ainda.</p>'}</div>
+ <details class="ck-x"><summary>Não estou na escala de hoje</summary><select id="ckxv"><option value="">Escolha seu nome</option>${(d.todos||[]).map(v=>`<option value="${v.v}|${esc((v.min||[])[0]||"")}">${esc(v.n)}</option>`).join("")}</select><button id="ckxb">Fazer check-in</button><p>Se o seu nome não aparece, fale com o líder do seu ministério.</p></details>`;
+ const q=$("#ckq");q.oninput=()=>{const t=q.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");b.querySelectorAll(".ck-p").forEach(x=>x.hidden=t&&!x.dataset.n.includes(t))};
+ const fazer=async(vid,m,f,n)=>{b.querySelectorAll("button").forEach(x=>x.disabled=true);try{const {data,error}=await sb.rpc("checkin_fazer",{tok:TOKK,vid:String(vid),m,f});if(error)throw error;try{localStorage.setItem("pib_vol",String(vid))}catch(e){}ckpDesenha({...data,n})}catch(e){alert(e.message||"Não deu certo. Tente de novo.");checkinPublico()}};
+ b.querySelectorAll("[data-ck]").forEach(x=>x.onclick=()=>{const [vid,m,f]=x.dataset.ck.split("|");const p=L.find(y=>String(y.v)==vid);if(p&&p.k&&p.k.out)return;if(!confirm(`${p?p.n:"Você"}: confirmar ${p&&p.k?"check-out":"check-in"}?`))return;fazer(vid,m,f,p?p.n:"")});
+ $("#ckxb").onclick=()=>{const v=$("#ckxv").value;if(!v)return;const [vid,m]=v.split("|");const n=$("#ckxv").selectedOptions[0].textContent;if(!confirm(`${n}: confirmar check-in sem escala?`))return;fazer(vid,m||"Comunicação","Extra",n)}}
+
+/* ---------- check-in da equipe: QR e checklist ---------- */
+const _CheckinBase=Checkin;
+Checkin=function(){_CheckinBase();const m=$("#main"),c=ckCulto();const a=m.querySelector(".pb-hd .pb-acts");if(a&&!$("#ckQR")){const b=document.createElement("button");b.className="btn pb-ghost";b.id="ckQR";b.textContent="▦ QR da entrada";b.onclick=ckQRModal;a.insertBefore(b,a.firstChild)}
+ if(!c)return;m.querySelectorAll(".pb-ckg").forEach(g=>{const mn=g.querySelector(".pb-ckgh b").textContent,M=chkModelo(mn),fe=Object.values(((c.ck||{})[mn])||{}).filter(Boolean).length;
+  const bt=document.createElement("button");bt.className="pb-chkb "+(M.length&&fe>=M.length?"ok":"");bt.textContent=`☑ Checklist ${fe}/${M.length}`;bt.onclick=()=>chkModal(c,mn);g.querySelector(".pb-ckgh").appendChild(bt)})};
+function chkModal(c,mn){const M=chkModelo(mn);c.ck=c.ck||{};c.ck[mn]=c.ck[mn]||{};const o=c.ck[mn];
+ modal(`<div class="mh"><h2>Checklist · ${esc(mn)}</h2><button class="close" data-x>✕</button></div><p class="tag">${esc(cultoNome(c))} · ${pbData(c)}. O modelo de cada ministério fica em Processos → Checklists.</p>
+ <div class="pb-chl">${M.map((x,i)=>`<label class="${o[i]?"on":""}"><input type="checkbox" data-i="${i}" ${o[i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`);
+ $("#md").querySelectorAll("[data-i]").forEach(x=>x.onchange=()=>{o[x.dataset.i]=x.checked?(eu||"ok"):0;x.closest("label").classList.toggle("on",x.checked);if(view=="checkin")setTimeout(()=>{if(!$("#md").classList.contains("on"))Checkin()},50)});
+ $("#md").querySelectorAll("[data-x]").forEach(x=>x.addEventListener("click",()=>{if(view=="checkin")Checkin()}))}
+
+/* ---------- relatório do culto (pós-culto) ---------- */
+const REL_CAMPOS=[["pub","Público presente","num"],["vis","Visitantes","num"],["dec","Decisões por Jesus","num"],["kids","Crianças no PIB Kids","num"],["onl","Pico na transmissão","num"],["ok","O que funcionou","txt"],["prob","O que deu errado","txt"],["acao","O que muda no próximo","txt"]];
+function relModal(c){c.rel=c.rel||{};const r=c.rel;const vol=ckLista(c).filter(x=>chkDe(c.id,x.v.id)).length;
+ modal(`<div class="mh"><h2>Relatório do culto</h2><button class="close" data-x>✕</button></div><p class="tag">${esc(cultoNome(c))} · ${pbData(c)} · ${vol} voluntário(s) com check-in. Preencha no fim do culto: os números vão para Processos → Relatórios e para o agente Estratégico.</p>
+ <div class="pb-relg">${REL_CAMPOS.filter(x=>x[2]=="num").map(([k,l])=>`<label class="pb-f"><span>${l}</span><input type="number" min="0" inputmode="numeric" data-r="${k}" value="${esc(r[k]??"")}"></label>`).join("")}</div>
+ ${REL_CAMPOS.filter(x=>x[2]=="txt").map(([k,l])=>`<label class="pb-f"><span>${l}</span><textarea data-r="${k}" rows="2" class="pb-ta">${esc(r[k]||"")}</textarea></label>`).join("")}
+ <div class="pb-acts2"><button class="btn" id="relOk">Salvar relatório</button></div>`,"wide");
+ $("#relOk").onclick=()=>{$("#md").querySelectorAll("[data-r]").forEach(x=>{const k=x.dataset.r,t=REL_CAMPOS.find(y=>y[0]==k)[2];r[k]=t=="num"?(x.value===""?"":+x.value):x.value.trim()});r.vol=vol;r.por=eu||"";r.em=new Date().toISOString();fecharM();toast("Relatório salvo ✓");if(view=="culto")OrdemCulto()}}
+const _ocFolhaBase=ocFolha;
+ocFolha=function(c){const h=_ocFolhaBase(c);return h.replace('<button class="btn pb-ghost" id="ocWa">',`<button class="btn pb-ghost ${c.rel&&c.rel.em?"pb-done":""}" id="ocRel">${c.rel&&c.rel.em?"✓ Relatório do culto":"📝 Relatório do culto"}</button><button class="btn pb-ghost" id="ocWa">`)};
+const _ocLigarBase=ocLigar;
+ocLigar=function(m,c){_ocLigarBase(m,c);const b=$("#ocRel");if(b)b.onclick=()=>relModal(c)};
+
+/* ---------- voluntários: trilha e aniversário ---------- */
+const _volModalBase=volModal;
+volModal=function(v,mn0){_volModalBase(v,mn0);pbVolExtra(v)};
+function pbVolExtra(v){const md=$("#md");if(!md||md.querySelector("#vEt"))return;const f=md.querySelector("#vF");if(!f)return;const lab=f.closest("label");
+ const d=document.createElement("div");d.className="pb-2";d.innerHTML=`<label class="pb-f"><span>Etapa na trilha</span><select id="vEt">${ETAPAS.map(e=>`<option value="${e[0]}" ${(v&&v.etapa||"ativo")==e[0]?"selected":""}>${e[1]}</option>`).join("")}</select></label><label class="pb-f"><span>Aniversário</span><input id="vNa" placeholder="dd/mm" maxlength="5" value="${esc(v&&v.nasc||"")}"></label><label class="pb-f"><span>Serve desde</span><input id="vDe" type="month" value="${esc(v&&v.desde||"")}"></label>`;
+ lab.after(d);const ok=$("#vOk"),old=ok.onclick;ok.onclick=()=>{const et=$("#vEt").value,na=$("#vNa").value.trim(),de=$("#vDe").value,nome=($("#vN")||{}).value?.trim();old();const x=(v&&volDe(v.id))||VOLS.find(y=>y.n==nome);if(x){x.etapa=et;x.nasc=/^\d{2}\/\d{2}$/.test(na)?na:"";x.desde=de}if(view=="escalas"&&!$("#md").classList.contains("on"))Escalas()};
+ md.querySelectorAll("[data-vm]").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>pbVolExtra(v),0)))}
+const _esVolsBase=esVols;
+esVols=function(){const L=VOLS.filter(v=>(v.min||[]).includes(escMin));const mesN=escMes.slice(5,7),ani=L.filter(v=>v.nasc&&v.nasc.slice(3,5)==mesN).sort((a,b)=>a.nasc.localeCompare(b.nasc));
+ const tri=ETAPAS.map(e=>`<span style="--c:${e[2]}"><b>${L.filter(v=>(v.etapa||"ativo")==e[0]).length}</b>${e[1]}</span>`).join("");
+ let h=_esVolsBase();h=h.replace(/<button class="pb-vc" data-vol="([^"]+)">/g,(m0,id)=>{const v=volDe(id),e=etapaDe(v);return `<button class="pb-vc" data-vol="${id}"><em class="pb-et" style="--c:${e[2]}">${e[1]}</em>`});
+ return `<div class="pb-tri">${tri}</div>${ani.length?`<div class="pb-ani">🎂 Aniversariantes do mês: ${ani.map(v=>`<b>${esc(v.n.split(" ")[0])}</b> ${v.nasc}`).join(" · ")}</div>`:""}`+h};
+const _celModalBase=celModal;
+celModal=function(c,mn,f){_celModalBase(c,mn,f);$("#md").querySelectorAll("[data-pk]").forEach(b=>{const v=volDe(b.dataset.pk);if(v&&!podeEscalar(v)){b.classList.add("off");const e=etapaDe(v);if(!b.querySelector("em"))b.insertAdjacentHTML("beforeend",`<em>${e[1].toLowerCase()}</em>`)}})};
+
+/* =====================================================================
+   PROCESSOS: checklists, POPs, equipamentos, relatórios dos cultos
+   ===================================================================== */
+let prAba="rel";
+function Processos(){popsSeed();const m=$("#main");m.className="wrap pbw";const A=[["rel","Relatórios dos cultos"],["chk","Checklists"],["pop","Procedimentos"],["eq","Equipamentos"]];
+ m.innerHTML=`<div class="pb-hd"><div><h1>Processos</h1><p class="lead">O jeito PIB de fazer as coisas, registrado: relatório de cada culto, checklists por ministério, procedimentos e o patrimônio da igreja.</p></div><div class="pb-acts">${prAba=="pop"?'<button class="btn" id="prNovo">+ Procedimento</button>':prAba=="eq"?'<button class="btn pb-ghost" id="eqEmp">+ Empréstimo</button><button class="btn" id="eqNovo">+ Equipamento</button>':""}</div></div>
+ <div class="pb-bar"><div class="pb-seg">${A.map(([k,l])=>`<button class="${k==prAba?"on":""}" data-pa="${k}">${l}</button>`).join("")}</div>${prAba=="rel"?`<div class="pb-mes sm"><button data-rm="-1">←</button><b>${esc(pbMesNome(escMes||mesDe(hojeISO())))}</b><button data-rm="1">→</button></div>`:""}</div>
+ <div id="prBody">${prAba=="rel"?prRel():prAba=="chk"?prChk():prAba=="pop"?prPop():prEq()}</div>`;
+ m.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{prAba=b.dataset.pa;Processos()});
+ m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{escMes=pbMesMv(escMes||mesDe(hojeISO()),+b.dataset.rm);Processos()});
+ const g=(s,f)=>{const e=$(s);if(e)e.onclick=f};g("#prNovo",()=>popModal());g("#eqNovo",()=>eqModal());g("#eqEmp",()=>empModal());
+ m.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>relModal(CULTOS.find(c=>c.id==b.dataset.rel)));
+ m.querySelectorAll("[data-pop]").forEach(b=>b.onclick=()=>popModal(POPS.find(p=>String(p.id)==b.dataset.pop)));
+ m.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>eqModal(EQUIP.find(p=>String(p.id)==b.dataset.eq)));
+ m.querySelectorAll("[data-emp]").forEach(b=>b.onclick=()=>empModal(EMPR.find(p=>String(p.id)==b.dataset.emp)));
+ m.querySelectorAll("[data-chm]").forEach(t=>t.onchange=()=>{CFG.proc.chk=CFG.proc.chk||{};CFG.proc.chk[t.dataset.chm]=t.value.split("\n").map(x=>x.trim()).filter(Boolean);toast("Checklist salvo")})}
+function prRel(){const mes=escMes||mesDe(hojeISO()),L=cultosDoMes(mes).filter(c=>c.d<=hojeISO());const R=L.filter(c=>c.rel&&c.rel.em);
+ const s=k=>R.reduce((a,c)=>a+(+c.rel[k]||0),0),med=k=>{const v=R.filter(c=>c.rel[k]!==""&&c.rel[k]!=null);return v.length?Math.round(v.reduce((a,c)=>a+(+c.rel[k]||0),0)/v.length):"—"};
+ return `<div class="pb-kp"><div style="--b:var(--lav)"><b>${R.length}/${L.length}</b><span>cultos com relatório</span></div><div style="--b:var(--sky)"><b>${med("pub")}</b><span>público médio</span></div><div style="--b:var(--mint)"><b>${s("vis")}</b><span>visitantes no mês</span></div><div style="--b:var(--yel)"><b>${s("dec")}</b><span>decisões no mês</span></div><div style="--b:var(--pink)"><b>${med("kids")}</b><span>crianças por culto</span></div></div>
+ <div class="pb-card"><table class="pb-rt"><thead><tr><th>Culto</th><th>Público</th><th>Visitantes</th><th>Decisões</th><th>Kids</th><th>Online</th><th>Voluntários</th><th></th></tr></thead><tbody>${L.slice().reverse().map(c=>{const r=c.rel||{};return `<tr><td><b>${pbData(c)}</b><small>${esc(cultoNome(c))}</small></td>${["pub","vis","dec","kids","onl"].map(k=>`<td>${r[k]??"—"}</td>`).join("")}<td>${r.vol??ckLista(c).filter(x=>chkDe(c.id,x.v.id)).length}</td><td><button class="pb-mini-b ${r.em?"":"warn"}" data-rel="${c.id}">${r.em?"Ver":"Preencher"}</button></td></tr>`}).join("")||'<tr><td colspan="8" class="pb-vz">Nenhum culto neste mês.</td></tr>'}</tbody></table>
+ ${R.some(c=>c.rel.prob)?`<div class="pb-k" style="margin-top:16px">O que deu errado no mês</div>${R.filter(c=>c.rel.prob).map(c=>`<p class="pb-rp"><b>${pbData(c)}</b> ${esc(c.rel.prob)}${c.rel.acao?` <i>→ ${esc(c.rel.acao)}</i>`:""}</p>`).join("")}`:""}</div>`}
+function prChk(){return `<p class="tag" style="margin:0 0 12px">Um item por linha. No dia, cada ministério marca o checklist dele na tela de Check-in, e o Ao vivo mostra quem já está pronto.</p><div class="pb-chkg">${MINE.map(([mn,cor])=>`<div class="pb-card" style="border-top:5px solid ${cor}"><div class="pb-k">${esc(mn)}</div><textarea class="pb-ta" rows="8" data-chm="${esc(mn)}">${esc(chkModelo(mn).join("\n"))}</textarea></div>`).join("")}</div>`}
+function prPop(){return `<div class="pb-pops">${POPS.map(p=>`<button class="pb-pop" data-pop="${p.id}"><small>${esc(p.min||"")}</small><b>${esc(p.t)}</b><span>${(p.passos||[]).length} passos · responsável: ${esc(p.resp||"—")}</span><em>revisado ${p.rev?fmt(p.rev):"—"}</em></button>`).join("")}</div>`}
+function popModal(p){const novo=!p;p=p||{id:pbNovoId(),t:"",min:"",resp:"",passos:[],rev:hojeISO()};
+ modal(`<div class="mh"><h2>${novo?"Novo procedimento":esc(p.t)}</h2><button class="close" data-x>✕</button></div>
+ <label class="pb-f"><span>Nome</span><input id="poT" value="${esc(p.t)}" placeholder="Ex: Batismo · preparação"></label>
+ <div class="pb-2"><label class="pb-f"><span>Ministério</span><input id="poM" value="${esc(p.min)}" placeholder="Todos os ministérios"></label><label class="pb-f"><span>Responsável</span><input id="poR" value="${esc(p.resp)}"></label></div>
+ <label class="pb-f"><span>Passos (um por linha)</span><textarea id="poP" class="pb-ta" rows="8">${esc((p.passos||[]).join("\n"))}</textarea></label>
+ <div class="pb-acts2">${novo?"":'<button class="btn pb-ghost" id="poWa">WhatsApp</button><button class="btn pb-ghost pb-del" id="poDel">Excluir</button>'}<button class="btn" id="poOk">Salvar</button></div>`,"wide");
+ $("#poOk").onclick=()=>{const t=$("#poT").value.trim();if(!t)return toast("Dê um nome");Object.assign(p,{t,min:$("#poM").value.trim(),resp:$("#poR").value.trim(),passos:$("#poP").value.split("\n").map(x=>x.trim()).filter(Boolean),rev:hojeISO()});if(novo)POPS.push(p);fecharM();Processos()};
+ const d=$("#poDel");if(d)d.onclick=()=>{if(!confirm("Excluir este procedimento?"))return;POPS.splice(POPS.indexOf(p),1);fecharM();Processos()};
+ const w=$("#poWa");if(w)w.onclick=()=>window.open(waTxt("",`*${p.t}* · PIB Cuiabá\n${p.min?p.min+" · ":""}Responsável: ${p.resp||"—"}\n\n${(p.passos||[]).map((x,i)=>`${i+1}. ${x}`).join("\n")}`),"_blank")}
+const EQ_CAT=["Som","Vídeo","Iluminação","Projeção","Instrumentos","Estrutura","Outros"];
+function eqDisp(e,de,ate,ign){return (+e.qtd||1)-EMPR.filter(x=>x!==ign&&x.st!="devolvido"&&!(x.ate<de||x.de>ate)).reduce((a,x)=>a+((x.itens||[]).filter(i=>String(i.e)==String(e.id)).reduce((s,i)=>s+(+i.q||0),0)),0)}
+function prEq(){const hj=hojeISO(),ab=EMPR.filter(x=>x.st!="devolvido").sort((a,b)=>a.de<b.de?-1:1);
+ return `<div class="pb-two"><div class="pb-card"><div class="pb-k">Patrimônio · ${EQUIP.length} itens</div>${EQ_CAT.map(cat=>{const L=EQUIP.filter(e=>(e.cat||"Outros")==cat);if(!L.length)return"";return `<div class="pb-eqc">${esc(cat)}</div>${L.map(e=>{const d=eqDisp(e,hj,hj);return `<button class="pb-eq" data-eq="${e.id}"><b>${esc(e.n)}</b><small>${esc(e.local||"")}${e.estado&&e.estado!="ok"?` · ${esc(e.estado)}`:""}</small><em class="${d<=0?"r":""}">${d}/${e.qtd||1} hoje</em></button>`}).join("")}`}).join("")||'<p class="pb-vz">Nenhum equipamento cadastrado. Comece pelo que mais sai da igreja: caixas de som, microfones, tripés.</p>'}</div>
+ <div class="pb-card"><div class="pb-k">Empréstimos e reservas</div>${ab.map(x=>`<button class="pb-emp ${x.st} ${x.ate<hj&&x.st=="retirado"?"atr":""}" data-emp="${x.id}"><b>${esc(x.evento||"Empréstimo")}</b><small>${esc(x.quem||"")}${x.min?` · ${esc(x.min)}`:""} · ${fmt(x.de)}${x.ate!=x.de?" a "+fmt(x.ate):""}</small><span>${(x.itens||[]).map(i=>{const e=EQUIP.find(y=>String(y.id)==String(i.e));return e?`${i.q}× ${esc(e.n)}`:""}).filter(Boolean).join(", ")}</span><em>${x.ate<hj&&x.st=="retirado"?"atrasado":x.st}</em></button>`).join("")||'<p class="pb-vz">Nada emprestado agora.</p>'}</div></div>`}
+function eqModal(e){const novo=!e;e=e||{id:pbNovoId(),n:"",cat:"Som",qtd:1,local:"",estado:"ok",obs:""};
+ modal(`<div class="mh"><h2>${novo?"Novo equipamento":esc(e.n)}</h2><button class="close" data-x>✕</button></div>
+ <label class="pb-f"><span>Nome</span><input id="eN" value="${esc(e.n)}" placeholder="Ex: Caixa de som JBL ativa"></label>
+ <div class="pb-2"><label class="pb-f"><span>Categoria</span><select id="eC">${EQ_CAT.map(c=>`<option ${c==e.cat?"selected":""}>${c}</option>`).join("")}</select></label><label class="pb-f"><span>Quantidade</span><input id="eQ" type="number" min="1" value="${e.qtd||1}"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Onde fica</span><input id="eL" value="${esc(e.local)}" placeholder="Sala de som, depósito…"></label><label class="pb-f"><span>Estado</span><select id="eE">${["ok","precisa de reparo","em conserto","fora de uso"].map(c=>`<option ${c==e.estado?"selected":""}>${c}</option>`).join("")}</select></label></div>
+ <label class="pb-f"><span>Observação</span><input id="eO" value="${esc(e.obs||"")}"></label>
+ <div class="pb-acts2">${novo?"":'<button class="btn pb-ghost pb-del" id="eDel">Remover</button>'}<button class="btn" id="eOk">Salvar</button></div>`);
+ $("#eOk").onclick=()=>{const n=$("#eN").value.trim();if(!n)return toast("Dê um nome");Object.assign(e,{n,cat:$("#eC").value,qtd:Math.max(1,+$("#eQ").value||1),local:$("#eL").value.trim(),estado:$("#eE").value,obs:$("#eO").value.trim()});if(novo)EQUIP.push(e);fecharM();Processos()};
+ const d=$("#eDel");if(d)d.onclick=()=>{if(!confirm("Remover do patrimônio?"))return;EQUIP.splice(EQUIP.indexOf(e),1);fecharM();Processos()}}
+function empModal(x){if(!EQUIP.length)return toast("Cadastre os equipamentos primeiro");const novo=!x;x=x||{id:pbNovoId(),quem:"",min:"",evento:"",de:hojeISO(),ate:hojeISO(),itens:[],st:"reservado",obs:""};const q={};(x.itens||[]).forEach(i=>q[i.e]=i.q);
+ const draw=()=>{const de=$("#mD")?$("#mD").value:x.de,ate=$("#mA")?$("#mA").value:x.ate;
+ modal(`<div class="mh"><h2>${novo?"Novo empréstimo":esc(x.evento||"Empréstimo")}</h2><button class="close" data-x>✕</button></div>
+ <div class="pb-2"><label class="pb-f"><span>Quem retira</span><input id="mQ" value="${esc($("#mQ")?$("#mQ").value:x.quem)}"></label><label class="pb-f"><span>Ministério</span><select id="mM"><option value="">—</option>${[...Object.keys(CL),...MINE.map(z=>z[0])].filter((v,i,a)=>a.indexOf(v)==i).map(c=>`<option ${c==x.min?"selected":""}>${esc(c)}</option>`).join("")}</select></label></div>
+ <label class="pb-f"><span>Evento / uso</span><input id="mE" value="${esc($("#mE")?$("#mE").value:x.evento)}" placeholder="Ex: Culto ao ar livre dos jovens"></label>
+ <div class="pb-2"><label class="pb-f"><span>Retirada</span><input type="date" id="mD" value="${de}"></label><label class="pb-f"><span>Devolução</span><input type="date" id="mA" value="${ate}"></label></div>
+ <div class="pb-k" style="margin:6px 0">Itens · disponível nesse período</div><div class="pb-eqp">${EQUIP.map(e=>{const d=eqDisp(e,de,ate,x);return `<label class="${d<=0&&!q[e.id]?"off":""}"><span>${esc(e.n)}<small>${d} disponível</small></span><input type="number" min="0" max="${Math.max(d,q[e.id]||0)}" data-q="${e.id}" value="${q[e.id]||0}"></label>`}).join("")}</div>
+ <label class="pb-f"><span>Situação</span><select id="mS">${["reservado","retirado","devolvido"].map(s=>`<option ${s==x.st?"selected":""}>${s}</option>`).join("")}</select></label>
+ <div class="pb-acts2">${novo?"":'<button class="btn pb-ghost pb-del" id="mDel">Excluir</button>'}<button class="btn" id="mOk">Salvar</button></div>`,"wide");
+ const md=$("#md");md.querySelectorAll("[data-q]").forEach(i=>i.oninput=()=>{q[i.dataset.q]=+i.value||0});$("#mD").onchange=draw;$("#mA").onchange=draw;
+ $("#mOk").onclick=()=>{const it=Object.entries(q).filter(([,v])=>v>0).map(([e,v])=>({e,q:v}));if(!it.length)return toast("Escolha pelo menos um item");
+  for(const i of it){const e=EQUIP.find(y=>String(y.id)==String(i.e));if(e&&i.q>eqDisp(e,$("#mD").value,$("#mA").value,x))return toast(`${e.n}: não tem essa quantidade disponível`)}
+  Object.assign(x,{quem:$("#mQ").value.trim(),min:$("#mM").value,evento:$("#mE").value.trim(),de:$("#mD").value,ate:$("#mA").value||$("#mD").value,itens:it,st:$("#mS").value});if(novo)EMPR.push(x);fecharM();Processos()};
+ const dl=$("#mDel");if(dl)dl.onclick=()=>{if(!confirm("Excluir este empréstimo?"))return;EMPR.splice(EMPR.indexOf(x),1);fecharM();Processos()}};draw()}
+IC.processos='<path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>';
+
+/* ---------- agentes: TI, Criatividade, Operacional, Estratégico ---------- */
+const AGENTES=[["TI","🛠","Saúde do app, backup, agenda e dados incompletos","todo dia, 5h52"],["Criatividade","🎨","Ideias e calendário criativo para cultos, campanhas e eventos","segundas, 10h37"],["Operacional","📋","Prontidão dos cultos: ordem, escalas, recusas e faltas","qua, sex e sáb, 10h14"],["Estratégico","🧭","Tendências da igreja e processos para institucionalizar","segundas, 14h23"]];
+function pibDados(){const hj=hojeISO(),mes=mesDe(hj),ate=iso(new Date(Date.now()+21*864e5));
+ const prox=CULTOS.filter(c=>c.d>=hj&&c.d<=ate).sort((a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1).map(c=>({d:c.d,h:c.h,nome:c.nome,itens:(c.itens||[]).length,ordem_pronta:(c.itens||[]).some(x=>x.sec=="durante"&&x.o),
+  escala:Object.fromEntries(MINE.map(([mn])=>{const F=minFun(mn),o=(c.esc||{})[mn]||{};return [mn,{vagas:F.length,preenchidas:F.filter(f=>o[f]&&o[f].p&&o[f].st!="recusou").length,confirmados:F.filter(f=>o[f]&&o[f].st=="confirmado").length,recusas:F.filter(f=>o[f]&&o[f].st=="recusou").length}]})),
+  checklist:Object.fromEntries(MINE.map(([mn])=>[mn,Object.values(((c.ck||{})[mn])||{}).filter(Boolean).length+"/"+chkModelo(mn).length]))}));
+ const pas=CULTOS.filter(c=>c.d<hj&&c.d>=iso(new Date(Date.now()-60*864e5))).sort((a,b)=>a.d<b.d?1:-1).map(c=>({d:c.d,h:c.h,nome:c.nome,relatorio:c.rel&&c.rel.em?{pub:c.rel.pub,vis:c.rel.vis,dec:c.rel.dec,kids:c.rel.kids,onl:c.rel.onl,ok:c.rel.ok,prob:c.rel.prob,acao:c.rel.acao}:null,escalados:ckLista(c).filter(x=>!x.x).length,checkins:CHKS.filter(k=>String(k.c)==String(c.id)).length}));
+ const vols=VOLS.map(v=>{const s=statsVol(v.id,mes);return {n:v.n,min:v.min,etapa:v.etapa||"ativo",tel:!!v.tel,nasc:v.nasc||"",escalas_mes:s.esc,serviu_mes:s.serv,faltas_mes:s.falt,ultima:s.ult||""}});
+ const dem=T.filter(t=>!["aprovado","concluído"].includes(t.s)).map(t=>({n:t.n,ministerio:t.c,s:t.s,resp:t.r,prazo:t.d||"",atrasada:!!(t.d&&t.d<hj),tags:t.tg}));
+ const ev=EV.filter(e=>e.d>=hj&&e.d<=iso(new Date(Date.now()+45*864e5))&&!e.culto).map(e=>({d:e.d,i:e.i,t:e.t}));
+ return {ok:true,hoje:hj,app:APPV,cultos_proximos:prox,cultos_passados:pas,voluntarios:vols,demandas_abertas:dem,pedidos_novos:PEDIDOS.filter(p=>pstat(p)=="Recebido").map(p=>({c:p.c,t:p.t,quem:p.quem,rec:p.rec})),agenda_45_dias:ev,
+  equipamentos:{itens:EQUIP.length,fora_de_uso:EQUIP.filter(e=>e.estado&&e.estado!="ok").map(e=>e.n),emprestimos_atrasados:EMPR.filter(x=>x.st=="retirado"&&x.ate<hj).map(x=>({evento:x.evento,quem:x.quem,ate:x.ate}))},
+  procedimentos:POPS.map(p=>({t:p.t,rev:p.rev,passos:(p.passos||[]).length})),qr_checkin:!!CFG.ck.tok,ultima_sync_agenda:agSyncT?new Date(agSyncT).toISOString():null}}
+async function pibPonte(q){if(q.op=="pib_dados")return pibDados();return {ok:false,txt:"op desconhecida"}}
+const _EstrategiaBase=Estrategia;
+Estrategia=function(){_EstrategiaBase();const m=$("#main");if(!m||!souSocio())return;const h=m.querySelector("h1");if(!h)return;
+ const box=document.createElement("div");box.className="pb-ags";box.innerHTML=AGENTES.map(([n,ic,d,q])=>{const L=SUG.filter(s=>s.origem==n),ab=L.filter(s=>["nova","aprovada","andamento"].includes(s.st)).length,ult=L.map(s=>s.criado).sort().pop();
+  return `<div class="pb-ag"><span class="i">${ic}</span><b>${n}</b><small>${d}</small><div><em>${ab} aberta(s)</em><em>${ult?"última "+fmt(ult.slice(0,10)):"ainda não rodou"}</em></div><i>${q}</i></div>`}).join("");
+ const lead=m.querySelector(".lead");(lead||h).after(box)};
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -4290,11 +4516,12 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(["pendencia","msg2","pendencias","resolver"].includes(q.op))r=await crmPonte(q)
  else if(q.op=="varredura"){CFG.crm={ultima:Date.now(),resumo:String(q.resumo||"").slice(0,400)};await salvarJa();r={ok:true}}
  else if(/^(met|stu)_/.test(String(q.op||"")))r=(await metPonte(q))||{ok:false,txt:"op desconhecida"}
+ else if(/^pib_/.test(String(q.op||"")))r=await pibPonte(q)
  else if(/^(est|bk)_/.test(String(q.op||"")))r=await estPonte(q)
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
-if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
+if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
 </script></body></html>
