@@ -1553,6 +1553,61 @@ body.pbB .box,body.pbB .fy-c,body.pbB .pa-c{border-radius:24px}
 .pp h2{margin:4px 0 6px;font-size:26px}.pp-t{display:block;font-size:17px}
 .pp-m{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.pp-m span{background:#f1f3f8;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
 .pp-b{text-align:left;background:#f7f8fb;border-radius:14px;padding:12px;font-size:14px;white-space:pre-line;margin:0 0 6px}
+/* login dos pastores */
+body.pl-body{background:#f4f2ee}
+.pl-pg{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.pl-hd{display:flex;gap:12px;align-items:center;padding:22px 4px 10px}.pl-hd img{width:44px;height:44px;border-radius:12px}.pl-hd b{display:block;font-size:17px}.pl-hd span{font-size:13px;color:#6b7180}
+.pl-in h1{font-size:34px;margin:14px 2px 6px;letter-spacing:-.6px}.pl-ld{color:#555b68;font-size:15px;line-height:1.5;margin:0 2px 16px}
+.pl-l{display:flex;flex-direction:column;gap:8px}
+.pl-b{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:18px;padding:12px 14px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,40,.05);transition:transform .15s}
+.pl-b:active{transform:scale(.98)}.pl-b:hover{box-shadow:inset 0 0 0 2px var(--c)}
+.pl-b i{font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.pl-b span{flex:1;min-width:0}.pl-b b{display:block;font-size:16px}.pl-b small{font-size:12.5px;color:#6b7180}.pl-b em{font-style:normal;font-size:22px;color:#b6bac4}
+.pl-me{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pl-k,.pl-ft{color:#8b93a7;font-size:13px;text-align:center;margin:18px 0}
+.pl-m{text-align:center;padding:6px 4px}
+.pl-av{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:var(--c);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.pl-m h2{margin:0 0 6px}.pl-m p{color:#555b68;margin:0 0 14px}
+.pl-cod{display:block;width:180px;margin:0 auto;text-align:center;font-size:34px;letter-spacing:14px;font-weight:800;border-radius:16px;padding:10px 0 10px 14px}
+.pl-er{min-height:20px;color:#e5484d;font-weight:700;font-size:13.5px;margin:8px 0}
+.pl-ok{display:block;width:100%;margin:4px 0 8px;font-size:17px;padding:14px}
+.pl-m.shk{animation:plShk .4s}@keyframes plShk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* na área dos ministérios */
+.pl-cx{background:#16181d;color:#fff;border-radius:20px;padding:14px;margin:0 0 14px}
+.pl-cxh b{display:block;font-size:16px}.pl-cxh span{font-size:12.5px;color:#b6bac4}
+.pl-l.sm{margin-top:10px;gap:6px}.pl-l.sm .pl-b{padding:8px 10px;border-radius:14px}.pl-l.sm .pl-b i{width:34px;height:34px;border-radius:11px;font-size:13px}.pl-l.sm .pl-b b{font-size:14px;color:#16181d}
+.pl-cx .pl-k{color:#9aa0ad}
+.pa-sair{margin-left:auto;border:0;background:#ffffff26;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pa-ent{flex-basis:100%;background:#ffffff12;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pa-ent small{color:#c9ccd4;flex-basis:100%}.pa-ent code{font-size:13px;color:#fff;background:#0006;border-radius:8px;padding:4px 8px;word-break:break-all}.pa-ent span{display:flex;gap:6px}
+/* membros */
+.mg-k{margin:0 0 12px}
+.mg-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.mg-w{grid-column:1/-1}
+.mg-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.mg-h b{font-size:15px}.mg-h small{color:#8b93a7;font-size:12px}
+.mg-bs{display:flex;flex-direction:column;gap:7px}
+.mg-b{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.mg-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mg-l small{color:#8b93a7;margin-left:6px}
+.mg-t{height:12px;background:#eef0f5;border-radius:6px;overflow:hidden}.mg-t i{display:block;height:100%;border-radius:0 4px 4px 0}
+.mg-b b{text-align:right;font-variant-numeric:tabular-nums}
+.mg-cs{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:170px;align-items:end}
+.mg-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.mg-c i{width:100%;max-width:38px;border-radius:4px 4px 0 0;display:block;opacity:.75}.mg-c.on i{opacity:1}
+.mg-c b{font-size:12px}.mg-c span{font-size:11.5px;color:#8b93a7;text-transform:capitalize}.mg-c.on span{color:#16181d;font-weight:800}
+.mg-r{margin-top:12px}.mg-rh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mg-rh>div:first-child{flex:1;min-width:200px}.mg-rh b{display:block;font-size:16px}.mg-rh small{color:#8b93a7}
+.mg-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mg-rg>div{background:#f7f8fb;border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.mg-rg small{flex-basis:100%;font-weight:800;font-size:12px;color:#555b68;margin-bottom:2px}
+.mg-rg span{background:#fff;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600}.mg-rg span em{font-style:normal;color:#8b93a7;margin-left:4px;font-weight:500}.mg-rg i{color:#a3a8b5;font-size:12.5px}
+.mg-vz{background:#fff;border-radius:22px;padding:34px 22px;text-align:center;max-width:640px;margin:10px auto}.mg-vz b{font-size:19px}.mg-vz p{color:#555b68;line-height:1.5}
+.mc-tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.mc-tb input{flex:1;min-width:240px;border-radius:14px}
+.mc-t{background:#fff;border-radius:18px;overflow:hidden}
+.mc-r{display:grid;grid-template-columns:1.6fr 1fr .5fr 1fr 1.2fr .9fr .8fr;gap:10px;align-items:center;width:100%;border:0;background:none;border-top:1px solid #eef0f5;padding:10px 14px;text-align:left;font:inherit;font-size:13.5px;cursor:pointer}
+.mc-r:hover{background:#f7f8fb}.mc-hh{cursor:default;font-size:12px;font-weight:800;color:#8b93a7;border-top:0;background:#fafbfc}.mc-hh:hover{background:#fafbfc}
+.mc-r b{display:block}.mc-r small{color:#8b93a7}.mc-r span{overflow:hidden;text-overflow:ellipsis}
+.mc-r em{font-style:normal;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:99px;padding:2px 8px}
+@media(max-width:760px){.mc-r{grid-template-columns:1.5fr 1fr .8fr}.mc-r>span:nth-child(3),.mc-r>span:nth-child(4),.mc-r>span:nth-child(5),.mc-r>span:nth-child(6){display:none}}
+.mb-cam .mb-flow,.mb-cam .mb-ft{margin-left:0;margin-right:0}.mb-cam .qbar{padding:0;margin:0 0 8px;justify-content:flex-end}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -2612,7 +2667,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15r";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15p";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -5947,7 +6002,7 @@ Aprovacoes=function(){_AprovB9.apply(this,arguments);const m=$("#main"),g=m.quer
 const MB_E=[["visitante","Primeira visita","👋","#3e63dd","Veio pela primeira vez"],["jesus","Seguir Jesus","💛","#ff7a1a","Decidiu seguir Jesus"],["batismo","Batismo","💧","#1b8fd1","Quer se batizar"],["gc","Grupo de conexão","🏡","#12a594","Vai entrar num GC"],["membro","Membro","🤝","#7c3aed","Curso e recepção de membros"],["voluntario","Servir","🙌","#e93d82","Escolhe onde servir"]];
 const mbEt=x=>x.etapa||(MB_E.some(e=>e[0]==x.t)?x.t:"");
 let mbF="";
-function Membros(){const m=$("#main");m.className="";const L=INTEG.filter(x=>!mbF||(x.st||"novo")==mbF),cui=INTEG.filter(x=>!mbEt(x));
+function Membros0(el){const m=el||$("#main");if(!el)m.className="";const L=INTEG.filter(x=>!mbF||(x.st||"novo")==mbF),cui=INTEG.filter(x=>!mbEt(x));
  m.innerHTML=`<div class="qbar mb-bar"><div class="sm-tt"><h1>Membros</h1><span>O caminho de quem chega na PIB, do primeiro domingo até servir. Quem preenche a área de membros cai aqui.</span></div>
   <div class="sm-nv"><a class="btn cx" href="?membros" target="_blank" rel="noopener">👁 Ver como o membro vê</a><button class="btn cx" id="mbLk">🔗 Link da área de membros</button><button class="btn pri" id="mbNv">+ Pessoa</button></div></div>
  <div class="mb-flow">${MB_E.map(([k,l,i,c,s],n)=>`<div style="--c:${c}"><em>${n+1}</em><b>${i} ${l}</b><small>${s}</small></div>`).join('<span class="mb-ar">›</span>')}</div>
@@ -5955,13 +6010,13 @@ function Membros(){const m=$("#main");m.className="";const L=INTEG.filter(x=>!mb
  <div class="board mb-b">${MB_E.map(([k,l,i,c],n)=>{const C=L.filter(x=>mbEt(x)==k).sort((a,b)=>String(b.iso||b.id).localeCompare(String(a.iso||a.id)));
   return `<section class="col"><div class="colh"><span class="dot" style="background:${c}"></span>${i} ${l}<span class="count">${C.length}</span></div><div class="cards">${C.map(x=>{const st=IST.find(s=>s[0]==(x.st||"novo"))||IST[0];return `<div class="card mb-c" data-ig="${x.id}"><span class="chip" style="background:${st[2]}22;color:${st[2]}">${st[1]}</span><div class="cname">${esc(x.nome||"Sem nome")}</div><div class="sm-s">${esc([x.bairro,x.com,x.resp?"com "+x.resp:""].filter(Boolean).join(" · ")||x.em||"")}</div>${n<MB_E.length-1?`<button class="mb-nx" data-nx="${x.id}">${MB_E[n+1][2]} ${MB_E[n+1][1]} ›</button>`:""}</div>`}).join("")||'<p class="sm-v">—</p>'}</div></section>`}).join("")}
   <section class="col"><div class="colh"><span class="dot" style="background:#2f5b5e"></span>🙏 Oração e cursos<span class="count">${cui.length}</span></div><div class="cards">${cui.map(x=>{const t=IT.find(y=>y[0]==x.t)||IT[0];return `<div class="card mb-c" data-ig="${x.id}"><span class="chip" style="background:${t[3]}22;color:${t[3]}">${t[2]} ${t[1]}</span><div class="cname">${esc(x.nome||"Sem nome")}</div><div class="sm-s">${esc(x.pedido||x.curso||x.em||"")}</div></div>`}).join("")||'<p class="sm-v">—</p>'}</div></section></div>`;
- m.querySelectorAll("[data-mbf]").forEach(b=>b.onclick=()=>{mbF=b.dataset.mbf;Membros()});$("#mbLk").onclick=membrosLink;
+ m.querySelectorAll("[data-mbf]").forEach(b=>b.onclick=()=>{mbF=b.dataset.mbf;Membros()});{const e=m.querySelector("#mbLk");if(e)e.onclick=membrosLink}
  m.querySelectorAll("[data-ig]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-nx]"))return;igModal(INTEG.find(x=>x.id==b.dataset.ig))});
  m.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>{const x=INTEG.find(y=>y.id==b.dataset.nx),i=MB_E.findIndex(e=>e[0]==mbEt(x));if(i<0||i>=MB_E.length-1)return;
   x.hist=x.hist||[];x.hist.push({q:new Date().toISOString(),de:mbEt(x),para:MB_E[i+1][0],por:eu||""});x.etapa=MB_E[i+1][0];x.st="novo";sfx("ok");toast(`${(x.nome||"").split(" ")[0]} foi para ${MB_E[i+1][1]}`);Membros()});
- $("#mbNv").onclick=()=>{const x={id:"ig"+Date.now(),t:"visitante",st:"novo",em:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}),iso:new Date().toISOString(),nome:""};
+ {const e=m.querySelector("#mbNv");if(e)e.onclick=()=>{const x={id:"ig"+Date.now(),t:"visitante",st:"novo",em:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}),iso:new Date().toISOString(),nome:""};
   modal(`<div class="mh"><h2>Nova pessoa</h2><button class="close" data-x>✕</button></div><label class="pb-f"><span>Nome</span><input id="mnN"></label><label class="pb-f"><span>WhatsApp</span><input id="mnT" inputmode="tel"></label><label class="pb-f"><span>Etapa</span><select id="mnE">${MB_E.map(([k,l,i])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select></label><div class="pb-acts2"><button class="btn" id="mnOk">Salvar</button></div>`);
-  $("#mnOk").onclick=()=>{x.nome=$("#mnN").value.trim();x.tel=$("#mnT").value.trim();x.t=$("#mnE").value;if(!x.nome)return toast("Escreva o nome");INTEG.push(x);fecharM();Membros()}}}
+  $("#mnOk").onclick=()=>{x.nome=$("#mnN").value.trim();x.tel=$("#mnT").value.trim();x.t=$("#mnE").value;if(!x.nome)return toast("Escreva o nome");INTEG.push(x);fecharM();Membros()}}}}
 
 /* =====================================================================
    PASTORES · contatos e, logo em cima, a área de cada pastor
@@ -6053,6 +6108,136 @@ function pedidoPop(d){chime();if($("#md").classList.contains("on"))return;
 const _det10=detectar;
 detectar=function(r){const nov=!snap[r.id];_det10(r);if(mode!="equipe"||!pronto)return;const d=r.dados||{};if(nov&&r.tipo=="demanda"&&d.canal=="App do pastor")pedidoPop(d)};
 
+/* =====================================================================
+   PIB Aprova · login dos pastores, cadastro de membros com gráficos,
+   abas Campanhas e Mural fora
+   ===================================================================== */
+{for(const k of ["campanhas","mural"]){const i=ET.findIndex(e=>e[0]==k);if(i>=0)ET.splice(i,1)}}
+const PA_LS="pb_ptok";
+const lsG=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let PALIST=null;
+async function paLista(){if(PALIST)return PALIST;try{const {data}=await sb.rpc("pastores_lista");PALIST=Array.isArray(data)?data:[]}catch(e){PALIST=[]}return PALIST}
+const plIni=n=>String(n||"?").replace(/^(Pra?\.)\s*/,"").split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const PA_COR=["#2f5b5e","#7c3aed","#e5484d","#d98a00","#12a594","#3e63dd","#e93d82","#1b8fd1","#16181d"];
+function paBotoes(L){return L.map((p,i)=>`<button class="pl-b" data-pli="${esc(p.id)}" style="--c:${PA_COR[i%PA_COR.length]}"><i>${esc(plIni(p.n))}</i><span><b>${esc(p.n)}</b><small>${esc(p.fun||"Pastor")}</small></span><em>›</em></button>`).join("")}
+function paLoginModal(p){modal(`<div class="pl-m"><div class="pl-av" style="--c:#2f5b5e">${esc(plIni(p.n))}</div><h2>Olá, ${esc(p.n)}!</h2><p>Para entrar na sua área, digite os <b>4 últimos números</b> do seu WhatsApp.</p>
+ <input id="plCod" class="pl-cod" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="••••"><div class="pl-er" id="plEr"></div>
+ <button class="btn pri pl-ok" id="plOk">Entrar</button><button class="btn cx" data-x>Não sou eu</button></div>`);
+ const i=$("#plCod"),go=async()=>{const c=i.value.replace(/\D/g,"");if(c.length!=4){$("#plEr").textContent="São 4 números";i.focus();return}
+  $("#plOk").disabled=true;$("#plOk").textContent="Entrando…";let r=null;try{const x=await sb.rpc("pastor_entrar",{pid:String(p.id),cod:c});r=x.data;if(x.error)r={erro:x.error.message}}catch(e){r={erro:"Sem conexão. Tente de novo."}}
+  if(r&&r.tok){lsS(PA_LS,{tok:r.tok,n:r.n||p.n});try{sfx&&sfx("ok")}catch(e){}location.href=location.pathname+"?pastor="+r.tok;return}
+  $("#plOk").disabled=false;$("#plOk").textContent="Entrar";$("#plEr").textContent=(r&&r.erro)||"Não deu certo";const b=$(".pl-m");b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk");i.select()};
+ setTimeout(()=>i.focus(),60);i.oninput=()=>{i.value=i.value.replace(/\D/g,"").slice(0,4);$("#plEr").textContent="";if(i.value.length==4)go()};$("#plOk").onclick=go}
+function paLigar(root,L){root.querySelectorAll("[data-pli]").forEach(b=>b.onclick=()=>{const p=L.find(x=>String(x.id)==b.dataset.pli);if(p)paLoginModal(p)});
+ const c=root.querySelector("#plCont");if(c)c.onclick=()=>{const s=lsG(PA_LS);if(s)location.href=location.pathname+"?pastor="+s.tok};
+ const x=root.querySelector("#plSair");if(x)x.onclick=()=>{lsS(PA_LS,null);root.querySelector(".pl-me").remove()}}
+/* página de entrada dos pastores: ?pastores */
+async function pastoresEntrar(){document.body.classList.add("mb-body","pl-body");const w=document.createElement("div");w.className="pl-pg";document.body.appendChild(w);
+ w.innerHTML=`<div class="pl-hd"><img src="${SYMD}" alt=""><div><b>PIB Cuiabá</b><span>Área dos pastores</span></div></div><div class="pl-in"><p class="pl-k">Carregando…</p></div>`;
+ const L=await paLista(),s=lsG(PA_LS);
+ w.querySelector(".pl-in").innerHTML=`<h1>Quem é você?</h1><p class="pl-ld">Toque no seu nome. Depois é só confirmar os 4 últimos números do seu WhatsApp e pronto: você entra na sua área com bloco de notas, ministrações, agenda e pedidos para a Comunicação.</p>
+ ${s?`<div class="pl-me"><button class="btn pri" id="plCont">Continuar como ${esc(s.n)} ›</button><button class="btn cx" id="plSair">Não sou eu</button></div>`:""}
+ <div class="pl-l">${paBotoes(L)||'<p class="pl-k">Nenhum pastor cadastrado ainda.</p>'}</div><p class="pl-ft">Problema para entrar? Fale com a Comunicação da PIB.</p>`;paLigar(w,L)}
+/* área dos ministérios: os nomes dos pastores logo no início */
+const _CliP10=Cliente;
+Cliente=function(){const r=_CliP10.apply(this,arguments);if(typeof cview!="undefined"&&cview!="aprovar")return r;const b=document.querySelector(".pBody");if(!b||b.querySelector(".pl-cx"))return r;
+ const box=document.createElement("div");box.className="pl-cx";box.innerHTML=`<div class="pl-cxh"><b>Pastores</b><span>Toque no seu nome para entrar na sua área</span></div><div class="pl-l sm"><p class="pl-k">Carregando…</p></div>`;b.prepend(box);
+ paLista().then(L=>{const s=lsG(PA_LS);box.querySelector(".pl-l").innerHTML=(s?`<div class="pl-me"><button class="btn pri sm" id="plCont">Continuar como ${esc(s.n)} ›</button><button class="btn cx sm" id="plSair">Não sou eu</button></div>`:"")+paBotoes(L);paLigar(box,L)});return r};
+/* área do pastor: botão sair */
+if(typeof pastorApp=="function"){const _pa10=pastorApp;pastorApp=async function(){const r=await _pa10.apply(this,arguments);setTimeout(()=>{const h=document.querySelector(".pa-cv .mb-br");if(h&&!document.querySelector("#paSair")){const b=document.createElement("button");b.id="paSair";b.className="pa-sair";b.textContent="Trocar de pastor";b.onclick=()=>{lsS(PA_LS,null);location.href=location.pathname+"?pastores"};h.appendChild(b)}},400);return r}}
+/* equipe: link de entrada dos pastores */
+const _PastP10=Pastores;Pastores=function(){_PastP10.apply(this,arguments);const h=$("#paArea .pa-arh");if(h&&!$("#paEnt")){const u=location.origin+location.pathname+"?pastores";
+ h.insertAdjacentHTML("beforeend",`<div class="pa-ent" id="paEnt"><small>Link de entrada de todos os pastores</small><code>${esc(u)}</code><span><button class="btn pri sm" id="paEc">Copiar link</button><a class="btn cx sm" href="${u}" target="_blank" rel="noopener">Testar entrada</a></span></div>`);
+ $("#paEc").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(u);toast("Link de entrada copiado")}}};
+
+/* =====================================================================
+   MEMBROS · cadastro, visão geral com gráficos e relatório do mês
+   ===================================================================== */
+const MEMB=[];COLS.membro=()=>MEMB;
+const MB_ST=[["ativo","Ativo","#1fb45a"],["afastado","Afastado","#d98a00"],["transferido","Transferido","#8b93a7"],["falecido","Falecido","#16181d"]];
+const MB_COMO=["Batismo","Transferência","Aclamação","Reconciliação"];
+let mbAba="geral",mbBusca="",mbMesR=null;
+const idade=n=>{if(!n)return null;const a=D(n),h=D(hojeISO());let x=h.getFullYear()-a.getFullYear();if(h.getMonth()<a.getMonth()||h.getMonth()==a.getMonth()&&h.getDate()<a.getDate())x--;return x};
+const FAIXAS=[["Crianças","0–11",0,11],["Adolescentes","12–17",12,17],["Jovens","18–29",18,29],["Adultos","30–59",30,59],["60+","60 ou mais",60,200]];
+const mbAtivos=()=>MEMB.filter(m=>(m.st||"ativo")=="ativo");
+function barras(L,cor){const mx=Math.max(1,...L.map(x=>x[1]));return `<div class="mg-bs">${L.map(([l,v,s])=>`<div class="mg-b" title="${esc(l)}: ${v}"><span class="mg-l">${esc(l)}${s?`<small>${esc(s)}</small>`:""}</span><span class="mg-t"><i style="width:${Math.max(v?3:0,v*100/mx)}%;background:${cor}"></i></span><b>${v}</b></div>`).join("")}</div>`}
+function colunas(L,cor){const mx=Math.max(1,...L.map(x=>x[1]));return `<div class="mg-cs">${L.map(([l,v,on])=>`<div class="mg-c ${on?"on":""}" title="${esc(l)}: ${v} novo(s)"><b>${v||""}</b><i style="height:${v?Math.max(4,v*100/mx):0}%;background:${cor}"></i><span>${esc(l)}</span></div>`).join("")}</div>`}
+function mbRelatorio(mes){const A=mbAtivos(),ent=MEMB.filter(m=>mesDe(m.desde||"")==mes),sai=MEMB.filter(m=>(m.hist||[]).some(h=>h.st&&h.st!="ativo"&&mesDe(h.q.slice(0,10))==mes)),niv=A.filter(m=>m.nasc&&m.nasc.slice(5,7)==mes.slice(5,7)),sem=A.filter(m=>!m.gc);
+ return {A,ent,sai,niv,sem}}
+function Membros(){const m=$("#main");m.className="wrap pbw";
+ const A=[["geral","Visão geral"],["cad","Cadastro de membros"],["cam","Caminho de quem chega"]];
+ m.innerHTML=`<div class="pb-hd"><div><h1>Membros</h1><p class="lead">Todos os membros da PIB num só lugar, o relatório do mês e o caminho de quem está chegando.</p></div>
+ <div class="pb-acts"><button class="btn pb-ghost" id="mbLk">🔗 Link da área de membros</button><button class="btn" id="mbNv">+ Membro</button></div></div>
+ <div class="pb-bar"><div class="pb-seg">${A.map(([k,l])=>`<button class="${k==mbAba?"on":""}" data-ma="${k}">${l}</button>`).join("")}</div></div><div id="mbBody"></div>`;
+ m.querySelectorAll("[data-ma]").forEach(b=>b.onclick=()=>{mbAba=b.dataset.ma;Membros()});$("#mbLk").onclick=membrosLink;$("#mbNv").onclick=()=>mbModal();
+ const B=$("#mbBody");if(mbAba=="cam"){B.appendChild(mbCaminhoEl())}else if(mbAba=="cad"){B.innerHTML=mbCadastro();mbCadLiga(B)}else{B.innerHTML=mbGeral();mbGeralLiga(B)}}
+function mbGeral(){const hj=hojeISO(),mes=mbMesR||mesDe(hj),R=mbRelatorio(mes),A=R.A;
+ if(!MEMB.length)return `<div class="mg-vz"><b>Vamos catalogar os membros da PIB</b><p>Cadastre um por um em <b>+ Membro</b> ou cole a lista que vocês já têm (planilha, Excel ou Google Sheets) em <b>Importar lista</b>. A partir daí, todo mês sai o relatório com entradas, saídas, aniversariantes e quem ainda está sem grupo de conexão.</p><div class="pb-acts2" style="justify-content:center"><button class="btn" id="mgImp">Importar lista</button><button class="btn pb-ghost" id="mgNv">+ Membro</button></div></div>`;
+ const fx=FAIXAS.map(([l,s,a,b])=>[l,A.filter(m=>{const i=idade(m.nasc);return i!=null&&i>=a&&i<=b}).length,s]),semId=A.filter(m=>idade(m.nasc)==null).length;if(semId)fx.push(["Sem data de nascimento",semId,""]);
+ const grp=(f,top)=>{const o={};A.forEach(m=>{const k=(f(m)||"").trim();if(k)o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,top||8)};
+ const gcs=grp(m=>m.gc),bairros=grp(m=>m.bairro),mins=(()=>{const o={};A.forEach(m=>(m.min||[]).forEach(x=>o[x]=(o[x]||0)+1));return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8)})();
+ const meses=[...Array(12)].map((_,i)=>{const d=D(hj);d.setDate(1);d.setMonth(d.getMonth()-11+i);const k=mesDe(iso(d));return [d.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""),MEMB.filter(x=>mesDe(x.desde||"")==k).length,k==mes]});
+ const sx=[["Mulheres",A.filter(m=>/^f/i.test(m.sexo||"")).length],["Homens",A.filter(m=>/^m/i.test(m.sexo||"")).length]];
+ return `<div class="kpis mg-k"><div class="kpi" style="background:var(--az)"><b>${A.length}</b><span>membros ativos</span></div><div class="kpi" style="background:var(--ve)"><b>${R.ent.length}</b><span>entraram em ${esc(mesNomeCurto(mes))}</span></div><div class="kpi" style="background:var(--vm)"><b>${R.sai.length}</b><span>saíram ou se afastaram</span></div><div class="kpi" style="background:var(--txt)"><b>${A.length?Math.round((A.length-R.sem.length)*100/A.length):0}%</b><span>em grupo de conexão</span></div></div>
+ <div class="mg-g">
+  <div class="pb-card mg-w"><div class="mg-h"><b>Novos membros por mês</b><small>últimos 12 meses</small></div>${colunas(meses,"#3e63dd")}</div>
+  <div class="pb-card"><div class="mg-h"><b>Faixa etária</b><small>membros ativos</small></div>${barras(fx,"#3e63dd")}</div>
+  <div class="pb-card"><div class="mg-h"><b>Grupos de conexão</b><small>${R.sem.length} sem GC</small></div>${gcs.length?barras(gcs,"#12a594"):'<p class="pb-vz">Ninguém com GC cadastrado ainda.</p>'}</div>
+  <div class="pb-card"><div class="mg-h"><b>Onde servem</b><small>ministérios</small></div>${mins.length?barras(mins,"#7c3aed"):'<p class="pb-vz">Ninguém com ministério cadastrado ainda.</p>'}</div>
+  <div class="pb-card"><div class="mg-h"><b>Bairros</b><small>os mais citados</small></div>${bairros.length?barras(bairros,"#d98a00"):'<p class="pb-vz">Sem bairros cadastrados.</p>'}</div>
+  <div class="pb-card"><div class="mg-h"><b>Mulheres e homens</b></div>${barras(sx,"#e93d82")}</div>
+ </div>
+ <div class="pb-card mg-r"><div class="mg-rh"><div><b>Relatório de ${esc(pbMesNome(mes))}</b><small>para levar à reunião de liderança</small></div><div class="pb-mes sm"><button data-mr="-1">←</button><b>${esc(mesNomeCurto(mes))}</b><button data-mr="1">→</button></div><button class="btn" id="mgCp">Copiar relatório</button><button class="btn pb-ghost" id="mgCsv">Baixar planilha</button></div>
+  <div class="mg-rg"><div><small>Entraram · ${R.ent.length}</small>${R.ent.map(x=>`<span>${esc(x.n)}<em>${esc(x.como||"")}</em></span>`).join("")||"<i>ninguém</i>"}</div>
+  <div><small>Saíram ou se afastaram · ${R.sai.length}</small>${R.sai.map(x=>`<span>${esc(x.n)}<em>${esc((MB_ST.find(s=>s[0]==x.st)||[,""])[1])}</em></span>`).join("")||"<i>ninguém</i>"}</div>
+  <div><small>Aniversariantes · ${R.niv.length}</small>${R.niv.sort((a,b)=>a.nasc.slice(8).localeCompare(b.nasc.slice(8))).map(x=>`<span>${esc(x.n)}<em>dia ${+x.nasc.slice(8,10)}</em></span>`).join("")||"<i>ninguém</i>"}</div>
+  <div><small>Sem grupo de conexão · ${R.sem.length}</small>${R.sem.slice(0,12).map(x=>`<span>${esc(x.n)}</span>`).join("")}${R.sem.length>12?`<span><em>e mais ${R.sem.length-12}</em></span>`:""}${R.sem.length?"":"<i>todo mundo tem GC</i>"}</div></div></div>`}
+function mbGeralLiga(B){const g=(s,f)=>{const e=B.querySelector(s);if(e)e.onclick=f};g("#mgImp",mbImportar);g("#mgNv",()=>mbModal());
+ B.querySelectorAll("[data-mr]").forEach(b=>b.onclick=()=>{mbMesR=pbMesMv(mbMesR||mesDe(hojeISO()),+b.dataset.mr);Membros()});
+ g("#mgCp",()=>{const mes=mbMesR||mesDe(hojeISO()),R=mbRelatorio(mes),t=`*Relatório de membros · ${pbMesNome(mes)}*\nMembros ativos: ${R.A.length}\nEntraram: ${R.ent.length}${R.ent.length?" ("+R.ent.map(x=>x.n.split(" ")[0]).join(", ")+")":""}\nSaíram ou se afastaram: ${R.sai.length}\nAniversariantes: ${R.niv.length}\nSem grupo de conexão: ${R.sem.length}`;navigator.clipboard&&navigator.clipboard.writeText(t);toast("Relatório copiado")});
+ g("#mgCsv",mbCsv)}
+function mbCsv(){const H=["nome","whatsapp","nascimento","sexo","bairro","gc","ministerios","membro_desde","como","situacao"],q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
+ const t=[H.join(";"),...MEMB.map(m=>[m.n,m.tel,m.nasc,m.sexo,m.bairro,m.gc,(m.min||[]).join(", "),m.desde,m.como,(MB_ST.find(s=>s[0]==(m.st||"ativo"))||[,""])[1]].map(q).join(";"))].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=`membros-pib-${hojeISO()}.csv`;a.click()}
+function mbCadastro(){const q=mbBusca.toLowerCase(),L=MEMB.filter(m=>!q||[m.n,m.tel,m.bairro,m.gc,(m.min||[]).join(" ")].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(a.n).localeCompare(String(b.n)));
+ return `<div class="mc-tb"><input id="mcB" placeholder="Buscar por nome, telefone, bairro, GC ou ministério" value="${esc(mbBusca)}"><span class="tag">${L.length} de ${MEMB.length}</span><button class="btn pb-ghost" id="mcImp">Importar lista</button><button class="btn pb-ghost" id="mcCsv">Baixar planilha</button></div>
+ ${MEMB.length?`<div class="mc-t"><div class="mc-r mc-hh"><span>Nome</span><span>WhatsApp</span><span>Idade</span><span>GC</span><span>Ministérios</span><span>Membro desde</span><span>Situação</span></div>
+ ${L.map(m=>{const s=MB_ST.find(x=>x[0]==(m.st||"ativo"))||MB_ST[0],i=idade(m.nasc);return `<button class="mc-r" data-mm="${m.id}"><span><b>${esc(m.n)}</b><small>${esc(m.bairro||"")}</small></span><span>${esc(m.tel||"—")}</span><span>${i!=null?i:"—"}</span><span>${esc(m.gc||"—")}</span><span>${esc((m.min||[]).join(", ")||"—")}</span><span>${m.desde?D(m.desde).toLocaleDateString("pt-BR"):"—"}</span><span><em style="--c:${s[2]}">${s[1]}</em></span></button>`}).join("")}</div>`
+ :`<div class="mg-vz"><b>Nenhum membro cadastrado ainda</b><p>Cole a lista que vocês já têm em <b>Importar lista</b> ou cadastre um por um.</p></div>`}`}
+function mbCadLiga(B){const i=B.querySelector("#mcB");if(i){i.oninput=()=>{mbBusca=i.value;const p=i.selectionStart;Membros();const n=$("#mcB");n.focus();n.setSelectionRange(p,p)}}
+ const g=(s,f)=>{const e=B.querySelector(s);if(e)e.onclick=f};g("#mcImp",mbImportar);g("#mcCsv",mbCsv);
+ B.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>mbModal(MEMB.find(x=>String(x.id)==b.dataset.mm)))}
+function mbModal(x){const nv=!x;x=x||{id:Date.now(),st:"ativo",desde:hojeISO(),como:"Batismo",min:[]};const mins=MIN_ALL.map(m=>Array.isArray(m)?m[0]:(m&&(m.n||m.nome))||m).filter(x=>typeof x=="string");
+ modal(`<div class="mh"><h2>${nv?"Novo membro":esc(x.n)}</h2><button class="close" data-x>✕</button></div>
+ <label class="pb-f"><span>Nome completo</span><input id="mfN" value="${esc(x.n||"")}"></label>
+ <div class="pb-2"><label class="pb-f"><span>WhatsApp</span><input id="mfT" inputmode="tel" value="${esc(x.tel||"")}"></label><label class="pb-f"><span>Nascimento</span><input id="mfD" type="date" value="${esc(x.nasc||"")}"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Sexo</span><select id="mfS"><option></option>${["Feminino","Masculino"].map(s=>`<option ${x.sexo==s?"selected":""}>${s}</option>`).join("")}</select></label><label class="pb-f"><span>Bairro</span><input id="mfB" value="${esc(x.bairro||"")}"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Grupo de conexão</span><input id="mfG" value="${esc(x.gc||"")}" placeholder="Nome do GC ou do líder"></label><label class="pb-f"><span>Membro desde</span><input id="mfE" type="date" value="${esc(x.desde||"")}"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Como entrou</span><select id="mfC">${MB_COMO.map(s=>`<option ${x.como==s?"selected":""}>${s}</option>`).join("")}</select></label><label class="pb-f"><span>Situação</span><select id="mfX">${MB_ST.map(([k,l])=>`<option value="${k}" ${(x.st||"ativo")==k?"selected":""}>${l}</option>`).join("")}</select></label></div>
+ <div class="pb-k" style="margin:10px 0 6px">Onde serve</div><div class="pb-chips">${mins.map(n=>`<button class="pb-ch sm ${(x.min||[]).includes(n)?"on":""}" data-mfm="${esc(n)}" style="--c:${CL[n]||"#3e63dd"}">${esc(n)}</button>`).join("")}</div>
+ <label class="pb-f" style="margin-top:10px"><span>Anotações</span><textarea id="mfO" rows="2">${esc(x.obs||"")}</textarea></label>
+ <div class="pb-acts2">${nv?"":`<button class="btn pb-del" id="mfDel">Excluir</button>`}<button class="btn" id="mfOk">Salvar</button></div>`);
+ const sel=new Set(x.min||[]);$("#md").querySelectorAll("[data-mfm]").forEach(b=>b.onclick=()=>{const n=b.dataset.mfm;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle("on")});
+ $("#mfOk").onclick=()=>{const n=$("#mfN").value.trim();if(!n)return toast("Escreva o nome");const st=$("#mfX").value;
+  if((x.st||"ativo")!=st){x.hist=x.hist||[];x.hist.push({q:new Date().toISOString(),st,por:eu||""})}
+  Object.assign(x,{n,tel:$("#mfT").value.trim(),nasc:$("#mfD").value,sexo:$("#mfS").value,bairro:$("#mfB").value.trim(),gc:$("#mfG").value.trim(),desde:$("#mfE").value,como:$("#mfC").value,st,min:[...sel],obs:$("#mfO").value.trim()});
+  if(nv)MEMB.push(x);fecharM();sfx&&sfx("ok");toast(nv?"Membro cadastrado":"Salvo");Membros()};
+ const d=$("#mfDel");if(d)d.onclick=()=>{if(!d.dataset.ok){d.dataset.ok=1;d.textContent="Tocar de novo para excluir";return}MEMB.splice(MEMB.indexOf(x),1);fecharM();Membros()}}
+function mbImportar(){modal(`<div class="mh"><h2>Importar lista de membros</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 8px">Copie da planilha (Excel ou Google Sheets) e cole aqui, com a primeira linha de títulos. O app reconhece colunas como <b>nome, whatsapp/telefone, nascimento, sexo, bairro, gc, ministério, membro desde, como entrou</b>. Datas como 15/03/1990 ou 1990-03-15.</p>
+ <textarea id="miT" rows="10" placeholder="nome	whatsapp	nascimento	bairro	gc&#10;Maria Souza	65999990000	15/03/1990	CPA	GC Família"></textarea><div id="miP" class="tag" style="margin-top:6px"></div>
+ <div class="pb-acts2"><button class="btn" id="miOk">Importar</button></div>`,"wide");
+ const dt=s=>{s=String(s||"").trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(m){let y=+m[3];if(y<100)y+=y>30?1900:2000;return `${y}-${String(m[2]).padStart(2,"0")}-${String(m[1]).padStart(2,"0")}`}m=s.match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:""};
+ const parse=()=>{const L=$("#miT").value.split(/\r?\n/).filter(l=>l.trim());if(L.length<2)return [];const sp=L[0].includes("\t")?"\t":L[0].includes(";")?";":",";
+  const H=L[0].split(sp).map(h=>h.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""));const col=re=>H.findIndex(h=>re.test(h));
+  const C={n:col(/^nome|name/),tel:col(/whats|tel|cel|fone/),nasc:col(/nasc|aniver/),sexo:col(/sexo|genero/),bairro:col(/bairro/),gc:col(/^gc|grupo|celula/),min:col(/minist|serve/),desde:col(/desde|entrada|membro/),como:col(/como|forma/)};
+  return L.slice(1).map(l=>{const c=l.split(sp).map(x=>x.trim().replace(/^"|"$/g,""));const g=k=>C[k]>=0?c[C[k]]||"":"";return {n:g("n"),tel:g("tel"),nasc:dt(g("nasc")),sexo:/^f/i.test(g("sexo"))?"Feminino":/^m/i.test(g("sexo"))?"Masculino":"",bairro:g("bairro"),gc:g("gc"),min:g("min")?g("min").split(/[,/]/).map(x=>x.trim()).filter(Boolean):[],desde:dt(g("desde")),como:g("como")||"",st:"ativo"}}).filter(x=>x.n)};
+ $("#miT").oninput=()=>{const P=parse();$("#miP").textContent=P.length?`${P.length} membro(s) encontrados. Ex.: ${P.slice(0,3).map(x=>x.n).join(", ")}`:""};
+ $("#miOk").onclick=()=>{const P=parse();if(!P.length)return toast("Não encontrei nomes na lista");const ex=new Set(MEMB.map(m=>String(m.n).toLowerCase()));let n=0,id=Date.now();P.forEach(x=>{if(ex.has(x.n.toLowerCase()))return;x.id=id++;MEMB.push(x);n++});fecharM();toast(`${n} membro(s) importados${P.length-n?` · ${P.length-n} já existiam`:""}`);mbAba="geral";Membros()}}
+/* o caminho de quem chega: o quadro que já existia */
+function mbCaminhoEl(){const d=document.createElement("div");d.className="mb-cam";Membros0(d);const tt=d.querySelector(".sm-tt");if(tt)tt.remove();const nv=d.querySelector(".sm-nv");if(nv){const lk=nv.querySelector("#mbLk");if(lk)lk.remove()}return d}
+{const i=CX_NAV.findIndex(x=>x[0]=="mural");if(i>=0)CX_NAV.splice(i,1)}
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -6072,7 +6257,7 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
-if(TOKP)pastorApp();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
+if(TOKP)pastorApp();else if(new URLSearchParams(location.search).has("pastores"))pastoresEntrar();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
 </script></body></html>
