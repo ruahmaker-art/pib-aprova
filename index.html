@@ -1187,6 +1187,178 @@ html:has(body.pbck-body),body.pbck-body{margin:0;background:#0b0b0c!important;mi
 .btn.sm{height:32px;padding:0 12px;font-size:13px}
 .at-p>span:not(.pb-av){flex:1;display:flex;flex-direction:column}.at-p>.pb-av,.at-h>.pb-av{flex:none}
 .mn-t small{display:block}
+/* ===== áreas / navegação ===== */
+#tabs{gap:6px!important;align-items:center}
+#tabs a.hb{--h:#16181d;padding:9px 14px;border-radius:999px;font-weight:800;font-size:14px;color:#3b3f4a;background:transparent;transition:background .25s,color .25s,transform .2s}
+#tabs a.hb:hover{background:color-mix(in srgb,var(--h) 12%,#fff);color:var(--h)}
+#tabs a.hb.on{background:var(--h);color:#fff;box-shadow:0 8px 18px -8px var(--h)}
+#tabs .lt-b{border:0;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff7a1a,#e93d82 45%,#7c3aed);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 18px -8px #7c3aed}
+#pbSub{display:none}
+#pbSub.on{display:flex;gap:8px;padding:10px max(2vw,14px);background:color-mix(in srgb,var(--h) 7%,#fff);border-bottom:1px solid color-mix(in srgb,var(--h) 18%,#fff);overflow-x:auto;animation:pbIn .3s both}
+#pbSub a{display:flex;gap:6px;align-items:center;padding:7px 13px;border-radius:12px;font-weight:700;font-size:13.5px;color:color-mix(in srgb,var(--h) 70%,#000);text-decoration:none;white-space:nowrap;background:#fff;border:1.5px solid color-mix(in srgb,var(--h) 22%,#fff);transition:.2s}
+#pbSub a.on{background:var(--h);color:#fff;border-color:var(--h)}#pbSub a i{font-style:normal}
+.mbox.lt-m{background:linear-gradient(160deg,#16181d,#2a1830 60%,#16181d);color:#fff}
+.lt-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}.lt-hd small{opacity:.6;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}.lt-hd h2{margin:2px 0 0;font-size:26px}.lt-hd .close{background:#ffffff1a;color:#fff}
+.lt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lt-s{background:color-mix(in srgb,var(--h) 22%,#16181d);border:1px solid color-mix(in srgb,var(--h) 45%,transparent);border-radius:20px;padding:12px;animation:ltIn .45s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--j)*45ms)}
+.lt-s>b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px 4px;color:color-mix(in srgb,var(--h) 55%,#fff)}
+.lt-s>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--h);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;transition:transform .2s,filter .2s}.lt:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.1)}.lt i{font-style:normal;font-size:22px}
+.lt-ft{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}.lt-ft .btn{background:#ffffff14;color:#fff;box-shadow:none}
+@keyframes ltIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.md.on .mbox{animation:mbPop .38s cubic-bezier(.2,1.3,.4,1)}@keyframes mbPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#bnav .bi{font-size:19px;line-height:1;font-style:normal}
+/* ===== stories ===== */
+.st-bar{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}.st-bar::-webkit-scrollbar{display:none}
+.st-o{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex:none;width:76px;animation:pbIn .4s both;animation-delay:calc(var(--j)*40ms)}
+.st-o span{width:70px;height:70px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--c),#ff7a1a,#e93d82,var(--c));display:grid;place-items:center}
+.st-o span i{width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-size:28px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.st-o.v span{background:#d3d6de}.st-o b{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.st-ov{position:fixed;inset:0;z-index:300;background:#000d;backdrop-filter:blur(10px);display:grid;place-items:center;animation:fdIn .25s}.st-ov.out{opacity:0;transition:.25s}
+@keyframes fdIn{from{opacity:0}}
+.st-card{position:relative;width:min(420px,100vw);height:min(760px,100dvh);border-radius:24px;overflow:hidden;background:radial-gradient(120% 80% at 20% 0%,color-mix(in srgb,var(--bg) 70%,#fff),var(--bg) 55%,color-mix(in srgb,var(--bg) 60%,#000));color:#fff;animation:stIn .35s cubic-bezier(.2,1.2,.4,1)}
+@media(max-width:500px){.st-card{border-radius:0}}
+@keyframes stIn{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.st-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
+.st-pg{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}.st-pg i{flex:1;height:3px;border-radius:3px;background:#ffffff55;overflow:hidden;position:relative}.st-pg i.f{background:#fff}.st-pg i.a::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:stBar 6.5s linear forwards}
+@keyframes stBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.st-hd{position:absolute;top:26px;left:14px;right:14px;display:flex;align-items:center;gap:10px;z-index:3}.st-hd span{width:34px;height:34px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}.st-hd b{flex:1;font-size:14px}.st-x{border:0;background:#ffffff26;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px}
+.st-tx{position:absolute;left:24px;right:24px;bottom:56px;z-index:3;animation:pbIn .4s both}.st-tx small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;opacity:.85}.st-tx h2{font-size:clamp(30px,8vw,42px);line-height:1.02;margin:8px 0;letter-spacing:-.02em}.st-tx em{display:inline-block;font-style:normal;font-weight:800;background:#ffffff26;border-radius:10px;padding:6px 10px;font-size:15px}.st-tx p{font-size:16px;line-height:1.45;opacity:.92;white-space:pre-wrap}
+.st-cta{position:relative;z-index:5;border:0;border-radius:14px;background:#fff;color:#16181d;font-weight:800;padding:12px 18px;font-size:15px;cursor:pointer;margin-top:8px}
+.st-l,.st-r{position:absolute;top:80px;bottom:0;width:35%;border:0;background:none;z-index:2;cursor:pointer}.st-l{left:0}.st-r{right:0;width:65%}
+/* ===== início ===== */
+.ini-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ini-hd small{color:var(--sub);font-weight:700;text-transform:capitalize}.ini-hd h1{margin:2px 0 0;font-size:34px;letter-spacing:-.02em}
+.fy-k,.mb-k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:6px 0 10px}
+.fy-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.fy-c{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(20,20,40,.07);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;animation:pbIn .45s both}
+.fy-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.fy-t b{font-size:15px}.fy-t a{font-size:13px;font-weight:700;color:var(--az);text-decoration:none}
+.fy-pr{background:linear-gradient(135deg,#16181d,#2b2f3a);color:#fff}.fy-n{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.fy-n a{display:flex;flex-direction:column;gap:2px;background:#ffffff12;border-radius:14px;padding:10px;color:#fff;text-decoration:none}.fy-n i{font-style:normal}.fy-n em{font-style:normal;font-size:26px;font-weight:900}.fy-n span{font-size:12px;opacity:.8}
+.fy-cu{background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff}.fy-cu small{opacity:.8;font-weight:700}.fy-cu b{font-size:26px;letter-spacing:-.01em}.fy-cu em{font-style:normal;font-size:20px;font-weight:800}.fy-cu span{opacity:.85;font-size:13px}
+.fy-bq{background:radial-gradient(120% 120% at 0% 0%,#a52a45,#5a1426 55%,#1f4d3a);color:#fff}.fy-bq small{opacity:.8;font-weight:700}.fy-bq b{font-size:28px;font-family:Georgia,serif;font-style:italic}.fy-bq em{font-style:normal;align-self:flex-start;background:#ffffff26;border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wk>div{background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:2px solid transparent}.wk>div.hj{border-color:var(--c);background:var(--c);color:#fff}
+.wk small{font-size:10.5px;font-weight:800;text-transform:uppercase;opacity:.75}.wk i{font-style:normal;font-size:20px}.wk b{font-size:11px;line-height:1.2}
+.wk.big{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.wk.big>div{align-items:flex-start;text-align:left;padding:14px;border-radius:18px;background:var(--c);color:#fff;animation:ltIn .45s both;animation-delay:calc(var(--j,0)*50ms)}.wk.big>div.hj{outline:3px solid #16181d;outline-offset:2px}.wk.big i{font-size:26px}.wk.big b{font-size:15px}.wk.big p{margin:2px 0 0;font-size:12.5px;opacity:.9;line-height:1.35}.wk.big span{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.wk.big em{font-style:normal;font-size:11px;font-weight:800;background:#ffffff2b;border-radius:7px;padding:2px 7px}
+.yt-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px}
+.yt-c{border:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:0;font:inherit;color:inherit;animation:pbIn .4s both;animation-delay:calc(var(--j)*40ms)}
+.yt-th{aspect-ratio:16/9;border-radius:14px;background:#16181d center/cover;display:grid;place-items:center;position:relative;overflow:hidden}.yt-th i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#ff0033;color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 6px 16px #0006;transition:transform .2s}.yt-c:hover .yt-th i{transform:scale(1.15)}
+.yt-c b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.yt-c small{color:var(--sub);font-size:12px}
+.yt-fr{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}.yt-fr iframe{width:100%;height:100%;border:0}
+.ev-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto}.ev-r button{border:0;background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--c)}.ev-r span{display:flex;gap:4px;align-items:baseline}.ev-r span b{font-size:22px}.ev-r small{color:var(--sub);font-size:12px}
+.mu-i{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eef0f4}.mu-i:last-child{border:0}.mu-d{width:36px;height:36px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}.mu-i b{font-size:13.5px}.mu-i b small{color:var(--sub);font-weight:600}.mu-i p{margin:3px 0;font-size:14px;line-height:1.4}.mu-i small{color:var(--sub);font-size:11.5px}
+.mu-new{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}.mu-new select,.mu-new textarea{border:1.5px solid #e4e6ed;border-radius:12px;padding:10px;font:inherit;background:#fff}
+/* ===== banquete ===== */
+.bqw{max-width:1100px}.bq-tb{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.bq-hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 28px;color:#f7ecd8;background:radial-gradient(90% 120% at 0% 0%,#a52a45 0%,#5a1426 45%,#2b0a13 100%);box-shadow:0 20px 50px -20px #5a1426;animation:pbIn .5s both}
+.bq-or{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#1f4d3a 0 40%,transparent 41%),radial-gradient(circle,#d9b46a33 0 60%,transparent 61%);opacity:.9}
+.bq-hero small{text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:12px;opacity:.85;position:relative}.bq-hero h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(38px,7vw,68px);margin:6px 0 4px;letter-spacing:-.01em;position:relative;color:#fff}.bq-hero p{margin:0;opacity:.85;position:relative}
+.bq-cd{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}.bq-cd div{background:#ffffff14;border:1px solid #ffffff24;border-radius:16px;padding:10px 14px;display:flex;flex-direction:column}.bq-cd b{font-size:24px;color:#fff}.bq-cd span{font-size:12px;opacity:.8}
+.bq-sec{margin-top:24px}.bq-sec h3{font-size:18px;margin:0 0 10px}
+.bq-se{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.bq-se div{border-radius:18px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:3px;animation:ltIn .45s both;animation-delay:calc(var(--j)*60ms)}.bq-se .r{background:#7a1f35}.bq-se .g{background:#1f4d3a}.bq-se div.pas{opacity:.55}.bq-se div.hj{outline:3px solid #d9b46a;outline-offset:2px}.bq-se small{opacity:.85;font-weight:700;font-size:12px}.bq-se b{font-size:18px;font-family:Georgia,serif;font-style:italic}.bq-se span{font-size:13px;opacity:.9}.bq-se em{font-style:normal;font-size:11.5px;font-weight:800;background:#ffffff22;border-radius:7px;padding:2px 8px;align-self:flex-start;margin-top:4px}
+.bq-ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.bq-ac div{border-radius:16px;padding:14px;font-weight:700;font-size:14px;line-height:1.35;animation:ltIn .45s both;animation-delay:calc(var(--j)*60ms)}.bq-ac .r{background:#f6e7ea;color:#5a1426}.bq-ac .g{background:#e5f1ea;color:#1f4d3a}
+/* ===== planner ===== */
+.pl-rt{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(20,20,40,.07)}
+.pl-cp{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pl-cp span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:#fff;border-radius:999px;padding:6px 12px}.pl-cp i{width:10px;height:10px;border-radius:50%;background:var(--c)}.pl-cp .ev i{background:#16181d}
+.pl-cal{background:#fff;border-radius:22px;padding:12px;box-shadow:0 8px 22px rgba(20,20,40,.07);overflow-x:auto}
+.pl-h,.pl-w{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px}.pl-h b{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);padding:4px 6px}.pl-w{margin-top:6px}
+.pl-d{min-height:104px;border-radius:14px;padding:8px;background:color-mix(in srgb,var(--c) 9%,#fff);border-top:4px solid var(--c);display:flex;flex-direction:column;gap:4px;transition:transform .2s}.pl-d:hover{transform:translateY(-2px)}.pl-d.pas{opacity:.45}.pl-d.hj{background:var(--c);color:#fff;box-shadow:0 10px 20px -10px var(--c)}
+.pl-dn{display:flex;align-items:baseline;gap:5px}.pl-dn b{font-size:18px}.pl-dn small{font-size:11px;text-transform:uppercase;font-weight:800;opacity:.7}.pl-dn em{margin-left:auto;font-style:normal;font-size:12px}.pl-dn .st-ok{color:#1fb45a}.pl-dn .st-on{color:#ff7a1a}
+.pl-it{font-size:12.5px;font-weight:800;line-height:1.25;display:flex;gap:4px}.pl-it i{font-style:normal}
+.pl-c{align-self:flex-start;font-size:10.5px;font-weight:800;color:#fff;background:var(--cc);border-radius:6px;padding:2px 6px}.pl-e{font-size:11px;opacity:.8;line-height:1.2}
+.rt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.rt-i{display:flex;flex-direction:column;gap:6px;border-left:5px solid var(--c);background:#f6f7fb;border-radius:12px;padding:10px}.rt-i input,.rt-i textarea{border:1.5px solid #e4e6ed;border-radius:8px;padding:6px 8px;font:inherit}.rt-i input[type=color]{height:32px;padding:2px}
+/* ===== integração ===== */
+.ig-t{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.ig-t button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#fff;color:var(--ink);display:flex;gap:6px;align-items:center}.ig-t button.on{background:var(--c);color:#fff}.ig-t em{font-style:normal;background:#00000014;border-radius:999px;padding:0 7px;font-size:12px}
+.ig-b{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto}
+.ig-col{background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:200px}.ig-h{display:flex;gap:8px;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:4px}.ig-h i{width:10px;height:10px;border-radius:50%;background:var(--c)}.ig-h em{margin-left:auto;font-style:normal;color:var(--sub)}
+.ig-c{border:0;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px;border-left:4px solid var(--t);box-shadow:0 4px 12px rgba(20,20,40,.05);animation:pbIn .3s both}.ig-c small{font-size:11.5px;font-weight:800;color:var(--t)}.ig-c b{font-size:14.5px}.ig-c span{font-size:12.5px;color:var(--sub)}.ig-c em{font-style:normal;font-size:11px;color:var(--sub)}
+/* ===== área de membros ===== */
+body.mb-body{background:#0e0f12;margin:0}
+.mb{max-width:520px;margin:0 auto;min-height:100dvh;background:#f4f2ee;position:relative;padding-bottom:96px}
+.mb-cv{height:200px;background:radial-gradient(90% 140% at 10% 0%,#ff7a1a 0%,#e93d82 35%,#7c3aed 70%,#2f5b5e 100%);position:relative;border-radius:0 0 30px 30px;overflow:hidden}
+.mb-cv::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.4' fill='white' fill-opacity='.35'/%3E%3C/svg%3E")}
+.mb-br{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:12px;align-items:center;color:#fff;z-index:2}.mb-lg{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 20px #0003}.mb-lg img{width:100%;height:100%;object-fit:cover}.mb-br b{font-size:24px;display:block;letter-spacing:-.01em}.mb-br small{opacity:.9;font-weight:600}
+#mbM{padding:16px}.mb-ld{text-align:center;padding:40px;color:#888}
+.mb .st-o b{color:#16181d}
+.mb-cu{background:linear-gradient(140deg,#2f5b5e,#16494b);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px -12px #16494b}.mb-cu small{opacity:.8;font-weight:700}.mb-cu b{font-size:26px}.mb-cu em{font-style:normal;font-weight:800;font-size:18px}
+.mb-pa{background:#fff;border-radius:22px;padding:14px;margin-top:14px}.mb-pa>b{font-size:15px}.mb-pa div{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}.mb-pa button{flex:none;border:0;border-radius:16px;padding:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#000);font-weight:800;font-size:13px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:120px;cursor:pointer;text-align:left}.mb-pa i{font-style:normal;font-size:24px}
+.mb-bq{width:100%;border:0;margin-top:14px;border-radius:22px;padding:20px;text-align:left;cursor:pointer;color:#fff;background:radial-gradient(120% 120% at 0% 0%,#a52a45,#5a1426 55%,#1f4d3a);display:flex;flex-direction:column;gap:4px;font:inherit}.mb-bq small{opacity:.8;font-weight:700}.mb-bq b{font-family:Georgia,serif;font-style:italic;font-size:30px}.mb-bq span{opacity:.9;font-size:13.5px}
+.mb .mb-k{margin-top:20px}
+.mb-evs{display:flex;flex-direction:column;gap:8px}.mb-ev{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;border-left:5px solid var(--c)}.mb-ev>span{display:flex;flex-direction:column;align-items:center;width:44px}.mb-ev>span b{font-size:22px;line-height:1}.mb-ev>span small{font-size:11px;text-transform:uppercase;font-weight:800;color:var(--sub)}.mb-ev div{display:flex;flex-direction:column}.mb-ev div b{font-size:15px}.mb-ev div small{color:var(--sub);font-size:12.5px}.mb-ev em{font-style:normal;font-size:12px;font-weight:800;color:var(--c)}
+.mb .mu-i{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;border:0}
+.mb-hi{background:#16181d;color:#fff;border-radius:24px;padding:20px}.mb-hi small{opacity:.6;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:11px}.mb-hi h2{margin:4px 0 6px;font-size:28px}.mb-hi p{margin:0;opacity:.8;line-height:1.45}.mb-vb{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.mb-vb span{background:var(--c);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.mb-gr{margin-top:18px}.mb-gk{display:flex;align-items:baseline;gap:8px;margin:0 0 8px 4px}.mb-gk b{font-size:18px;color:var(--c)}.mb-gk small{color:var(--sub)}
+.mb-pc{width:100%;border:0;background:#fff;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer;margin-bottom:8px;font:inherit;box-shadow:0 6px 16px rgba(20,20,40,.06);transition:transform .2s}.mb-pc:hover{transform:translateX(3px)}
+.mb-pi{width:52px;height:52px;border-radius:16px;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 8px 16px -8px var(--c)}.mb-pc div{flex:1;display:flex;flex-direction:column;gap:2px}.mb-pc b{font-size:16px}.mb-pc small{color:var(--sub);font-size:13px;line-height:1.35}.mb-pc em{font-style:normal;font-size:24px;color:var(--c)}
+.mb-fx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mb-fx div{background:var(--c);color:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px}.mb-fx small{opacity:.8;font-weight:700;font-size:11.5px}.mb-fx b{font-size:14px;line-height:1.2}.mb-fx em{font-style:normal;font-weight:800}
+.mbpl .pl-rt,.mbpl .pl-cal{box-shadow:none}.mbpl .pl-h,.mbpl .pl-w{grid-template-columns:repeat(7,minmax(92px,1fr))}
+.mb-nv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 24px));display:flex;gap:4px;background:#16181df2;backdrop-filter:blur(16px);border-radius:24px;padding:6px;z-index:50;box-shadow:0 18px 40px -14px #000}
+.mb-nv button{flex:1;border:0;background:none;color:#ffffffa6;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11px;padding:8px 2px;border-radius:18px;cursor:pointer;font-family:inherit}.mb-nv button i{font-style:normal;font-size:20px}.mb-nv button.on{background:#fff;color:#16181d}
+.mbq .bq-hero{border-radius:24px;padding:26px 20px}
+.mbox.mbf-m{padding:0;overflow:hidden;max-width:520px}
+.mbf-cv{position:relative;padding:26px 22px 20px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 55%,#000))}.mbf-cv>span{font-size:44px}.mbf-cv small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:11px;opacity:.85;margin-top:6px}.mbf-cv h2{margin:4px 0;font-size:30px}.mbf-cv p{margin:0;opacity:.9}.mbf-cv .close{position:absolute;top:14px;right:14px;background:#ffffff2b;color:#fff}
+.mbf{padding:18px 20px 22px}.mbf .pb-f input,.mbf .pb-f textarea{width:100%}
+.mbf-ok{width:100%;border:0;border-radius:16px;padding:15px;font-weight:900;font-size:16px;color:#fff;background:var(--c);cursor:pointer;margin-top:10px;box-shadow:0 12px 24px -12px var(--c);font-family:inherit}
+.mbf-done{text-align:center;padding:40px 24px 26px;position:relative;overflow:hidden}.mbf-done>span{font-size:60px;display:block;animation:mbPop .6s cubic-bezier(.2,1.6,.4,1)}.mbf-done h2{font-size:32px;margin:8px 0}.mbf-done p{color:var(--sub);font-size:16px;line-height:1.45}
+.cf i{position:absolute;top:-10px;left:calc(var(--i)*5.6%);width:8px;height:14px;border-radius:3px;background:hsl(calc(var(--i)*40),85%,58%);animation:cf 1.6s ease-in calc(var(--i)*40ms) forwards}
+@keyframes cf{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.fy-g{align-items:start}.fy-wk .wk b{font-size:10.5px;overflow-wrap:anywhere;hyphens:auto}.fy-wk .wk>div{padding:8px 3px}
+.yt-r{grid-auto-columns:minmax(220px,280px)}
+.pl-cp .pl-evk i{background:#16181d}
+.mbox .lt{color:#fff!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-decoration:none!important}
+.mbox .lt span{color:#fff}
+body.mb-body .md{z-index:400}body.mb-body .over{z-index:390}body.mb-body:has(.md.on) .mb-nv{display:none}
+body.mb-body #toast{z-index:500}
+body.mb-body>header.top,body.mb-body>#main,body.mb-body>#bnav,body.mb-body>#pbSub{display:none!important}
+.mbf .pb-f{margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+/* ===== identidade · O Grande Banquete ===== */
+:root{--bqv:#17372C;--bqv2:#244a3b;--bqo:#5d6b3f;--bqc:#F3EDE2;--bqb:#7E1B0F;--bqf:#9a3b1f;--bqg:#B8935A}
+.bqw{background:var(--bqc);border-radius:28px;padding:18px;color:#2a2118}
+.bq-hero{background:radial-gradient(120% 90% at 15% 0%,var(--bqv2),var(--bqv) 55%,#0f2a20);color:var(--bqc);box-shadow:0 24px 60px -24px #0f2a20;padding:44px 32px 30px;text-align:center}
+.bq-hero::before{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.bq-or{display:none}
+.bq-emb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(80px,17vw,220px);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px #ffffff14;text-shadow:0 2px 0 #00000026,0 -1px 0 #ffffff0d;white-space:nowrap;pointer-events:none;user-select:none}
+.bq-hero small{color:var(--bqg);letter-spacing:.3em;font-size:11px}
+.bq-lt{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px!important;font-style:normal!important;line-height:1}
+.bq-lt .og,.og{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:400;letter-spacing:.42em;font-size:clamp(13px,2vw,18px);color:var(--bqg);display:block;padding-left:.42em}
+.bq-lt .bn{font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;font-size:clamp(64px,11vw,128px);color:var(--bqc);margin-top:-4px;text-shadow:0 4px 18px #0006}
+.bq-vs{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(17px,2.3vw,22px);color:#eadfcb;opacity:1!important}.bq-vs em{display:block;font-style:normal;font-family:inherit;letter-spacing:.2em;font-size:12px;color:var(--bqg);margin-top:6px;text-transform:uppercase}
+.bq-cd{justify-content:center}.bq-cd div{background:#ffffff0d;border:1px solid #B8935A55;border-radius:4px;min-width:130px}.bq-cd b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:500;color:var(--bqc)}.bq-cd span{color:#d9ccb3;letter-spacing:.04em}
+.bq-sec h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:26px;color:var(--bqv);display:flex;align-items:center;gap:12px}.bq-sec h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bqg),transparent)}
+.bq-sec .tag{color:#6b5d4b}
+.bq-se div{border-radius:6px;border:1px solid #B8935A66;position:relative}.bq-se .r{background:linear-gradient(160deg,#8e2414,var(--bqb))}.bq-se .g{background:linear-gradient(160deg,var(--bqv2),var(--bqv))}.bq-se b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500}.bq-se small{color:var(--bqg);letter-spacing:.06em}.bq-se em{background:#B8935A33;color:#f3e6c8;border-radius:3px}.bq-se div.hj{outline:2px solid var(--bqg)}
+.bq-ac .r{background:#efe2db;color:var(--bqb);border-left:3px solid var(--bqb);border-radius:6px}.bq-ac .g{background:#e1e8e1;color:var(--bqv);border-left:3px solid var(--bqv);border-radius:6px}
+.bq-lema{margin:26px 0 0;text-align:center;font-family:"Pinyon Script",cursive;font-size:clamp(40px,7vw,64px);color:var(--bqb)}
+.bqw .wk.big>div{border-radius:6px}
+.bqw .ev-ci{background:#fff8ee;border:1px solid #e8dcc6}
+.bqw .yt-th{border-radius:6px;border:1px solid #B8935A55}.bqw .yt-th i{background:var(--bqb)}
+.bq-tb .btn{background:var(--bqv)!important;color:var(--bqc)!important;box-shadow:none!important}
+.fy-bq,.mb-bq{background:radial-gradient(120% 120% at 0% 0%,var(--bqv2),var(--bqv) 60%,#0f2a20)!important;border:1px solid #B8935A55}
+.fy-bq b,.mb-bq b{font-family:"Pinyon Script",cursive!important;font-style:normal!important;font-size:46px!important;font-weight:400!important;line-height:1;color:var(--bqc)}.fy-bq b .og,.mb-bq b .og{margin-bottom:2px}
+.fy-bq small,.mb-bq small{color:var(--bqg)!important;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}.fy-bq em{background:#B8935A33!important;color:#f3e6c8}
+#tabs a.hb[href="#banquete"].on{background:linear-gradient(120deg,var(--bqb),#5a120a)}
+.mbq{padding:0;background:var(--bqc)}
+.bq-lt::after,.bqw h1::after{display:none!important}.bq-wk>div{border:1px solid #B8935A55}.bq-wk small{color:#d9c39a!important;opacity:1!important}
+/* ===== área do pastor ===== */
+.pa-cv{background:radial-gradient(120% 140% at 10% 0%,#2f5b5e 0%,#17372C 55%,#0f2a20 100%)}
+.pa-hi{padding:6px 4px 4px}.pa-hi small{color:var(--sub);font-weight:700;text-transform:capitalize}.pa-hi h2{font-size:28px;margin:6px 0}.pa-hi p{margin:0;color:var(--sub);line-height:1.45}
+.pa-lb{width:100%;border:0;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border-left:5px solid var(--c);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;box-shadow:0 6px 16px rgba(20,20,40,.06);animation:pbIn .35s both}.pa-lb>span{font-size:24px}.pa-lb div{flex:1;display:flex;flex-direction:column}.pa-lb b{font-size:15px}.pa-lb small{color:var(--sub);font-size:13px;line-height:1.35}.pa-lb em{font-style:normal;color:var(--c);font-size:22px}
+.pa-qk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.pa-qk button{border:0;border-radius:18px;background:#fff;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,40,.06);text-align:left}.pa-qk i{font-style:normal;font-size:24px}.pa-qk.big button b{font-size:15px}.pa-qk.big button small{color:var(--sub);font-weight:600;font-size:12.5px}
+.pa-hd{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.pa-hd h2{flex:1;margin:0;font-size:24px}.pa-bk{border:0;background:#fff;border-radius:12px;width:40px;height:40px;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(20,20,40,.08)}.pa-del{border:0;background:#fdeeee;color:#e5484d;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer}
+.mbf-ok.sm{width:auto;padding:10px 16px;font-size:14px;margin:0}
+.pe-tb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px;position:sticky;top:0;z-index:3;background:#f4f2ee;padding:6px 0}.pe-tb button{border:0;background:#fff;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(20,20,40,.08);font-family:inherit}
+.pe-ed{min-height:320px;background:#fff;border-radius:18px;padding:16px;font-size:16px;line-height:1.6;outline:none;box-shadow:inset 0 0 0 1.5px #e4e6ed}.pe-ed:focus{box-shadow:inset 0 0 0 2px #7a1f35}.pe-ed:empty::before{content:attr(data-ph);color:#9aa0ad}.pe-ed h3{font-size:18px;margin:14px 0 6px}.pe-ed blockquote{border-left:3px solid #7a1f35;margin:8px 0;padding-left:12px;font-style:italic}
+.pe-ac{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}.pe-ac .mbf-ok{margin:0}
+.pn-t{width:100%;border:0;background:transparent;font-size:24px;font-weight:800;padding:8px 4px;outline:none;font-family:inherit}.pn-x{width:100%;min-height:55vh;border:0;border-radius:18px;background:#fffaf0;padding:16px;font-size:16px;line-height:1.6;outline:none;font-family:inherit;box-shadow:inset 0 0 0 1.5px #f0e6cf;resize:vertical}
+.pa-ng{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pa-n{border:0;border-radius:16px;background:var(--c);padding:12px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;min-height:120px;animation:pbIn .3s both}.pa-n b{font-size:14.5px}.pa-n p{margin:0;font-size:13px;color:#4b4f5a;line-height:1.35;flex:1}.pa-n small{font-size:11px;color:var(--sub)}
+.pa .pb-f input,.pa .pb-f select{width:100%}.pa .pb-f{margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+/* ===== ministrações (equipe) ===== */
+.mi-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.mi-c{border:0;background:#fff;border-radius:20px;padding:16px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 20px rgba(20,20,40,.07);border-top:5px solid #7E1B0F;animation:pbIn .35s both;animation-delay:calc(var(--j)*30ms)}.mi-c small{color:var(--sub);font-size:12.5px;font-weight:700}.mi-c b{font-size:18px;font-family:"Cormorant Garamond",Georgia,serif}.mi-c span{color:#7E1B0F;font-size:13px;font-weight:700}
+.mi-t{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.mi-t em{font-style:normal;font-size:11.5px;font-weight:800;background:#f1f2f7;border-radius:7px;padding:3px 8px}.mi-t em.ok{background:#e9f8ef;color:#137a3c}.mi-t em.u{background:#f6e7ea;color:#7E1B0F}
+.mi-w{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:10px}@media(max-width:900px){.mi-w{grid-template-columns:1fr}}
+.mi-tx{background:#fffaf2;border-radius:16px;padding:18px;max-height:62vh;overflow:auto;line-height:1.6;font-size:15px}.mi-tx h3{font-size:16px;margin:12px 0 6px}
+.mi-sd{display:flex;flex-direction:column;gap:6px}.mi-v{display:inline-block;background:#17372C;color:#F3EDE2;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0}.mi-f{margin:0;background:#f6e7ea;color:#5a1426;border-radius:10px;padding:8px 10px;font-size:13.5px;font-style:italic}.mi-tp{margin:0;font-size:13.5px;font-weight:700;padding:4px 0;border-bottom:1px dashed #e4e6ed}.mi-rv{margin:0;background:#eef1fd;border-radius:10px;padding:8px 10px;font-size:13px}
+.pl-ls{display:flex;flex-direction:column;gap:8px}.pl-ls div{display:flex;gap:8px;align-items:center;background:#f6f7fb;border-radius:12px;padding:8px 12px}.pl-ls b{flex:1}
+.mi-sd .mi-v{align-self:flex-start}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -1484,8 +1656,8 @@ const hm=s=>{const[a,b]=s.split(":");return +a+(+b)/60};
 let WEEK=[],semOff=0;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");function semana(){const n=new Date();n.setHours(12);const dw=(n.getDay()+6)%7;n.setDate(n.getDate()-dw+semOff*7);WEEK=[...Array(7)].map((_,k)=>{const x=new Date(n);x.setDate(n.getDate()+k);return iso(x)})}semana();
 const BOOK=[{dia:1,h:2,l:2,c:"Ensaio Relíquias",cor:"#ffc83d"},{dia:2,h:1,l:3,c:"TalkCast Concept",cor:"#2541d4"},{dia:3,h:4,l:2,c:"Ensaio família",cor:"#ff7a1a"},{dia:5,h:0,l:8,c:"Diária · editorial",cor:"#1fb45a"}];
 const HRS=["8h","10h","12h","14h","16h","18h","20h"],DIAS=["Seg 7","Ter 8","Qua 9","Qui 10","Sex 11","Sáb 12"];
-let mode="equipe",view="quadro",cview="aprovar",aberto=null;
-const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["atendimento","Atendimento"],["eventos","Eventos"],["clientes","Ministérios"],["pastores","Pastores"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
+let mode="equipe",view="inicio",cview="aprovar",aberto=null;
+const ET=[["inicio","Início"],["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["atendimento","Atendimento"],["eventos","Eventos"],["planner","Planner"],["banquete","Grande Banquete"],["pessoas","Integração"],["ministracoes","Ministrações"],["clientes","Ministérios"],["pastores","Pastores"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
 const CT=[["aprovar","Aprovar"],["aprovados","Aprovados"],["pedir","Pedir"],["agenda","Studio"]];
 
 function tabs(){$("#tabs").innerHTML=mode=="equipe"?ET.map(([k,l])=>`<a href="#${k}" class="${k==view?"on":""}">${l}</a>`).join(""):"";$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente")}
@@ -2231,7 +2403,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos,pastores:Pastores,eventos:Eventos,atendimento:Atendimento}[view]||Quadro)()}
+function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos,pastores:Pastores,eventos:Eventos,atendimento:Atendimento,inicio:Inicio,planner:Planner,banquete:Banquete,pessoas:Pessoas,ministracoes:Ministracoes}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -2246,7 +2418,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15f";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15h";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -4969,6 +5141,403 @@ pibPonte=function(q){if(q.op=="pib_atend")return {ok:true,grupos:CFG.atend.grupo
  if(q.op=="pib_eventos")return {ok:true,eventos:EVENTOS.map(e=>({nome:e.n,ministerio:e.m,data:e.d,status:e.st,pronto:evProg(e)+"%",pecas:evCards(e).map(t=>({n:t.n,s:t.s,prazo:t.d})),estrutura_pendente:(e.est||[]).filter(x=>!x.ok).map(x=>evLab(EV_EST,x.k))})),pedidos_esperando:PEDIDOS.filter(p=>p.det&&p.det.tipo=="evento"&&!EVENTOS.some(e=>e.ped==p.id)).length};
  return _pibPonteP5(q)};
 
+/* =====================================================================
+   PIB Aprova · Ecossistema: áreas, Início (stories + para você), Grande Banquete,
+   Planner, Integração, Mural e Área de membros
+   ===================================================================== */
+
+/* ---------- sons e toque ---------- */
+let SFXc=null;const somOn=()=>{try{return localStorage.getItem("pb_som")!=="0"}catch(e){return true}};
+function sfx(t){if(!somOn())return;try{SFXc=SFXc||new (window.AudioContext||window.webkitAudioContext)();const c=SFXc,o=c.createOscillator(),g=c.createGain(),n=c.currentTime;
+ const P={tap:[520,680,.05,.035],pop:[420,880,.12,.06],ok:[660,1320,.22,.07],swipe:[300,520,.09,.04],close:[600,340,.1,.04]}[t]||[500,700,.06,.04];
+ o.type=t=="ok"?"triangle":"sine";o.frequency.setValueAtTime(P[0],n);o.frequency.exponentialRampToValueAtTime(P[1],n+P[2]*.8);g.gain.setValueAtTime(P[3],n);g.gain.exponentialRampToValueAtTime(.0001,n+P[2]);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+P[2]+.02);
+ if(t=="ok"){const o2=c.createOscillator(),g2=c.createGain();o2.type="triangle";o2.frequency.setValueAtTime(990,n+.09);g2.gain.setValueAtTime(.0001,n);g2.gain.setValueAtTime(.05,n+.09);g2.gain.exponentialRampToValueAtTime(.0001,n+.3);o2.connect(g2);g2.connect(c.destination);o2.start(n+.09);o2.stop(n+.32)}}catch(e){}}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,.btn,a,.hb,.lt");if(!b||b.disabled)return;try{b.animate([{transform:"scale(1)"},{transform:"scale(.94)"},{transform:"scale(1)"}],{duration:220,easing:"cubic-bezier(.3,1.4,.5,1)"})}catch(x){}sfx("tap")},{passive:true});
+const _modalP6=modal;modal=function(){sfx("pop");return _modalP6.apply(this,arguments)};
+
+/* ---------- ministérios: todas as esferas ---------- */
+MIN_ALL.splice(1,1,
+ ["Transmissão","#3b5bdb",["Direção de corte","Câmera 1","Câmera 2","Câmera 3","Transmissão (OBS/YouTube)"],90,{dia:1},"Transmissão ao vivo dos cultos no YouTube."],
+ ["Som","#16494b",["Técnico de som (P.A.)","Monitor","Microfones e palco"],120,{dia:1},"Mesa de som, retorno e microfones."],
+ ["Multimídia","#0b7a8a",["Projeção (letras)","Telão LED","Iluminação"],90,{dia:1},"Projeção, telão e iluminação."]);
+MIN_ALL.push(["Decoração","#b07050",["Coordenação","Montagem","Flores e ambientação"],60,{},"Decoração dos cultos e eventos."],["Segurança","#5b6170",["Portaria","Rondas","Apoio ao estacionamento"],45,{},"Segurança e apoio nos cultos."]);
+const AREAS_VOL=["Fotografia","Vídeo e Reels","Design","Stories e redes","Transmissão","Som","Multimídia e telão","Iluminação","Adoração (louvor)","Coro Adoração","Recepção · Somos Família","Acolhimento de visitantes","Estacionamento","PIB Kids","Diaconia e Santa Ceia","Intercessão","Decoração","Segurança","Visitação hospitalar","Ação social e missões","EBD (ensino)","Liderança de GC"];
+minSync();
+
+/* ---------- dados novos ---------- */
+let MURAL=[],INTEG=[];COLS.mural=()=>MURAL;COLS.integ=()=>INTEG;
+const YT_CH="UCGmEcKkLvKEb86u8KOyLeIQ",YT_URL="https://www.youtube.com/@PIBCUIABAMT";let YT=null;
+CFG.banq=CFG.banq||{};CFG.planner=CFG.planner||{};
+const BANQ0={titulo:"O Grande Banquete",sub:"Especial de Natal · PIB Cuiabá",ref:"Lucas 14:17",verso:"Vinde, porque tudo já está preparado.",lema:"Ainda há lugar.",ini:"2026-12-01",fim:"2026-12-27",
+ serie:[["2026-12-06","Mensagem 1"],["2026-12-13","Mensagem 2"],["2026-12-20","Mensagem 3"],["2026-12-27","Mensagem 4"]],
+ acoes:["PIBcast · Especial de Natal: grava na quinta, vai ao ar na sexta","Ministrações nos dois cultos de domingo (9h e 18h)","Fotos de família na recepção aos domingos — poste marcando @pibcuiaba","Devocionais da série no Spotify"],
+ interno:{quem:{"2026-12-06":"Pr. José Júnior","2026-12-13":"Pr. Daniel Silveira","2026-12-20":"Daniel Barbosa","2026-12-27":"Pr. José Júnior"}}};
+const banq=()=>Object.assign({},BANQ0,CFG.banq||{});
+const RITMO0={1:["Recorte do PIBcast","🎙","#7a1f35","Corte do episódio da semana: o que foi, um trecho forte, convite para assistir inteiro.",["Reels","Stories"]],
+ 2:["Divulgação do Conexão Fé","📣","#3e63dd","Convite para o culto de quarta: tema, horário e um motivo para vir.",["Post","Stories"]],
+ 3:["Hoje tem Conexão Fé","🔥","#ff7a1a","Divulgação do dia e cobertura do culto à noite.",["Stories","Telão"]],
+ 4:["Grava o PIBcast + domingo","🎬","#12a594","Gravação do episódio e começo da divulgação dos cultos de domingo.",["Gravação","Stories"]],
+ 5:["PIBcast no ar","▶️","#d98a00","Episódio publicado no YouTube e chamadas nas redes.",["YouTube","Reels","Stories"]],
+ 6:["Chamada para domingo","📅","#7c3aed","Convite para os cultos de domingo 9h e 18h (e Altitude 19h).",["Post","Stories"]],
+ 0:["Ministrações","🙌","#2f5b5e","Cobertura dos cultos 9h e 18h: fotos, stories ao vivo e destaques.",["Fotos","Stories ao vivo"]]};
+const ritmo=d=>{const r=(CFG.planner.ritmo||{})[d];return r?Object.assign([...RITMO0[d]],r):RITMO0[d]};
+const camps=()=>(CFG.planner.camps&&CFG.planner.camps.length?CFG.planner.camps:[{n:"O Grande Banquete",ini:"2026-12-01",fim:"2026-12-27",cor:"#7a1f35"}]);
+const DSL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+function ytCarregar(cb){if(YT){cb&&cb();return}try{const c=JSON.parse(localStorage.getItem("pb_yt")||"null");if(c&&Date.now()-c.t<36e5){YT=c.v;cb&&cb();return}}catch(e){}
+ sb.rpc("yt_feed").then(({data})=>{if(!data)return;try{const x=new DOMParser().parseFromString(data,"text/xml");YT=[...x.getElementsByTagName("entry")].map(e=>({id:(e.getElementsByTagName("yt:videoId")[0]||{}).textContent,t:(e.getElementsByTagName("title")[0]||{}).textContent||"",d:((e.getElementsByTagName("published")[0]||{}).textContent||"").slice(0,10)})).filter(v=>v.id);
+  try{localStorage.setItem("pb_yt",JSON.stringify({t:Date.now(),v:YT}))}catch(e){}cb&&cb()}catch(e){}})}
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const ytCast=()=>(YT||[]).filter(v=>/banquete|pib ?cast/i.test(v.t));
+function ytPlay(v){modal(`<div class="mh"><h2>${esc(v.t)}</h2><button class="close" data-x>✕</button></div><div class="yt-fr"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="pb-acts2"><a class="btn pb-ghost" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">Abrir no YouTube</a></div>`,"wide")}
+const vCard=(v,i)=>`<button class="yt-c" data-yt="${v.id}" style="--j:${i||0}"><span class="yt-th" style="background-image:url(${ytThumb(v.id)})"><i>▶</i></span><b>${esc(v.t)}</b><small>${v.d?fmt(v.d):""}</small></button>`;
+const ligaYT=(root)=>root.querySelectorAll("[data-yt]").forEach(b=>b.onclick=()=>{const v=(YT||[]).find(x=>x.id==b.dataset.yt);if(v)ytPlay(v)});
+
+/* ---------- áreas (menos abas, mais organizado) ---------- */
+const VL={inicio:"Para você",painel:"Ao vivo",quadro:"Demandas",aprovacoes:"Aprovações",pedidos:"Pedidos",atendimento:"Atendimento",culto:"Ordem de culto",escalas:"Escalas",checkin:"Check-in",processos:"Processos",agenda:"Agenda",eventos:"Eventos",planner:"Planner",banquete:"O Grande Banquete",pessoas:"Integração",ministracoes:"Ministrações",clientes:"Ministérios",pastores:"Pastores",galerias:"Galeria",metricas:"Métricas",estrategia:"Estratégia",financeiro:"Financeiro"};
+const VI={inicio:"✦",painel:"📺",quadro:"📌",aprovacoes:"✅",pedidos:"📥",atendimento:"💬",culto:"📜",escalas:"🗓",checkin:"✔️",processos:"🧭",agenda:"📅",eventos:"🎤",planner:"🗂",banquete:"🍷",pessoas:"🤝",ministracoes:"📖",clientes:"⛪",pastores:"👔",galerias:"🖼",metricas:"📈",estrategia:"🧠",financeiro:"💰"};
+const HUBS=[["Início","#ff7a1a",["inicio","painel"]],["Demandas","#3e63dd",["quadro","aprovacoes","pedidos","atendimento"]],["Cultos","#12a594",["culto","escalas","checkin","processos"]],["Agenda","#7c3aed",["agenda","eventos","planner"]],["Grande Banquete","#7E1B0F",["banquete"]],["Igreja","#e93d82",["pessoas","ministracoes","clientes","pastores","galerias"]],["Dados","#d98a00",["metricas","estrategia","financeiro"]]];
+const hubV=h=>h[2].filter(k=>ET.some(e=>e[0]==k));
+const hubDe=v=>HUBS.find(h=>h[2].includes(v))||HUBS[0];
+tabs=function(){const t=$("#tabs");if(!t)return;$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente");
+ let sub=$("#pbSub");if(!sub){sub=document.createElement("div");sub.id="pbSub";document.querySelector("header.top").after(sub)}
+ if(mode!="equipe"){t.innerHTML="";sub.innerHTML="";sub.className="";return}
+ const H=hubDe(view);
+ t.innerHTML=HUBS.filter(h=>hubV(h).length).map(h=>`<a href="#${hubV(h)[0]}" class="hb ${h===H?"on":""}" style="--h:${h[1]}">${h[0]}</a>`).join("")+`<button class="hb lt-b" id="pbMenu" title="Tudo do app">▦</button>`;
+ const V=hubV(H);sub.className=V.length>1?"on":"";sub.style.setProperty("--h",H[1]);
+ sub.innerHTML=V.length>1?V.map(k=>`<a href="#${k}" class="${k==view?"on":""}"><i>${VI[k]||""}</i>${VL[k]||k}</a>`).join(""):"";
+ $("#pbMenu").onclick=lancador};
+function lancador(){const L=HUBS.map(h=>[h,hubV(h)]).filter(x=>x[1].length);
+ modal(`<div class="lt-hd"><div><small>PIB Aprova</small><h2>Tudo num lugar só</h2></div><button class="close" data-x>✕</button></div>
+ <div class="lt-g">${L.map(([h,V],i)=>`<div class="lt-s" style="--h:${h[1]};--j:${i}"><b>${h[0]}</b><div>${V.map(k=>`<a class="lt" href="#${k}" data-lt="${k}"><i>${VI[k]||"•"}</i><span>${VL[k]||k}</span></a>`).join("")}</div></div>`).join("")}</div>
+ <div class="lt-ft"><button class="btn pb-ghost sm" id="ltSom">${somOn()?"🔊 Sons ligados":"🔇 Sons desligados"}</button><button class="btn pb-ghost sm" id="ltMb">👥 Área de membros</button></div>`,"wide lt-m");
+ $("#md").querySelectorAll("[data-lt]").forEach(a=>a.onclick=()=>{fecharM()});
+ $("#ltSom").onclick=()=>{try{localStorage.setItem("pb_som",somOn()?"0":"1")}catch(e){}$("#ltSom").textContent=somOn()?"🔊 Sons ligados":"🔇 Sons desligados";sfx("ok")};
+ $("#ltMb").onclick=()=>{fecharM();membrosLink()}}
+const _fecharP6=fecharM;fecharM=function(){if($("#md").classList.contains("on"))sfx("close");return _fecharP6.apply(this,arguments)};
+bnav=function(){let n=$("#bnav");if(mode!="equipe"){if(n)n.remove();return}if(!n){n=document.createElement("nav");n.id="bnav";document.body.appendChild(n)}
+ const M=[["inicio","Início","✦"],["quadro","Demandas","📌"],["escalas","Cultos","🗓"],["banquete","Banquete","🍷"]];const H=hubDe(view);
+ n.innerHTML=M.map(([k,l,i])=>`<a href="#${k}" class="${hubDe(k)===H?"on":""}"><b class="bi">${i}</b><span>${l}</span></a>`).join("")+`<a href="#" id="bmais"><b class="bi">▦</b><span>Tudo</span></a>`;
+ $("#bmais").onclick=e=>{e.preventDefault();lancador()}};
+function membrosLink(){const u=location.origin+location.pathname+"?membros";modal(`<div class="mh"><h2>Área de membros</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 12px">O app da igreja para todo mundo, sem login: stories da programação, cultos, eventos, o Grande Banquete, o PIBcast e o caminho para seguir Jesus, se batizar, achar um GC, ser membro e servir. Tudo que alguém preenche cai aqui em Igreja › Integração.</p>
+ <input value="${u}" onclick="this.select()" readonly><div class="pb-acts2"><a class="btn pb-ghost" href="${u}" target="_blank" rel="noopener">Abrir</a><button class="btn" id="mbCp">Copiar link</button></div>`);
+ $("#mbCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(u);toast("Link da área de membros copiado");sfx("ok")}}
+
+/* ---------- stories ---------- */
+function pbStories(ctx){const hj=hojeISO(),S=[],dias=n=>{const x=D(hj);x.setDate(x.getDate()+n);return iso(x)};
+ const cultos=(ctx.cultos||[]).filter(c=>c.d>=hj).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));const evs=(ctx.eventos||[]).filter(e=>e.d>=hj).sort((a,b)=>a.d.localeCompare(b.d));
+ const wd=D(hj).getDay(),r=ritmo(wd),cH=cultos.filter(c=>c.d==hj);
+ S.push({k:"hoje",lab:"Hoje",ic:r[1],cor:r[2],slides:[{bg:r[2],k:DSL[wd]+" · "+fmt(hj),t:cH.length?cH.map(c=>c.nome).join(" + "):r[0],s:cH.length?cH.map(c=>c.h).join(" e "):"Nas redes hoje",b:cH.length?"Vem com a gente! "+r[3]:r[3]},...evs.filter(e=>e.d==hj).map(e=>({bg:"#ff7a1a",k:"Hoje",t:e.n,s:(e.h||"")+" · "+(e.local=="Externo"?e.localtxt||"Externo":e.local),b:e.desc||""}))]});
+ const B=banq(),pr=(B.serie||[]).find(x=>x[0]>=hj);bqFontes();if(hj<=B.fim)S.push({k:"banq",lab:"Banquete",ic:"🍷",cor:"#7E1B0F",slides:[{bg:"#17372C",k:B.sub,t:B.titulo,s:"“"+(B.verso||"")+"” "+B.ref,b:pr?`Próxima ministração: domingo, ${fmt(pr[0])}, às 9h e às 18h.`:"Obrigado por viver essa série com a gente."},...(B.acoes||[]).slice(0,3).map((a,i)=>({bg:i%2?"#17372C":"#7E1B0F",k:"O Grande Banquete",t:a.split(":")[0],s:"",b:a.includes(":")?a.split(":").slice(1).join(":"):""}))]});
+ const cast=ytCast().slice(0,3);if(cast.length)S.push({k:"cast",lab:"PIBcast",ic:"🎙",cor:"#d98a00",slides:cast.map(v=>({img:ytThumb(v.id),k:"PIBcast · "+(v.d?fmt(v.d):""),t:v.t,s:"",b:"",yt:v.id}))});
+ const prox={};cultos.forEach(c=>{if(c.d==hj)return;(prox[c.d]=prox[c.d]||[]).push(c)});Object.keys(prox).slice(0,3).forEach(d=>{const L=prox[d],w=D(d).getDay();S.push({k:"c"+d,lab:DSL[w].slice(0,3)+" "+D(d).getDate(),ic:"⛪",cor:"#2f5b5e",slides:[{bg:"#2f5b5e",k:DSL[w]+", "+fmt(d),t:L[0].nome,s:L.map(c=>c.h).join(" · "),b:"Conectar pessoas a Deus e umas às outras."}]})});
+ evs.filter(e=>e.d>hj).slice(0,4).forEach(e=>S.push({k:"e"+e.d+e.n,lab:e.n.split(" ").slice(0,2).join(" "),ic:"🎤",cor:CL[e.m]||"#ff7a1a",slides:[{bg:CL[e.m]||"#ff7a1a",k:(e.tipo||"Evento")+" · "+fmt(e.d),t:e.n,s:[e.h,e.local=="Externo"?e.localtxt||"Externo":e.local].filter(Boolean).join(" · "),b:(e.desc||"")+(e.insc&&e.insc!="Não tem inscrição"?"\nInscrição "+e.insc.toLowerCase()+".":"")}]}));
+ const mu=(ctx.mural||[]).slice(0,4);if(mu.length)S.push({k:"mural",lab:"Recados",ic:"💬",cor:"#e93d82",slides:mu.map(x=>({bg:CL[x.de]||"#e93d82",k:"Mural · "+(x.de||""),t:x.txt.length<90?x.txt:x.txt.slice(0,88)+"…",s:x.para&&x.para!="Todos"?"para "+x.para:"",b:""}))});
+ return S}
+const vistos=()=>{try{return JSON.parse(localStorage.getItem("pb_vistos")||"{}")}catch(e){return {}}};
+function storiesBar(S){const V=vistos();return `<div class="st-bar">${S.map((s,i)=>`<button class="st-o ${V[s.k+s.slides.length]?"v":""}" data-st="${i}" style="--c:${s.cor};--j:${i}"><span><i>${s.ic}</i></span><b>${esc(s.lab)}</b></button>`).join("")}</div>`}
+function storiesVer(S,i0){let i=i0,j=0,tm=null;const ov=document.createElement("div");ov.className="st-ov";document.body.appendChild(ov);sfx("swipe");
+ const fim=()=>{clearTimeout(tm);ov.classList.add("out");sfx("close");setTimeout(()=>ov.remove(),250);document.removeEventListener("keydown",kd);document.querySelectorAll(".st-bar").forEach(b=>{const V=vistos();b.querySelectorAll("[data-st]").forEach(x=>{const s=S[+x.dataset.st];if(s&&V[s.k+s.slides.length])x.classList.add("v")})})};
+ const marca=()=>{try{const V=vistos();V[S[i].k+S[i].slides.length]=1;localStorage.setItem("pb_vistos",JSON.stringify(V))}catch(e){}};
+ const prox=()=>{j++;if(j>=S[i].slides.length){marca();i++;j=0;if(i>=S.length)return fim();sfx("swipe")}draw()};
+ const ant=()=>{j--;if(j<0){i--;if(i<0){i=0;j=0}else j=S[i].slides.length-1;sfx("swipe")}draw()};
+ const kd=e=>{if(e.key=="Escape")fim();if(e.key=="ArrowRight")prox();if(e.key=="ArrowLeft")ant()};document.addEventListener("keydown",kd);
+ const draw=()=>{clearTimeout(tm);const s=S[i],x=s.slides[j];
+  ov.innerHTML=`<div class="st-card" style="--bg:${x.bg||s.cor}">${x.img?`<div class="st-img" style="background-image:url(${x.img})"></div>`:""}<div class="st-pg">${s.slides.map((_,n)=>`<i class="${n<j?"f":n==j?"a":""}"></i>`).join("")}</div>
+  <div class="st-hd"><span style="--c:${s.cor}">${s.ic}</span><b>${esc(s.lab)}</b><button class="st-x">✕</button></div>
+  <div class="st-tx"><small>${esc(x.k||"")}</small><h2>${esc(x.t||"")}</h2>${x.s?`<em>${esc(x.s)}</em>`:""}${x.b?`<p>${esc(x.b)}</p>`:""}${x.yt?`<button class="st-cta" data-sy="${x.yt}">▶ Assistir</button>`:""}</div>
+  <button class="st-l"></button><button class="st-r"></button></div>`;
+  ov.querySelector(".st-x").onclick=fim;ov.querySelector(".st-l").onclick=ant;ov.querySelector(".st-r").onclick=prox;
+  const y=ov.querySelector("[data-sy]");if(y)y.onclick=ev=>{ev.stopPropagation();const v=(YT||[]).find(v=>v.id==y.dataset.sy);fim();if(v)setTimeout(()=>ytPlay(v),260)};
+  tm=setTimeout(prox,6500)};
+ ov.onclick=e=>{if(e.target===ov)fim()};draw()}
+
+/* ---------- Início (equipe) ---------- */
+const ctxEquipe=()=>({cultos:CULTOS,eventos:EVENTOS.filter(e=>["aprovado","producao","divulgando"].includes(e.st)),mural:MURAL.slice().sort((a,b)=>String(b.quando).localeCompare(String(a.quando)))});
+function Inicio(){const m=$("#main");m.className="wrap pbw ini";const h=new Date(),hj=hojeISO(),S=pbStories(ctxEquipe());
+ const agora=String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0");const c=CULTOS.filter(x=>x.d>hj||x.d==hj&&x.h>=pbHH(pbMin(agora)-90)).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h))[0];
+ const atr=T.filter(t=>t.d&&t.d<hj&&!["aprovado","concluído"].includes(t.s)).length,ab=atAbertas().length,ped=PEDIDOS.filter(p=>p.det&&p.det.tipo=="evento"&&!EVENTOS.some(e=>e.ped==p.id)).length,ig=INTEG.filter(x=>x.st=="novo").length;
+ const semana=[...Array(7)].map((_,n)=>{const x=D(hj);x.setDate(x.getDate()+n);return iso(x)});
+ const evs=EVENTOS.filter(e=>e.d>=hj&&!["cancelado","encerrado"].includes(e.st)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
+ const B=banq(),cast=ytCast();const mu=MURAL.slice().sort((a,b)=>String(b.quando).localeCompare(String(a.quando))).slice(0,6);
+ m.innerHTML=`<div class="ini-hd"><div><small>${h.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</small><h1>${h.getHours()<12?"Bom dia":h.getHours()<18?"Boa tarde":"Boa noite"}${eu?", "+esc(eu.split(" ")[0]):""}</h1></div><div class="pb-acts"><a class="btn pb-ghost" href="#painel">📺 Ao vivo</a><button class="btn pb-ghost" id="iMb">👥 Área de membros</button></div></div>
+ ${storiesBar(S)}
+ <div class="fy"><div class="fy-k">Para você</div>
+ <div class="fy-g">
+  ${ab+atr+ped+ig?`<div class="fy-c fy-pr"><b>Precisa de você</b><div class="fy-n">${[[ab,"pedidos de pastores","atendimento","💬"],[atr,"demandas atrasadas","quadro","⏰"],[ped,"eventos para aprovar","eventos","🎤"],[ig,"pessoas novas na integração","pessoas","🤝"]].filter(x=>x[0]).map(([n,l,k,i])=>`<a href="#${k}"><i>${i}</i><em>${n}</em><span>${l}</span></a>`).join("")}</div></div>`:""}
+  ${c?`<a class="fy-c fy-cu" href="#culto" style="--c:#2f5b5e"><small>Próximo culto · ${DSL[D(c.d).getDay()]}, ${fmt(c.d)}</small><b>${esc(c.nome)}</b><em>${c.h}</em><span>${(c.itens||[]).length} momentos na ordem · ${(()=>{let t=0,f=0;MINE.forEach(([mn])=>{minFun(mn).forEach(fu=>{t++;const e=((c.esc||{})[mn]||{})[fu];if(e&&e.p&&e.st!="recusou")f++})});return t?Math.round(f*100/t)+"% da escala preenchida":"escala"})()}</span></a>`:""}
+  <div class="fy-c fy-wk"><div class="fy-t"><b>Nas redes esta semana</b><a href="#planner">Planner ›</a></div><div class="wk">${semana.map((d,n)=>{const w=D(d).getDay(),r=ritmo(w);return `<div class="${n==0?"hj":""}" style="--c:${r[2]}"><small>${n==0?"Hoje":DSL[w].slice(0,3)}</small><i>${r[1]}</i><b>${esc(r[0])}</b></div>`}).join("")}</div></div>
+  ${hj<=B.fim?`<a class="fy-c fy-bq" href="#banquete"><small>${esc(B.sub)}</small><b><span class="og">O GRANDE</span>Banquete</b><span>${(()=>{const p=(B.serie||[]).find(x=>x[0]>=hj);return p?"Próxima ministração "+fmt(p[0])+" · 9h e 18h":"Série concluída"})()}</span><em>${Math.max(0,Math.round((D("2026-12-25")-D(hj))/864e5))} dias para o Natal</em></a>`:""}
+  <div class="fy-c fy-yt"><div class="fy-t"><b>PIBcast e cultos no YouTube</b><a href="${YT_URL}" target="_blank" rel="noopener">Canal ›</a></div><div class="yt-r" id="iYt">${YT?(cast.length?cast:YT).slice(0,4).map(vCard).join(""):`<p class="tag">Carregando vídeos…</p>`}</div></div>
+  ${evs.length?`<div class="fy-c fy-ev"><div class="fy-t"><b>Próximos eventos</b><a href="#eventos">Eventos ›</a></div><div class="ev-r">${evs.map(e=>`<button data-iev="${e.id}" style="--c:${evCor(e)}"><span><b>${D(e.d).getDate()}</b><small>${D(e.d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></span><b>${esc(e.n)}</b><small>${esc(e.m)} · ${evProg(e)}% pronto</small></button>`).join("")}</div></div>`:""}
+  <div class="fy-c fy-mu"><div class="fy-t"><b>Mural dos ministérios</b><button class="btn sm" id="iRec">+ Recado</button></div>${mu.length?mu.map(x=>`<div class="mu-i"><span class="mu-d" style="--c:${CL[x.de]||"#8b93a7"}">${esc(ini(x.de||"?"))}</span><div><b>${esc(x.de||"")}${x.para&&x.para!="Todos"?` <small>› ${esc(x.para)}</small>`:""}</b><p>${esc(x.txt)}</p><small>${x.quando?new Date(x.quando).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</small></div></div>`).join(""):`<p class="tag">Nenhum recado ainda. Os ministérios e os pastores também escrevem aqui pelo link deles.</p>`}</div>
+ </div></div>`;
+ m.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storiesVer(S,+b.dataset.st));
+ m.querySelectorAll("[data-iev]").forEach(b=>b.onclick=()=>evAbrir(EVENTOS.find(e=>e.id==b.dataset.iev)));
+ $("#iMb").onclick=membrosLink;$("#iRec").onclick=recadoModal;ligaYT(m);
+ if(!YT)ytCarregar(()=>{if(view=="inicio"&&mode=="equipe")Inicio()})}
+function recadoModal(){modal(`<div class="mh"><h2>Novo recado no mural</h2><button class="close" data-x>✕</button></div>
+ <div class="pb-2"><label class="pb-f"><span>De</span><select id="rDe">${["Comunicação",...Object.keys(CL)].filter((v,i,a)=>a.indexOf(v)==i).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label><label class="pb-f"><span>Para</span><select id="rPa"><option>Todos</option>${Object.keys(CL).map(c=>`<option>${esc(c)}</option>`).join("")}<option>Pastores</option><option>Voluntários</option></select></label></div>
+ <label class="pb-f"><span>Recado</span><textarea id="rTx" rows="3" placeholder="Ex.: Domingo tem Santa Ceia nos dois cultos. Recepção, chegar 1h antes."></textarea></label>
+ <label class="ev-ck"><input type="checkbox" id="rPu" checked> Aparece também na área de membros</label><div class="pb-acts2"><button class="btn" id="rOk">Publicar</button></div>`);
+ $("#rOk").onclick=()=>{const t=$("#rTx").value.trim();if(t.length<2)return toast("Escreva o recado");MURAL.unshift({id:pbNovoId(),de:$("#rDe").value,autor:eu||"Equipe",txt:t,para:$("#rPa").value,quando:new Date().toISOString(),pub:$("#rPu").checked});fecharM();sfx("ok");toast("Recado publicado");go()}}
+
+/* ---------- O Grande Banquete ---------- */
+function banqHTML(pub){const B=banq(),hj=hojeISO(),cast=ytCast(),natal=Math.max(0,Math.round((D("2026-12-25")-D(hj))/864e5));
+ const pecas=pub?[]:T.filter(t=>(t.tg||[]).includes("Natal")||/BANQUETE/i.test(t.n)).slice(0,12);
+ bqFontes();return `<div class="bq-hero"><div class="bq-emb">BANQUETE</div><small>${esc(B.sub)}</small><h1 class="bq-lt"><span class="og">O GRANDE</span><span class="bn">Banquete</span></h1><p class="bq-vs">“${esc(B.verso||"")}”<em>${esc(B.ref)}</em></p>
+ <div class="bq-cd"><div><b>${natal}</b><span>dias para o Natal</span></div>${(()=>{const p=(B.serie||[]).find(x=>x[0]>=hj);return p?`<div><b>${fmt(p[0])}</b><span>próxima ministração · 9h e 18h</span></div>`:""})()}<div><b>${cast.length}</b><span>episódios do PIBcast</span></div></div></div>
+ <div class="bq-sec"><h3>A série nos domingos</h3><div class="bq-se">${(B.serie||[]).map(([d,t],i)=>{const st=d<hj?"pas":d==hj?"hj":"";const q=!pub&&B.interno&&B.interno.quem?B.interno.quem[d]:"";return `<div class="${st} ${i%2?"g":"r"}" style="--j:${i}"><small>${DSL[D(d).getDay()]}, ${fmt(d)}</small><b>${esc(t)}</b><span>9h e 18h${q?" · "+esc(q):""}</span><em>${st=="pas"?"✓ aconteceu":st=="hj"?"hoje":"em breve"}</em></div>`}).join("")}</div></div>
+ <div class="bq-sec"><h3>PIBcast · Especial de Natal</h3><p class="tag">Gravado na quinta, no ar na sexta. Episódios de até 40 minutos com os pastores da casa e o quadro "Tá Servido?".</p><div class="yt-r bq-yt" id="bqYt">${YT?(cast.length?cast.map(vCard).join(""):`<p class="tag">Nenhum episódio no canal ainda.</p>`):`<p class="tag">Carregando episódios…</p>`}</div></div>
+ <div class="bq-lema">${esc(B.lema||"Ainda há lugar.")}</div><div class="bq-sec"><h3>O que está acontecendo</h3><div class="bq-ac">${(B.acoes||[]).map((a,i)=>`<div class="${i%2?"g":"r"}" style="--j:${i}">${esc(a)}</div>`).join("")}</div></div>
+ <div class="bq-sec"><h3>A semana do Banquete</h3><div class="wk big bq-wk">${[1,2,3,4,5,6,0].map((w,i)=>{const r=ritmo(w);return `<div style="--c:${i%2?"#17372C":"#7E1B0F"};--j:${i}"><small>${DSL[w]}</small><i>${r[1]}</i><b>${esc(r[0])}</b><p>${esc(r[3])}</p></div>`}).join("")}</div></div>
+ ${pecas.length?`<div class="bq-sec"><h3>Peças da campanha</h3><div class="ev-cl">${pecas.map(t=>`<div class="ev-ci"><b>${esc(t.n.replace(/^\[[^\]]+\]\s*/,""))}</b><small>${esc(t.s)}</small><em>${t.d?fmt(t.d):""}</em></div>`).join("")}</div></div>`:""}`}
+function bqFontes(){if(document.getElementById("bqF"))return;const l=document.createElement("link");l.id="bqF";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap";document.head.appendChild(l)}
+function Banquete(){const m=$("#main");m.className="wrap pbw bqw";m.innerHTML=`<div class="bq-tb"><a class="btn pb-ghost sm" href="${YT_URL}" target="_blank" rel="noopener">Canal no YouTube</a><button class="btn pb-ghost sm" id="bqEd">Editar campanha</button></div>${banqHTML(false)}`;
+ ligaYT(m);$("#bqEd").onclick=banqEditar;if(!YT)ytCarregar(()=>{if(view=="banquete")Banquete()})}
+function banqEditar(){const B=banq();modal(`<div class="mh"><h2>Editar o Grande Banquete</h2><button class="close" data-x>✕</button></div>
+ <div class="pb-2"><label class="pb-f"><span>Título</span><input id="bT" value="${esc(B.titulo)}"></label><label class="pb-f"><span>Subtítulo</span><input id="bS" value="${esc(B.sub)}"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Versículo</span><input id="bV" value="${esc(B.verso||"")}"></label><label class="pb-f"><span>Lema</span><input id="bL" value="${esc(B.lema||"")}"></label></div><div class="pb-3"><label class="pb-f"><span>Referência</span><input id="bR" value="${esc(B.ref)}"></label><label class="pb-f"><span>Começa</span><input type="date" id="bI" value="${B.ini}"></label><label class="pb-f"><span>Termina</span><input type="date" id="bF" value="${B.fim}"></label></div>
+ <label class="pb-f"><span>Série (uma por linha: data AAAA-MM-DD | título | pregador — o pregador só aparece para a equipe)</span><textarea id="bSe" rows="5">${esc((B.serie||[]).map(([d,t])=>`${d} | ${t} | ${(B.interno&&B.interno.quem||{})[d]||""}`).join("\n"))}</textarea></label>
+ <label class="pb-f"><span>O que está acontecendo (uma ação por linha)</span><textarea id="bA" rows="4">${esc((B.acoes||[]).join("\n"))}</textarea></label><div class="pb-acts2"><button class="btn" id="bOk">Salvar</button></div>`,"wide");
+ $("#bOk").onclick=()=>{const L=$("#bSe").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0]));
+  CFG.banq={titulo:$("#bT").value.trim(),sub:$("#bS").value.trim(),ref:$("#bR").value.trim(),verso:$("#bV").value.trim(),lema:$("#bL").value.trim(),ini:$("#bI").value,fim:$("#bF").value,serie:L.map(x=>[x[0],x[1]||"Mensagem"]),acoes:$("#bA").value.split("\n").map(s=>s.trim()).filter(Boolean),interno:{quem:Object.fromEntries(L.filter(x=>x[2]).map(x=>[x[0],x[2]]))}};fecharM();sfx("ok");Banquete()}}
+
+/* ---------- Planner ---------- */
+function plannerHTML(pub){const hj=hojeISO(),C=camps(),gen=CFG.planner.gen||{};const ini=D(hj);ini.setDate(ini.getDate()-((ini.getDay()+6)%7));
+ const fimAno=D(hj.slice(0,4)+"-12-31");const sem=[];for(let x=new Date(ini);x<=fimAno||sem.length<2;){const w=[];for(let k=0;k<7;k++){w.push(iso(x));x.setDate(x.getDate()+1)}sem.push(w);if(sem.length>8)break}
+ const cDe=d=>C.filter(c=>d>=c.ini&&d<=c.fim);const cul=d=>(pub?(MB.cultos||[]):CULTOS).filter(c=>c.d==d).sort((a,b)=>a.h.localeCompare(b.h));const evD=d=>(pub?(MB.eventos||[]):EVENTOS.filter(e=>!["cancelado"].includes(e.st))).filter(e=>e.d==d);
+ return `<div class="pl-rt"><div class="fy-t"><b>O ritmo da semana</b>${pub?"":`<button class="btn pb-ghost sm" id="plEd">Editar ritmo</button>`}</div><div class="wk big">${[1,2,3,4,5,6,0].map((w,i)=>{const r=ritmo(w);return `<div style="--c:${r[2]};--j:${i}" class="${D(hj).getDay()==w?"hj":""}"><small>${DSL[w]}</small><i>${r[1]}</i><b>${esc(r[0])}</b><p>${esc(r[3])}</p><span>${(r[4]||[]).map(f=>`<em>${esc(f)}</em>`).join("")}</span></div>`}).join("")}</div></div>
+ <div class="pl-cp">${C.map(c=>`<span style="--c:${c.cor||"#7a1f35"}"><i></i>${esc(c.n)} · ${fmt(c.ini)} a ${fmt(c.fim)}</span>`).join("")}<span class="pl-evk"><i></i>Cultos e eventos do dia</span></div>
+ <div class="pl-cal"><div class="pl-h">${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>`<b>${x}</b>`).join("")}</div>${sem.map(w=>`<div class="pl-w">${w.map(d=>{const r=ritmo(D(d).getDay()),cs=cDe(d),t=gen[d]&&T.find(x=>x.id==gen[d]);return `<div class="pl-d ${d<hj?"pas":""} ${d==hj?"hj":""}" style="--c:${r[2]}">
+   <div class="pl-dn"><b>${D(d).getDate()}</b>${D(d).getDate()==1||d==w[0]?`<small>${D(d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small>`:""}${t?`<em class="st-${t.s=="concluído"||t.s=="aprovado"?"ok":"on"}" title="${esc(t.s)}">●</em>`:""}</div>
+   <div class="pl-it"><i>${r[1]}</i>${esc(r[0])}</div>${cs.map(c=>`<span class="pl-c" style="--cc:${c.cor||"#7a1f35"}">${esc(c.n)}</span>`).join("")}${[...cul(d).map(c=>c.h+" "+c.nome),...evD(d).map(e=>"🎤 "+e.n)].slice(0,3).map(x=>`<small class="pl-e">${esc(x)}</small>`).join("")}</div>`}).join("")}</div>`).join("")}</div>`}
+function Planner(){const m=$("#main");m.className="wrap pbw";m.innerHTML=`<div class="pb-hd"><div><h1>Planner</h1><p class="lead">O padrão de programação de toda semana, até o fim do ano: o que vai para as redes em cada dia, as campanhas e os cultos. Os pastores veem isso na área de membros.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="plCp">Campanhas</button><button class="btn" id="plGen">Gerar demandas da semana</button></div></div>${plannerHTML(false)}`;
+ const e=$("#plEd");if(e)e.onclick=ritmoEditar;$("#plCp").onclick=campEditar;
+ $("#plGen").onclick=()=>{const hj=hojeISO(),x=D(hj);x.setDate(x.getDate()-((x.getDay()+6)%7));const gen=CFG.planner.gen=Object.assign({},CFG.planner.gen||{});let n=0;
+  for(let k=0;k<7;k++){const d=iso(x);x.setDate(x.getDate()+1);if(d<hj||gen[d]&&T.some(t=>t.id==gen[d]))continue;const r=ritmo(D(d).getDay()),cs=camps().filter(c=>d>=c.ini&&d<=c.fim);
+   const p=D(d);p.setDate(p.getDate()-1);const t={id:pbNovoId()+k,n:`[PIB CUIABÁ] ${DSL[D(d).getDay()].toUpperCase()} ${D(d).getDate()}/${D(d).getMonth()+1} · ${r[0]}`.toUpperCase(),s:"entrada",r:[],c:"PIB Cuiabá",p:"normal",d:iso(p)<hj?hj:iso(p),desc:`Planner da semana · ${DSL[D(d).getDay()]}, ${fmt(d)}.\n${r[3]}\nFormatos: ${(r[4]||[]).join(", ")}.${cs.length?"\nCampanha: "+cs.map(c=>c.n).join(", ")+".":""}`,drive:"",cm:[],tg:["Redes sociais",...(cs.some(c=>/banquete|natal/i.test(c.n))&&TAGS.Natal?["Natal"]:[])].filter(g=>TAGS[g]),fl:[],by:eu||"Planner"};T.unshift(t);gen[d]=t.id;n++}
+  sfx("ok");toast(n?`${n} demanda(s) da semana no quadro`:"A semana já está no quadro");Planner()}}
+function ritmoEditar(){const R={};[1,2,3,4,5,6,0].forEach(w=>R[w]=[...ritmo(w)]);
+ modal(`<div class="mh"><h2>Ritmo da semana</h2><button class="close" data-x>✕</button></div><div class="rt-l">${[1,2,3,4,5,6,0].map(w=>`<div class="rt-i" style="--c:${R[w][2]}"><b>${DSL[w]}</b><input data-rt="${w}|0" value="${esc(R[w][0])}"><input data-rt="${w}|1" value="${esc(R[w][1])}" class="sm"><input type="color" data-rt="${w}|2" value="${R[w][2]}"><textarea data-rt="${w}|3" rows="2">${esc(R[w][3])}</textarea><input data-rt="${w}|4" value="${esc((R[w][4]||[]).join(", "))}" placeholder="Formatos separados por vírgula"></div>`).join("")}</div><div class="pb-acts2"><button class="btn" id="rtOk">Salvar</button></div>`,"wide");
+ $("#rtOk").onclick=()=>{$("#md").querySelectorAll("[data-rt]").forEach(i=>{const [w,k]=i.dataset.rt.split("|");R[w][+k]=k=="4"?i.value.split(",").map(s=>s.trim()).filter(Boolean):i.value});CFG.planner.ritmo=R;fecharM();sfx("ok");go()}}
+function campEditar(){const C=camps();modal(`<div class="mh"><h2>Campanhas</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin:0 0 10px">Uma por linha: nome | começa AAAA-MM-DD | termina AAAA-MM-DD | cor</p><textarea id="cpL" rows="6">${esc(C.map(c=>[c.n,c.ini,c.fim,c.cor||"#7a1f35"].join(" | ")).join("\n"))}</textarea><div class="pb-acts2"><button class="btn" id="cpOk">Salvar</button></div>`);
+ $("#cpOk").onclick=()=>{CFG.planner.camps=$("#cpL").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(x=>x[0]&&/^\d{4}-\d{2}-\d{2}$/.test(x[1]||"")&&/^\d{4}-\d{2}-\d{2}$/.test(x[2]||"")).map(x=>({n:x[0],ini:x[1],fim:x[2],cor:x[3]||"#7a1f35"}));fecharM();go()}}
+
+/* ---------- Integração (pessoas que chegam pela área de membros) ---------- */
+const IT=[["jesus","Quero seguir Jesus","💛","#ff7a1a","Conectar"],["batismo","Quero me batizar","💧","#1b8fd1","Conectar"],["gc","Encontre seu GC","🏡","#12a594","Pertencer"],["membro","Quero ser membro","🤝","#7c3aed","Pertencer"],["voluntario","Quero servir","🙌","#e93d82","Servir"],["curso","Cursos e eventos","📚","#d98a00","Crescer"],["oracao","Pedido de oração","🙏","#2f5b5e","Cuidado"],["visitante","Primeira vez aqui","👋","#3e63dd","Conectar"]];
+const IST=[["novo","Novos","#3e63dd"],["contato","Em contato","#ff7a1a"],["encaminhado","Encaminhados","#7c3aed"],["concluido","Concluídos","#1fb45a"]];
+let igF="";
+function Pessoas(){const m=$("#main");m.className="wrap pbw";const L=INTEG.filter(x=>!igF||x.t==igF);
+ m.innerHTML=`<div class="pb-hd"><div><h1>Integração</h1><p class="lead">Quem chega pela área de membros: quer seguir Jesus, se batizar, achar um GC, ser membro, servir ou pediu oração. A Central Conectar chama no WhatsApp e acompanha até o fim.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="igMb">👥 Link da área de membros</button></div></div>
+ <div class="ig-t">${[["","Todos",INTEG.length,"#16181d"],...IT.map(([k,l,i,c])=>[k,i+" "+l,INTEG.filter(x=>x.t==k).length,c])].map(([k,l,n,c])=>`<button class="${igF==k?"on":""}" data-igf="${k}" style="--c:${c}">${l}<em>${n}</em></button>`).join("")}</div>
+ <div class="ig-b">${IST.map(([s,l,c])=>{const C=L.filter(x=>(x.st||"novo")==s).sort((a,b)=>String(b.iso||b.id).localeCompare(String(a.iso||a.id)));return `<div class="ig-col" style="--c:${c}"><div class="ig-h"><i></i>${l}<em>${C.length}</em></div>${C.map(x=>{const t=IT.find(y=>y[0]==x.t)||IT[0];return `<button class="ig-c" data-ig="${x.id}" style="--t:${t[3]}"><small>${t[2]} ${t[1]}</small><b>${esc(x.nome||"Sem nome")}</b><span>${esc([x.bairro,x.com,(x.areas||[]).slice(0,2).join(", ")].filter(Boolean).join(" · "))}</span><em>${esc(x.em||"")}${x.resp?" · "+esc(x.resp):""}</em></button>`}).join("")||`<p class="tag" style="padding:8px">—</p>`}</div>`}).join("")}</div>`;
+ m.querySelectorAll("[data-igf]").forEach(b=>b.onclick=()=>{igF=b.dataset.igf;Pessoas()});$("#igMb").onclick=membrosLink;
+ m.querySelectorAll("[data-ig]").forEach(b=>b.onclick=()=>igModal(INTEG.find(x=>x.id==b.dataset.ig)))}
+function igModal(x){if(!x)return;const t=IT.find(y=>y[0]==x.t)||IT[0];const skip=["id","t","st","em","iso","hist","resp","obs"];
+ const tel=paDig(x.tel||x.whats||"");modal(`<div class="mh"><h2>${t[2]} ${esc(x.nome||"Sem nome")}</h2><button class="close" data-x>✕</button></div>
+ <div class="ev-rs">${Object.entries(x).filter(([k,v])=>!skip.includes(k)&&v!==""&&v!=null).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(Array.isArray(v)?v.join(", "):v)}</b></div>`).join("")}<div><small>chegou</small><b>${esc(x.em||"")}</b></div></div>
+ <div class="pb-k" style="margin:14px 0 6px">Etapa</div><div class="pb-chips">${IST.map(([s,l,c])=>`<button class="pb-ch sm ${(x.st||"novo")==s?"on":""}" style="--c:${c}" data-is="${s}">${l}</button>`).join("")}</div>
+ <div class="pb-2" style="margin-top:12px"><label class="pb-f"><span>Quem acompanha</span><input id="igR" value="${esc(x.resp||"")}" placeholder="Nome de quem vai chamar"></label></div>
+ <label class="pb-f"><span>Anotações</span><textarea id="igO" rows="3">${esc(x.obs||"")}</textarea></label>
+ <div class="pb-acts2">${tel?`<a class="btn pb-ghost" href="${paWa(tel)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`:""}<button class="btn" id="igOk">Salvar</button></div>`);
+ const md=$("#md");md.querySelectorAll("[data-is]").forEach(b=>b.onclick=()=>{x.st=b.dataset.is;md.querySelectorAll("[data-is]").forEach(y=>y.classList.toggle("on",y===b))});
+ $("#igOk").onclick=()=>{x.resp=$("#igR").value.trim();x.obs=$("#igO").value.trim();fecharM();sfx("ok");Pessoas()}}
+
+/* ---------- Mural no link do ministério ---------- */
+CX_NAV.push(["mural","Mural","💬"]);
+let CXMU=null;
+const _ClienteP6=Cliente;
+Cliente=function(){_ClienteP6.apply(this,arguments);if(cview!="mural")return;const b=document.querySelector(".pBody");if(!b)return;
+ const L=TOKC?(CXMU||[]):MURAL.slice().sort((a,b)=>String(b.quando).localeCompare(String(a.quando)));
+ b.innerHTML=`<div class="ca-hello"><span class="ca-k">Mural dos ministérios</span><h2>Fale com a <em>igreja toda</em></h2></div>
+ <div class="mu-new"><select id="cmPa"><option>Todos</option>${Object.keys(CL).filter(c=>c!=cliente).map(c=>`<option>${esc(c)}</option>`).join("")}<option>Pastores</option><option>Comunicação</option></select><textarea id="cmTx" rows="3" placeholder="Escreva um recado para os outros ministérios"></textarea><button class="ca-ok" id="cmOk">Publicar recado</button></div>
+ ${L.map(x=>`<div class="mu-i"><span class="mu-d" style="--c:${CL[x.de]||"#8b93a7"}">${esc(ini(x.de||"?"))}</span><div><b>${esc(x.de||"")}${x.para&&x.para!="Todos"?` <small>› ${esc(x.para)}</small>`:""}</b><p>${esc(x.txt)}</p><small>${x.quando?new Date(x.quando).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</small></div></div>`).join("")||`<p class="tag">Nenhum recado ainda.</p>`}`;
+ if(TOKC&&!CXMU)sb.rpc("mural_ver",{tok:TOKC}).then(({data})=>{CXMU=data||[];if(cview=="mural")Cliente()});
+ $("#cmOk").onclick=async()=>{const t=$("#cmTx").value.trim();if(t.length<2)return toast("Escreva o recado");const pa=$("#cmPa").value;
+  if(TOKC){const {error}=await sb.rpc("mural_post",{tok:TOKC,txt:t,para:pa});if(error)return toast(error.message);CXMU=null}else MURAL.unshift({id:pbNovoId(),de:cliente,autor:cliente,txt:t,para:pa,quando:new Date().toISOString(),pub:true});
+  sfx("ok");toast("Recado publicado");Cliente()}};
+
+/* ---------- agentes ---------- */
+const _pibPonteP6=pibPonte;
+pibPonte=function(q){if(q.op=="pib_integracao")return {ok:true,novos:INTEG.filter(x=>(x.st||"novo")=="novo").map(x=>({tipo:x.t,nome:x.nome,chegou:x.em,bairro:x.bairro||""})),em_contato:INTEG.filter(x=>x.st=="contato").length,total:INTEG.length};
+ if(q.op=="pib_planner"){const hj=hojeISO();return {ok:true,ritmo:Object.fromEntries([0,1,2,3,4,5,6].map(w=>[DSL[w],ritmo(w)[0]])),campanhas:camps(),hoje:ritmo(D(hj).getDay())[0]}}
+ return _pibPonteP6(q)};
+
+/* =====================================================================
+   ÁREA DE MEMBROS (pública, sem login): ?membros
+   ===================================================================== */
+const TOKM=new URLSearchParams(location.search).has("membros");let MB={},mbTab="inicio";
+async function membrosApp(){document.body.classList.add("mb-body");document.title="PIB Cuiabá · Conectar";
+ const w=document.createElement("div");w.innerHTML=`<div class="mb"><div class="mb-cv"><div class="mb-br"><span class="mb-lg"><img src="${SYMD}" alt=""></span><div><b>PIB Cuiabá</b><small>Conectar pessoas a Deus e umas às outras</small></div></div></div><main id="mbM"><div class="mb-ld">Carregando…</div></main><nav class="mb-nv" id="mbN"></nav></div>`;document.body.appendChild(w.firstElementChild);
+ try{const {data,error}=await sb.rpc("membros_ver");if(error)throw error;MB=data||{}}catch(e){MB={}}
+ if(MB.banq)CFG.banq=MB.banq;if(MB.planner)CFG.planner=MB.planner;
+ ytCarregar(()=>mbDraw());mbDraw()}
+function mbDraw(){const n=$("#mbN"),m=$("#mbM");if(!n||!m)return;const NV=[["inicio","Início","✦"],["conectar","Conectar","🤝"],["banquete","Banquete","🍷"],["agenda","Agenda","📅"]];
+ n.innerHTML=NV.map(([k,l,i])=>`<button class="${k==mbTab?"on":""}" data-mt="${k}"><i>${i}</i>${l}</button>`).join("");
+ n.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{mbTab=b.dataset.mt;sfx("swipe");mbDraw();window.scrollTo({top:0,behavior:"smooth"})});
+ const hj=MB.hoje||hojeISO();
+ if(mbTab=="inicio"){const S=pbStories(MB);const c=(MB.cultos||[])[0];const cast=ytCast();
+  m.innerHTML=`${storiesBar(S)}<div class="mb-k">Para você</div>
+  ${c?`<div class="mb-cu"><small>Próximo culto · ${DSL[D(c.d).getDay()]}, ${fmt(c.d)}</small><b>${esc(c.nome)}</b><em>${(MB.cultos||[]).filter(x=>x.d==c.d).map(x=>x.h).join(" e ")}</em></div>`:""}
+  <div class="mb-pa"><b>Qual é o seu próximo passo?</b><div>${IT.slice(0,5).map(([k,l,i,co])=>`<button data-it="${k}" style="--c:${co}"><i>${i}</i>${l}</button>`).join("")}</div></div>
+  ${hj<=banq().fim?`<button class="mb-bq" data-go="banquete"><small>${esc(banq().sub)}</small><b><span class="og">O GRANDE</span>Banquete</b><span>Veja a série, o PIBcast e tudo que está acontecendo ›</span></button>`:""}
+  <div class="mb-k">PIBcast e cultos</div><div class="yt-r">${YT?(cast.length?cast:YT).slice(0,6).map(vCard).join(""):`<p class="tag">Carregando…</p>`}</div>
+  ${(MB.eventos||[]).length?`<div class="mb-k">Vem aí</div><div class="mb-evs">${MB.eventos.slice(0,6).map(e=>`<div class="mb-ev" style="--c:${CL[e.m]||"#ff7a1a"}"><span><b>${D(e.d).getDate()}</b><small>${D(e.d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></span><div><b>${esc(e.n)}</b><small>${esc([e.h,e.local=="Externo"?e.localtxt||"Externo":e.local].filter(Boolean).join(" · "))}</small>${e.insc&&e.insc!="Não tem inscrição"?`<em>Inscrição ${esc(e.insc.toLowerCase())}</em>`:""}</div></div>`).join("")}</div>`:""}
+  ${(MB.mural||[]).length?`<div class="mb-k">Recados</div>${MB.mural.slice(0,6).map(x=>`<div class="mu-i"><span class="mu-d" style="--c:${CL[x.de]||"#8b93a7"}">${esc(ini(x.de||"?"))}</span><div><b>${esc(x.de||"")}</b><p>${esc(x.txt)}</p></div></div>`).join("")}`:""}`;
+  m.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storiesVer(S,+b.dataset.st))}
+ if(mbTab=="conectar"){const G=[["Conectar","O primeiro passo","#ff7a1a"],["Crescer","Aprender e amadurecer","#d98a00"],["Pertencer","Fazer parte da família","#7c3aed"],["Servir","Usar seus dons","#e93d82"],["Cuidado","A igreja cuidando de você","#2f5b5e"]];
+  m.innerHTML=`<div class="mb-hi"><small>Central Conectar</small><h2>Seu caminho na PIB</h2><p>Conectar, crescer, pertencer e servir. Escolha o seu próximo passo: a gente te chama no WhatsApp.</p><div class="mb-vb">${G.slice(0,4).map(([g,,c],i)=>`<span style="--c:${c}">${i+1}. ${g}</span>`).join("")}</div></div>
+  ${G.map(([g,s,c])=>{const L=IT.filter(x=>x[4]==g);return L.length?`<div class="mb-gr"><div class="mb-gk" style="--c:${c}"><b>${g}</b><small>${s}</small></div>${L.map(([k,l,i,co])=>`<button class="mb-pc" data-it="${k}" style="--c:${co}"><span class="mb-pi">${i}</span><div><b>${l}</b><small>${IT_DESC[k]}</small></div><em>›</em></button>`).join("")}</div>`:""}).join("")}`}
+ if(mbTab=="banquete"){m.innerHTML=`<div class="bqw mbq">${banqHTML(true)}</div>`}
+ if(mbTab=="agenda"){const fixos=[["Domingo","Culto Conexão","9h e 18h","#2f5b5e"],["Quarta","Culto Conexão Fé","19h30","#ff7a1a"],["Sábado","Culto Altitude","19h","#7c3aed"]];
+  m.innerHTML=`<div class="mb-k">Toda semana</div><div class="mb-fx">${fixos.map(([d,n,h,c])=>`<div style="--c:${c}"><small>${d}</small><b>${n}</b><em>${h}</em></div>`).join("")}</div>
+  <div class="mb-k">Próximos cultos e eventos</div><div class="mb-evs">${[...(MB.cultos||[]).map(c=>({d:c.d,t:c.nome,s:c.h,c:"#2f5b5e"})),...(MB.eventos||[]).map(e=>({d:e.d,t:e.n,s:[e.h,e.local].filter(Boolean).join(" · "),c:CL[e.m]||"#ff7a1a"}))].sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).slice(0,20).map(x=>`<div class="mb-ev" style="--c:${x.c}"><span><b>${D(x.d).getDate()}</b><small>${D(x.d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></span><div><b>${esc(x.t)}</b><small>${DSL[D(x.d).getDay()]} · ${esc(x.s||"")}</small></div></div>`).join("")||`<p class="tag">Sem eventos por enquanto.</p>`}</div>
+  <div class="mb-k">Nas redes da PIB</div><div class="mbpl">${plannerHTML(true)}</div>`}
+ m.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>mbForm(b.dataset.it));m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{mbTab=b.dataset.go;mbDraw()});ligaYT(m)}
+const IT_DESC={jesus:"Tomou a melhor decisão da vida? Queremos te conhecer e caminhar junto.",batismo:"Entre na lista do próximo batismo e no preparatório.",gc:"Um Grupo de Conexão perto da sua casa, do seu jeito.",membro:"Faça parte da família PIB Cuiabá.",voluntario:"Escolha onde servir: tem lugar para o seu dom.",curso:"Cursos do Ministério da Família e eventos com inscrição.",oracao:"Conte para a gente. Vamos orar por você.",visitante:"Primeira vez na PIB? Seja muito bem-vindo!"};
+const IT_F={jesus:[["nome","Nome completo","txt",1],["sexo","Sexo","um",1,["Feminino","Masculino"]],["tel","WhatsApp","tel",1],["nasc","Data de nascimento","date"],["email","E-mail","email"],["bairro","Bairro","txt"]],
+ batismo:[["nome","Nome completo","txt",1],["tel","WhatsApp","tel",1],["email","E-mail","email"],["nasc","Data de nascimento","date"],["conv","Há quanto tempo você conheceu Jesus?","txt"]],
+ gc:[["nome","Nome completo","txt",1],["sexo","Sexo","um",1,["Feminino","Masculino"]],["tel","WhatsApp","tel",1],["com","Com quem você gostaria de estar?","um",1,["Adolescentes (12 a 17)","Jovens","Adultos com filhos","Adultos sem filhos"]],["bairro","Bairro","txt",1]],
+ membro:[["nome","Nome completo","txt",1],["tel","WhatsApp","tel",1],["email","E-mail","email"],["nasc","Data de nascimento","date"],["batizado","Você é batizado?","um",1,["Sim","Não"]],["origem","Vem de outra igreja?","um",0,["Sim, por carta ou transferência","Não, é minha primeira igreja"]],["bairro","Bairro","txt"]],
+ voluntario:[["nome","Nome completo","txt",1],["sexo","Sexo","um",1,["Feminino","Masculino"]],["tel","WhatsApp","tel",1],["conv","Tempo de conversão","txt",1],["batizado","Você é batizado?","um",1,["Sim","Não"]],["areas","Onde você quer servir?","varios",1,AREAS_VOL],["dias","Quando você pode servir?","varios",0,["Domingo manhã","Domingo noite","Quarta","Sábado","Eventos"]]],
+ curso:[["nome","Nome completo","txt",1],["tel","WhatsApp","tel",1],["interesse","Interesse","varios",1,["Crown Finanças","Curso Aliança","Amor para Sempre","Mulher Única","Mulher que Prospera","Homem ao Máximo","Experiência do Lar","Outro curso ou evento"]]],
+ oracao:[["nome","Seu nome (opcional)","txt"],["tel","WhatsApp (opcional)","tel"],["pedido","Seu pedido de oração","area",1],["priv","Pode compartilhar com a equipe de intercessão?","um",1,["Sim","Só com os pastores"]]],
+ visitante:[["nome","Nome completo","txt",1],["tel","WhatsApp","tel",1],["como","Como conheceu a PIB?","um",0,["Amigo ou família","Instagram","YouTube","Passando na frente","Outro"]],["bairro","Bairro","txt"]]};
+function mbForm(k){const t=IT.find(x=>x[0]==k);if(!t)return;const F=IT_F[k],R={};
+ const draw=()=>{modal(`<div class="mbf-cv" style="--c:${t[3]}"><span>${t[2]}</span><small>${t[4]}</small><h2>${t[1]}</h2><p>${IT_DESC[k]}</p><button class="close" data-x>✕</button></div>
+  <div class="mbf">${F.map(([n,l,tp,ob,op])=>`<label class="pb-f"><span>${l}${ob?" *":""}</span>${tp=="um"||tp=="varios"?`<div class="pb-chips">${op.map(o=>`<button class="pb-ch sm ${tp=="um"?(R[n]==o?"on":""):((R[n]||[]).includes(o)?"on":"")}" style="--c:${t[3]}" data-fo="${n}|${tp}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:tp=="area"?`<textarea data-ff="${n}" rows="4">${esc(R[n]||"")}</textarea>`:`<input data-ff="${n}" type="${tp=="tel"?"tel":tp=="email"?"email":tp=="date"?"date":"text"}" value="${esc(R[n]||"")}">`}</label>`).join("")}
+  <button class="mbf-ok" id="mfOk" style="--c:${t[3]}">Enviar</button><p class="tag" style="text-align:center">A Central Conectar chama você no WhatsApp.</p></div>`,"mbf-m");
+  const md=$("#md"),le=()=>md.querySelectorAll("[data-ff]").forEach(i=>R[i.dataset.ff]=i.value.trim());
+  md.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{le();const [n,tp]=b.dataset.fo.split("|"),v=b.dataset.v;if(tp=="um")R[n]=R[n]==v?"":v;else{const a=R[n]||[];R[n]=a.includes(v)?a.filter(x=>x!=v):[...a,v]}draw()});
+  $("#mfOk").onclick=async()=>{le();const f=F.find(([n,,,ob])=>ob&&(!R[n]||(Array.isArray(R[n])&&!R[n].length)));if(f)return toast("Preencha: "+f[1]);
+   const b=$("#mfOk");b.disabled=true;b.textContent="Enviando…";
+   try{if(TOKM){const {error}=await sb.rpc("conectar_enviar",{t:k,d:R});if(error)throw error}else INTEG.unshift({...R,id:pbNovoId(),t:k,st:"novo",em:new Date().toLocaleString("pt-BR"),iso:new Date().toISOString()});
+    sfx("ok");modal(`<div class="mbf-done" style="--c:${t[3]}"><div class="cf">${[...Array(18)].map((_,i)=>`<i style="--i:${i}"></i>`).join("")}</div><span>${t[2]}</span><h2>Recebemos!</h2><p>${k=="oracao"?"Vamos orar por você. Deus está contigo.":"A Central Conectar vai te chamar no WhatsApp para o próximo passo."}</p><button class="mbf-ok" data-x style="--c:${t[3]}">Fechar</button></div>`,"mbf-m")}
+   catch(e){b.disabled=false;b.textContent="Enviar";toast(e.message||"Não deu certo. Tente de novo.")}}};
+ draw()}
+
+/* =====================================================================
+   PIB Aprova · Área do pastor (link pessoal) + biblioteca de Ministrações
+   ===================================================================== */
+let MINIST=[];COLS.minist=()=>MINIST;
+const TOKP=new URLSearchParams(location.search).get("pastor");
+function paTok(p){if(!p.tok){const A="abcdefghijkmnpqrstuvwxyz23456789";p.tok=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>A[b%32]).join("");setTimeout(()=>salvarJa(),0)}return p.tok}
+const paLink=p=>location.origin+location.pathname+"?pastor="+paTok(p);
+
+/* ferramentas sem IA: lê a ministração e separa o que vira conteúdo */
+const LIVROS="Gênesis|Genesis|Êxodo|Exodo|Levítico|Números|Deuteronômio|Josué|Juízes|Rute|Samuel|Reis|Crônicas|Esdras|Neemias|Ester|Jó|Salmos?|Provérbios|Eclesiastes|Cantares|Isaías|Jeremias|Lamentações|Ezequiel|Daniel|Oséias|Joel|Amós|Obadias|Jonas|Miquéias|Naum|Habacuque|Sofonias|Ageu|Zacarias|Malaquias|Mateus|Marcos|Lucas|João|Atos|Romanos|Coríntios|Gálatas|Efésios|Filipenses|Colossenses|Tessalonicenses|Timóteo|Tito|Filemom|Hebreus|Tiago|Pedro|Judas|Apocalipse";
+function miAnalise(x){const t=String(x.texto||"").replace(/<\/(h\d|p|li|div|blockquote)>|<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ");
+ const vers=[...new Set((t.match(new RegExp(`(?:[1-3]\\s?)?(?:${LIVROS})\\s+\\d{1,3}(?::\\d{1,3}(?:[-–]\\d{1,3})?)?`,"g"))||[]).map(s=>s.trim()))].slice(0,12);
+ const frases=t.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=30&&s.length<=150&&s!==s.toUpperCase()).sort((a,b)=>(/[!]/.test(b)?1:0)-(/[!]/.test(a)?1:0)).slice(0,6);
+ const tops=String(x.texto||"").split(/<\/?(?:h\d|li|p|div|br)[^>]*>|\n/).map(s=>s.replace(/<[^>]+>/g,"").trim()).filter(s=>/^(\d+[.)-]|[IVX]+[.)-]|•|-)\s*\S/.test(s)||(s.length>3&&s.length<70&&s===s.toUpperCase()&&/[A-ZÁÉÍÓÚ]/.test(s))).slice(0,8);
+ const pal=t.split(/\s+/).filter(Boolean).length;return {vers,frases,tops,pal,min:Math.max(1,Math.round(pal/130))}}
+const MI_USOS=[["reels","Recorte em Reels","Reels",2],["carrossel","Carrossel com os pontos","Carrossel",3],["stories","Frases para stories","Stories",1],["devocional","Devocional da semana","Redes sociais",4],["pibnews","Chamada no PIB News","PIB News",5]];
+
+function Ministracoes(){const m=$("#main");m.className="wrap pbw";const L=MINIST.slice().sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
+ const porP=paOrd().map(p=>({p,n:MINIST.filter(x=>String(x.pid)==String(p.id)).length}));const sem=L.filter(x=>!(x.usos||[]).length&&x.st=="enviado").length;
+ m.innerHTML=`<div class="pb-hd"><div><h1>Ministrações</h1><p class="lead">Tudo que os pastores escrevem e sobem na área deles chega aqui. Daqui sai conteúdo: recorte, carrossel, stories, devocional e PIB News, com os versículos e as frases fortes já separados.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="miLinks">🔗 Links dos pastores</button></div></div>
+ <div class="pb-kp"><div style="--b:var(--lav)"><b>${L.length}</b><span>ministrações</span></div><div style="--b:var(--yel)"><b>${sem}</b><span>esperando virar conteúdo</span></div><div style="--b:var(--mint)"><b>${L.filter(x=>(x.usos||[]).length).length}</b><span>já viraram conteúdo</span></div><div style="--b:var(--pink)"><b>${porP.filter(x=>x.n).length}</b><span>pastores escrevendo</span></div></div>
+ <div class="mi-g">${L.map((x,i)=>{const a=miAnalise(x);return `<button class="mi-c" data-mi="${x.id}" style="--j:${i}"><small>${esc(x.autor||"")} · ${x.data?fmt(x.data):"sem data"}</small><b>${esc(x.titulo||"Sem título")}</b><span>${esc(x.base||"")}</span><div class="mi-t">${x.st=="enviado"?`<em class="ok">Enviado</em>`:`<em>Rascunho</em>`}<em>${a.min} min de leitura</em>${a.vers.length?`<em>${a.vers.length} versículos</em>`:""}${(x.usos||[]).length?`<em class="u">${x.usos.length} conteúdo(s)</em>`:""}</div></button>`}).join("")||`<div class="ev-vz"><b>Nenhuma ministração ainda.</b><p>Mande o link pessoal para cada pastor: ele escreve ou cola o esboço lá e aparece aqui.</p></div>`}</div>`;
+ m.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>miAbrir(MINIST.find(x=>x.id==b.dataset.mi)));$("#miLinks").onclick=paLinksModal}
+function miAbrir(x){if(!x)return;const a=miAnalise(x);
+ modal(`<div class="mh"><h2>${esc(x.titulo||"Ministração")}</h2><button class="close" data-x>✕</button></div>
+ <div class="ev-top"><span>${esc(x.autor||"")}</span><span>${x.data?fmt(x.data):""}${x.culto?" · "+esc(x.culto):""}</span><span>${esc(x.base||"")}</span>${x.arq?`<a class="btn pb-ghost sm" href="${esc(x.arq)}" target="_blank" rel="noopener">Arquivo</a>`:""}</div>
+ <div class="mi-w"><div class="mi-tx">${x.texto||"<p class='tag'>Sem texto.</p>"}</div>
+ <div class="mi-sd"><div class="pb-k">Versículos citados</div>${a.vers.map(v=>`<span class="mi-v">${esc(v)}</span>`).join("")||"<p class='tag'>—</p>"}
+  <div class="pb-k" style="margin-top:12px">Frases fortes (para stories e Reels)</div>${a.frases.map(f=>`<p class="mi-f">“${esc(f)}”</p>`).join("")||"<p class='tag'>—</p>"}
+  ${a.tops.length?`<div class="pb-k" style="margin-top:12px">Tópicos (para carrossel)</div>${a.tops.map(t=>`<p class="mi-tp">${esc(t)}</p>`).join("")}`:""}
+  ${(x.rev||[]).length?`<div class="pb-k" style="margin-top:12px">Notas do agente teólogo</div>${x.rev.map(r=>`<p class="mi-rv">${esc(r.txt)}</p>`).join("")}`:""}
+  <div class="pb-k" style="margin-top:12px">Transformar em conteúdo</div><div class="pb-chips">${MI_USOS.map(([k,l])=>`<button class="pb-ch sm ${(x.usos||[]).includes(k)?"on":""}" style="--c:#7a1f35" data-mu="${k}">${(x.usos||[]).includes(k)?"✓ ":""}${l}</button>`).join("")}</div></div></div>`,"wide");
+ $("#md").querySelectorAll("[data-mu]").forEach(b=>b.onclick=()=>{const k=b.dataset.mu;if((x.usos||[]).includes(k))return toast("Essa demanda já foi criada");const U=MI_USOS.find(u=>u[0]==k),p=D(hojeISO());p.setDate(p.getDate()+U[3]);
+  T.unshift({id:pbNovoId(),n:`[PIB CUIABÁ] ${U[1]} · ${x.titulo||"ministração"}`.toUpperCase(),s:"entrada",r:[],c:"PIB Cuiabá",p:"normal",d:iso(p),desc:`A partir da ministração "${x.titulo||""}" de ${x.autor||""} (${x.data?fmt(x.data):""}).\nTexto-base: ${x.base||"—"}.\n\nVersículos: ${a.vers.join(", ")||"—"}\nFrases fortes:\n${a.frases.map(f=>"• "+f).join("\n")||"—"}${a.tops.length?"\nTópicos:\n"+a.tops.map(t=>"• "+t).join("\n"):""}`,drive:"",cm:[],tg:[U[2]].filter(g=>TAGS[g]),fl:[],by:eu||"Equipe",minist:x.id});
+  x.usos=[...(x.usos||[]),k];sfx("ok");toast(U[1]+": demanda criada");miAbrir(x)})}
+function paLinksModal(){modal(`<div class="mh"><h2>Área do pastor · links pessoais</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 12px">Cada pastor tem um link só dele, sem login: notas pessoais, ministrações, lembretes, agenda e pedidos para a Comunicação. As notas são só dele; as ministrações chegam aqui. Não compartilhe o link de um pastor com outra pessoa.</p>
+ <div class="pl-ls">${paOrd().map(p=>`<div><b>${esc(paNome(p))}</b><button class="btn pb-ghost sm" data-pl="${p.id}">Copiar link</button>${p.tel?`<a class="btn pb-ghost sm" data-pw="${p.id}" href="#" >Mandar no WhatsApp</a>`:""}</div>`).join("")}</div>`);
+ const md=$("#md");md.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const p=PASTORES.find(x=>x.id==b.dataset.pl);navigator.clipboard&&navigator.clipboard.writeText(paLink(p));sfx("ok");toast("Link de "+paNome(p)+" copiado")});
+ md.querySelectorAll("[data-pw]").forEach(b=>b.onclick=e=>{e.preventDefault();const p=PASTORES.find(x=>x.id==b.dataset.pw);const t=`Pastor, este é o seu espaço no app da PIB: notas, ministrações, agenda e pedidos para a Comunicação. Salve este link:\n${paLink(p)}`;window.open(paWa(p.tel)+"?text="+encodeURIComponent(t),"_blank")})}
+const _PastoresP7=Pastores;Pastores=function(){_PastoresP7.apply(this,arguments);const a=$("#main .pb-acts");if(a&&!$("#paAr")){const b=document.createElement("button");b.className="btn pb-ghost";b.id="paAr";b.textContent="🔗 Área de cada pastor";b.onclick=paLinksModal;a.insertBefore(b,a.firstChild)}};
+
+const _pibPonteP7=pibPonte;
+pibPonte=function(q){if(q.op=="pib_minist"){const dias=+(q.dias||14),lim=new Date(Date.now()-dias*864e5).toISOString().slice(0,10);return {ok:true,ministracoes:MINIST.filter(x=>(x.data||"")>=lim||!(x.rev||[]).length).map(x=>({id:x.id,titulo:x.titulo,autor:x.autor,data:x.data,base:x.base,status:x.st,texto:String(x.texto||"").replace(/<[^>]+>/g," ").slice(0,6000),notas_teologo:(x.rev||[]).length,usos:x.usos||[]})),pastores:paOrd().map(p=>({nome:paNome(p),tem_link:!!p.tok,whatsapp:p.tel,ultima:MINIST.filter(x=>String(x.pid)==String(p.id)).map(x=>x.data).sort().pop()||null}))}}
+ if(q.op=="minist_nota"){const x=MINIST.find(y=>String(y.id)==String(q.id));if(!x)return {ok:false,txt:"ministração não encontrada"};x.rev=[...(x.rev||[]),{txt:String(q.txt||"").slice(0,1500),por:String(q.agente||"Teólogo"),em:new Date().toISOString()}];return {ok:true}}
+ return _pibPonteP7(q)};
+
+/* =====================================================================
+   APP DO PASTOR: ?pastor=<link pessoal>
+   ===================================================================== */
+let PA={},paTab="hoje",paNota=null,paMi=null;
+async function pastorApp(){document.body.classList.add("mb-body","pa-body");document.title="PIB Cuiabá · Área do pastor";
+ const w=document.createElement("div");w.innerHTML=`<div class="mb pa"><div class="mb-cv pa-cv"><div class="mb-br"><span class="mb-lg"><img src="${SYMD}" alt=""></span><div><b id="paNm">Área do pastor</b><small>PIB Cuiabá</small></div></div></div><main id="mbM"><div class="mb-ld">Carregando…</div></main><nav class="mb-nv" id="mbN"></nav></div>`;document.body.appendChild(w.firstElementChild);
+ await paCarregar();if(!PA.pastor){$("#mbM").innerHTML=`<div class="ck-msg"><b>Esse link não vale mais.</b><p>Peça um link novo para a Comunicação.</p></div>`;return}
+ $("#paNm").textContent=((PA.pastor.tit||"")+" "+PA.pastor.n).trim();paDraw()}
+async function paCarregar(){try{const {data}=await sb.rpc("pastor_ver",{tok:TOKP});PA=data||{}}catch(e){PA={}}}
+function paLembretes(){const hj=PA.hoje||hojeISO(),d=D(hj),w=d.getDay(),h=new Date().getHours(),L=[];
+ const dom=new Date(d);dom.setDate(d.getDate()+((7-w)%7||7));const domI=iso(dom);const temEsboco=(PA.minist||[]).some(x=>x.data==domI||x.data==iso(new Date(dom.getTime()-864e5)));
+ if([4,5,6].includes(w)&&!temEsboco)L.push(["📝","Esboço de domingo",w==5?"Hoje é o dia de subir o esboço da ministração de domingo.":"Suba o esboço de domingo até sexta-feira.","#7a1f35","escrever"]);
+ if(w==2||(w==3&&h<12))L.push(["📺","PIB News",w==2?"Tem aviso para o PIB News? Mande até amanhã, quarta, ao meio-dia.":"Último dia: pedidos de PIB News até hoje ao meio-dia.","#1b8fd1","pibnews"]);
+ if(w==1)L.push(["🗓","Semana",`Esta semana: ${(PA.cultos||[]).filter(c=>c.d<=iso(new Date(d.getTime()+6*864e5))).map(c=>DSL[D(c.d).getDay()].slice(0,3)+" "+c.h).join(" · ")||"sem cultos cadastrados"}.`,"#12a594",""]);
+ return L}
+function paDraw(){const n=$("#mbN"),m=$("#mbM");const NV=[["hoje","Hoje","✦"],["minist","Ministrações","📖"],["notas","Notas","🗒"],["pedir","Pedir","➕"],["agenda","Agenda","📅"]];
+ n.innerHTML=NV.map(([k,l,i])=>`<button class="${k==paTab?"on":""}" data-pt="${k}"><i>${i}</i>${l}</button>`).join("");
+ n.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{paTab=b.dataset.pt;paNota=null;paMi=null;sfx("swipe");paDraw();window.scrollTo({top:0})});
+ const hj=PA.hoje||hojeISO(),nome=(PA.pastor.tit?PA.pastor.tit+" ":"")+PA.pastor.n.split(" ")[0];
+ if(paTab=="hoje"){const L=paLembretes(),M=(PA.minist||[]).slice(0,3),c=(PA.cultos||[])[0];
+  m.innerHTML=`<div class="pa-hi"><small>${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</small><h2>${new Date().getHours()<12?"Bom dia":new Date().getHours()<18?"Boa tarde":"Boa noite"}, ${esc(nome)}!</h2><p>Seu espaço para escrever, organizar e pedir o que precisar para a Comunicação.</p></div>
+  ${L.length?`<div class="mb-k">Lembretes</div>${L.map(([i,t,s,c,go])=>`<button class="pa-lb" style="--c:${c}" ${go?`data-go="${go}"`:""}><span>${i}</span><div><b>${t}</b><small>${s}</small></div>${go?"<em>›</em>":""}</button>`).join("")}`:""}
+  <div class="pa-qk"><button data-go="escrever"><i>✍️</i>Nova ministração</button><button data-go="nota"><i>🗒</i>Nova nota</button><button data-go="pibnews"><i>📺</i>PIB News</button><button data-go="pedir"><i>➕</i>Pedir arte</button></div>
+  ${c?`<div class="mb-k">Próximo culto</div><div class="mb-cu"><small>${DSL[D(c.d).getDay()]}, ${fmt(c.d)}</small><b>${esc(c.nome)}</b><em>${(PA.cultos||[]).filter(x=>x.d==c.d).map(x=>x.h).join(" e ")}</em></div>`:""}
+  ${M.length?`<div class="mb-k">Suas últimas ministrações</div>${M.map(x=>`<button class="mb-pc" data-mi="${x.id}" style="--c:#7a1f35"><span class="mb-pi">📖</span><div><b>${esc(x.titulo||"Sem título")}</b><small>${x.data?fmt(x.data):""} · ${x.st=="enviado"?"enviada para a Comunicação":"rascunho"}</small></div><em>›</em></button>`).join("")}`:""}`}
+ if(paTab=="minist"){if(paMi)return paEditor();const M=PA.minist||[];
+  m.innerHTML=`<div class="pa-hd"><h2>Ministrações</h2><button class="mbf-ok sm" style="--c:#7a1f35" data-go="escrever">+ Nova</button></div><p class="tag">Escreva aqui ou cole o seu esboço. Quando marcar "Enviar para a Comunicação", a equipe já tem tudo para criar o conteúdo.</p>
+  ${M.map(x=>`<button class="mb-pc" data-mi="${x.id}" style="--c:#7a1f35"><span class="mb-pi">📖</span><div><b>${esc(x.titulo||"Sem título")}</b><small>${x.data?fmt(x.data):"sem data"} · ${esc(x.base||"")} · ${x.st=="enviado"?"✓ enviada":"rascunho"}</small></div><em>›</em></button>`).join("")||`<div class="ev-vz"><b>Nenhuma ainda.</b><p>Toque em "+ Nova" para escrever a primeira.</p></div>`}`}
+ if(paTab=="notas"){if(paNota)return paNotaEd();const N=PA.notas||[];
+  m.innerHTML=`<div class="pa-hd"><h2>Bloco de notas</h2><button class="mbf-ok sm" style="--c:#2f5b5e" data-go="nota">+ Nota</button></div><p class="tag">Só você vê suas notas. Ideias de pregação, pessoas para visitar, pedidos de oração, o que vier.</p>
+  <div class="pa-ng">${N.map((x,i)=>`<button class="pa-n" data-no="${x.id}" style="--c:${["#fff4d6","#e8f6ef","#eef1fd","#fdeef3","#f1ebfd"][i%5]}"><b>${esc(x.t||"Sem título")}</b><p>${esc(String(x.txt||"").slice(0,140))}</p><small>${esc(x.em||"")}</small></button>`).join("")||`<div class="ev-vz"><b>Nenhuma nota.</b></div>`}</div>`}
+ if(paTab=="pedir"){const P=PA.pedidos||[];
+  m.innerHTML=`<div class="pa-hd"><h2>Pedir para a Comunicação</h2></div><div class="pa-qk big">${[["pibnews","📺","PIB News","Aviso no boletim (até quarta 12h)"],["arte","🖼","Arte ou post","Feed, stories, telão"],["video","🎬","Vídeo ou Reels","Convite, recorte, testemunho"],["evento","🎤","Evento","Divulgação e cobertura"],["outro","✳️","Outra coisa","Conte o que precisa"]].map(([k,i,l,s])=>`<button data-pp="${k}"><i>${i}</i><b>${l}</b><small>${s}</small></button>`).join("")}</div>
+  ${P.length?`<div class="mb-k">Seus pedidos</div>${P.map(p=>`<div class="mb-ev" style="--c:#3e63dd"><div><b>${esc(p.t)}</b><small>${esc(p.f)} · ${p.rec?fmt(String(p.rec).slice(0,10)):""}</small></div></div>`).join("")}`:""}`}
+ if(paTab=="agenda"){m.innerHTML=`<div class="pa-hd"><h2>Agenda</h2></div><div class="mb-evs">${[...(PA.cultos||[]).map(c=>({d:c.d,t:c.nome,s:c.h,c:"#2f5b5e"})),...(PA.eventos||[]).map(e=>({d:e.d,t:e.n,s:[e.h,e.local].filter(Boolean).join(" · "),c:CL[e.m]||"#ff7a1a"}))].sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).map(x=>`<div class="mb-ev" style="--c:${x.c}"><span><b>${D(x.d).getDate()}</b><small>${D(x.d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></span><div><b>${esc(x.t)}</b><small>${DSL[D(x.d).getDay()]} · ${esc(x.s||"")}</small></div></div>`).join("")||`<p class="tag">Sem eventos.</p>`}</div>`}
+ m.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{paTab="minist";paMi=(PA.minist||[]).find(x=>x.id==b.dataset.mi);paDraw()});
+ m.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>{paNota=(PA.notas||[]).find(x=>x.id==b.dataset.no);paDraw()});
+ m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g=="escrever"){paTab="minist";paMi={};paDraw()}else if(g=="nota"){paTab="notas";paNota={};paDraw()}else if(g=="pibnews")paPedido("pibnews");else if(g=="pedir"){paTab="pedir";paDraw()}});
+ m.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>paPedido(b.dataset.pp))}
+function paEditor(){const x=paMi,m=$("#mbM");const B=[["b","<b>N</b>"],["i","<i>I</i>"],["h","T"],["ul","• Lista"],["ol","1. Lista"],["q","❝"]];
+ m.innerHTML=`<div class="pa-hd"><button class="pa-bk" id="peBk">‹</button><h2>${x.id?"Editar":"Nova"} ministração</h2></div>
+ <label class="pb-f"><span>Título</span><input id="peT" value="${esc(x.titulo||"")}" placeholder="Ex.: As desculpas do Natal"></label>
+ <div class="pb-2"><label class="pb-f"><span>Data da pregação</span><input type="date" id="peD" value="${esc(x.data||"")}"></label><label class="pb-f"><span>Culto</span><select id="peC">${["","Culto Conexão 9h","Culto Conexão 18h","Culto Conexão Fé","Culto Altitude","Evento ou outro"].map(o=>`<option ${o==(x.culto||"")?"selected":""}>${o}</option>`).join("")}</select></label></div>
+ <label class="pb-f"><span>Texto-base</span><input id="peB" value="${esc(x.base||"")}" placeholder="Ex.: Lucas 14:15-24"></label>
+ <div class="pe-tb">${B.map(([k,l])=>`<button data-fx="${k}">${l}</button>`).join("")}</div>
+ <div class="pe-ed" id="peE" contenteditable="true" data-ph="Escreva ou cole aqui o seu esboço, as ideias principais, as ilustrações…">${x.texto||""}</div>
+ <label class="pb-f"><span>Link do arquivo (Drive, PDF, slides) — opcional</span><input id="peA" value="${esc(x.arq||"")}" placeholder="https://"></label>
+ <div class="pe-ac"><button class="mbf-ok" style="--c:#8b93a7" id="peS">Salvar rascunho</button><button class="mbf-ok" style="--c:#7a1f35" id="peE2">${x.st=="enviado"?"Salvar e reenviar":"Enviar para a Comunicação"}</button></div><p class="tag" style="text-align:center" id="peInf">${x.em?"Salvo em "+esc(x.em):""}</p>`;
+ const ed=$("#peE");m.querySelectorAll("[data-fx]").forEach(b=>b.onmousedown=e=>{e.preventDefault();const k=b.dataset.fx;
+  if(k=="b")document.execCommand("bold");if(k=="i")document.execCommand("italic");if(k=="h")document.execCommand("formatBlock",false,"h3");if(k=="ul")document.execCommand("insertUnorderedList");if(k=="ol")document.execCommand("insertOrderedList");if(k=="q")document.execCommand("formatBlock",false,"blockquote")});
+ let tm=null;const salvar=async(st)=>{const d={id:x.id||undefined,titulo:$("#peT").value.trim(),data:$("#peD").value,culto:$("#peC").value,base:$("#peB").value.trim(),texto:ed.innerHTML.slice(0,50000),arq:$("#peA").value.trim(),st:st||x.st||"rascunho"};
+  if(!d.titulo&&!ed.innerText.trim())return;try{const {data,error}=await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"minist",d});if(error)throw error;x.id=data&&data.id||x.id;Object.assign(x,d,{id:x.id});$("#peInf").textContent="Salvo agora";return true}catch(e){toast(e.message||"Não salvou");return false}};
+ const auto=()=>{clearTimeout(tm);$("#peInf").textContent="Salvando…";tm=setTimeout(()=>salvar(),1800)};ed.oninput=auto;["peT","peD","peB","peA"].forEach(i=>$("#"+i).oninput=auto);
+ $("#peBk").onclick=async()=>{clearTimeout(tm);await salvar();await paCarregar();paMi=null;paDraw()};
+ $("#peS").onclick=async()=>{clearTimeout(tm);if(await salvar("rascunho")){sfx("ok");toast("Rascunho salvo")}};
+ $("#peE2").onclick=async()=>{clearTimeout(tm);if(!$("#peT").value.trim())return toast("Coloque um título");if(await salvar("enviado")){sfx("ok");await paCarregar();paMi=null;paTab="minist";paDraw();toast("Enviada para a Comunicação ✓")}}}
+function paNotaEd(){const x=paNota,m=$("#mbM");
+ m.innerHTML=`<div class="pa-hd"><button class="pa-bk" id="pnBk">‹</button><h2>${x.id?"Nota":"Nova nota"}</h2>${x.id?`<button class="pa-del" id="pnDel">Apagar</button>`:""}</div>
+ <input class="pn-t" id="pnT" value="${esc(x.t||"")}" placeholder="Título"><textarea class="pn-x" id="pnX" placeholder="Escreva…">${esc(x.txt||"")}</textarea><p class="tag" id="pnInf" style="text-align:center">Só você vê esta nota.</p>`;
+ let tm=null;const salvar=async()=>{const d={id:x.id||undefined,t:$("#pnT").value.trim(),txt:$("#pnX").value,em:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};if(!d.t&&!d.txt.trim())return;
+  const {data,error}=await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"nota",d});if(error)return toast(error.message);x.id=data&&data.id||x.id;$("#pnInf").textContent="Salvo · só você vê"};
+ const auto=()=>{clearTimeout(tm);$("#pnInf").textContent="Salvando…";tm=setTimeout(salvar,1200)};$("#pnT").oninput=auto;$("#pnX").oninput=auto;
+ $("#pnBk").onclick=async()=>{clearTimeout(tm);await salvar();await paCarregar();paNota=null;paDraw()};
+ const dl=$("#pnDel");if(dl)dl.onclick=async()=>{if(!confirm("Apagar esta nota?"))return;await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"apagar_nota",d:{id:x.id}});await paCarregar();paNota=null;paDraw()}}
+function paPedido(k){const T0={pibnews:["📺","PIB News","PIB News","#1b8fd1"],arte:["🖼","Arte ou post","Post","#ff7a1a"],video:["🎬","Vídeo ou Reels","Reels","#e93d82"],evento:["🎤","Evento","Fotos","#7c3aed"],outro:["✳️","Outra coisa","Outro","#2f5b5e"]}[k];
+ modal(`<div class="mbf-cv" style="--c:${T0[3]}"><span>${T0[0]}</span><small>Pedido para a Comunicação</small><h2>${T0[1]}</h2>${k=="pibnews"?"<p>Pedidos de PIB News vão até quarta-feira, meio-dia.</p>":""}<button class="close" data-x>✕</button></div>
+ <div class="mbf"><label class="pb-f"><span>O que você precisa? *</span><input id="ppT" placeholder="${k=="pibnews"?"Ex.: Inscrições do Encontro de Casais":"Resumo em uma linha"}"></label>
+ <label class="pb-f"><span>Detalhes (data, horário, local, texto, público)</span><textarea id="ppB" rows="5"></textarea></label>
+ <label class="pb-f"><span>Para quando?</span><input type="date" id="ppD"></label>
+ <button class="mbf-ok" id="ppOk" style="--c:${T0[3]}">Enviar pedido</button></div>`,"mbf-m");
+ $("#ppOk").onclick=async()=>{const t=$("#ppT").value.trim();if(!t)return toast("Escreva o que precisa");const b=$("#ppOk");b.disabled=true;
+  const {error}=await sb.rpc("pastor_pedido",{tok:TOKP,d:{t:T0[1]+" · "+t,f:T0[2],d:$("#ppD").value,brief:$("#ppB").value}});if(error){b.disabled=false;return toast(error.message)}
+  sfx("ok");modal(`<div class="mbf-done" style="--c:${T0[3]}"><div class="cf">${[...Array(18)].map((_,i)=>`<i style="--i:${i}"></i>`).join("")}</div><span>${T0[0]}</span><h2>Pedido enviado!</h2><p>Já está no quadro da Comunicação.</p><button class="mbf-ok" data-x style="--c:${T0[3]}">Fechar</button></div>`,"mbf-m");await paCarregar();if(paTab=="pedir")paDraw()}}
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -4988,7 +5557,7 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
-if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
+if(TOKP)pastorApp();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
 </script></body></html>
