@@ -1105,6 +1105,25 @@ html:has(body.pbck-body),body.pbck-body{margin:0;background:#0b0b0c!important;mi
 #pbck .ck-ok{border-radius:24px;padding:34px 22px;text-align:center;background:#1fb45a}#pbck .ck-ok.out{background:#2541d4}#pbck .ck-ok.ja{background:#1d1f25}
 #pbck .ck-ic{font-size:64px;line-height:1}#pbck .ck-ok b{display:block;font-size:26px;margin-top:10px}#pbck .ck-ok small{opacity:.8;display:block}#pbck .ck-ok button{display:block;margin:18px auto 0;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-weight:800;background:#fff;color:#16181d}
 #pbck .ck-vz{opacity:.6;text-align:center}
+/* ---- ciclo da escala e link do voluntário ---- */
+.pb-rot{background:#16181d;color:#fff;border-radius:22px;padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.pb-rot>div:first-child{flex:1;min-width:220px}.pb-rot b{font-size:17px}.pb-rot small{display:block;opacity:.65;font-size:13px;margin-top:3px}
+.pb-rotd{display:flex;gap:8px;flex-wrap:wrap}.pb-rotd span{background:#ffffff14;border-radius:14px;padding:8px 12px;font-size:12px;display:flex;flex-direction:column}.pb-rotd b{font-size:16px;color:var(--yel)}
+.pb-steps{display:flex;flex-direction:column;gap:8px}
+.pb-step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 16px}.pb-step>em{width:34px;height:34px;border-radius:50%;background:#f1f2f6;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;flex:none}
+.pb-step.ok>em{background:#1fb45a;color:#fff}.pb-step>div{flex:1;display:flex;flex-direction:column}.pb-step b{font-size:15px}.pb-step small{color:var(--sub);font-size:13px}
+.pb-cel.troca{box-shadow:inset 0 0 0 2px #ff7a1a}.pb-cel.troca i{background:#ff7a1a}
+.pb-info{background:var(--peach);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.vp-hi{margin:0 0 12px}.vp-hi b{font-size:24px;display:block}.vp-hi small{opacity:.6}
+.vp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.vp-tabs button{border:0;border-radius:20px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;background:#1d1f25;color:#fff;white-space:nowrap}.vp-tabs button.on{background:#ecf35a;color:#16181d}
+.vp-c{display:flex;gap:12px;align-items:center;background:#1d1f25;border-radius:18px;padding:12px;margin-bottom:8px;flex-wrap:wrap}.vp-c.confirmado{box-shadow:inset 4px 0 0 #1fb45a}.vp-c.pendente{box-shadow:inset 4px 0 0 #ecf35a}.vp-c.recusou{opacity:.5}
+.vp-d{width:62px;text-align:center;background:#0b0b0c;border-radius:12px;padding:8px 4px;flex:none}.vp-d b{display:block;font-size:13px;text-transform:capitalize}.vp-d small{opacity:.6;font-size:12px}
+.vp-t{flex:1;display:flex;flex-direction:column;min-width:140px}.vp-t b{font-size:15.5px}.vp-t small{opacity:.6;font-size:12.5px}.vp-t em{font-style:normal;font-size:12px;margin-top:4px;color:#ffb27a}.vp-t em.vk{color:#5fe08f;background:none}
+.vp-a{display:flex;gap:6px}.vp-a button{border:0;border-radius:12px;padding:10px 12px;font:inherit;font-weight:800;font-size:13px;background:#1fb45a;color:#fff}.vp-a button.g{background:#ffffff1a}
+.vp-box{background:#1d1f25;border-radius:20px;padding:16px}.vp-box>b{font-size:17px;display:block}.vp-box>small{opacity:.6;font-size:13px;display:block;margin:4px 0 12px}
+.vp-cs{display:flex;flex-direction:column;gap:6px}.vp-cs label{display:flex;gap:12px;align-items:center;background:#0b0b0c;border-radius:14px;padding:12px}.vp-cs label.on{background:#173a26}.vp-cs input{width:22px;height:22px;accent-color:#1fb45a}.vp-cs span{display:flex;flex-direction:column}.vp-cs small{opacity:.6}
+.vp-q{margin:16px 0 10px}.vp-q>div{display:flex;gap:6px;margin-top:8px}.vp-q button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;background:#0b0b0c;color:#fff}.vp-q button.on{background:#ecf35a;color:#16181d}
+#pbck #vpObs{width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px;font:inherit;background:#0b0b0c;color:#fff;min-height:64px}
+.vp-send{width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:800;background:#ff6a1f;color:#fff;margin-top:10px}.vp-note{opacity:.6;font-size:12.5px;text-align:center}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -2164,7 +2183,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15a";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15b";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -4502,6 +4521,106 @@ Estrategia=function(){_EstrategiaBase();const m=$("#main");if(!m||!souSocio())re
   return `<div class="pb-ag"><span class="i">${ic}</span><b>${n}</b><small>${d}</small><div><em>${ab} aberta(s)</em><em>${ult?"última "+fmt(ult.slice(0,10)):"ainda não rodou"}</em></div><i>${q}</i></div>`}).join("");
  const lead=m.querySelector(".lead");(lead||h).after(box)};
 
+/* =====================================================================
+   PIB Aprova · ciclo mensal da escala + link pessoal do voluntário
+   ===================================================================== */
+const TOKV=new URLSearchParams(location.search).get("v");
+CFG.esc.ciclo=CFG.esc.ciclo||{abre:15,fecha:22,publica:25};CFG.esc.meses=CFG.esc.meses||{};
+function volTok(v){if(!v.tok){const A="abcdefghijkmnpqrstuvwxyz23456789";v.tok=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>A[b%32]).join("")}return v.tok}
+const volLink=v=>location.origin+location.pathname+"?v="+volTok(v);
+const mesNomeCurto=m=>pbMesNome(m).split(" ")[0];
+const proxMes=()=>pbMesMv(mesDe(hojeISO()),1);
+const dispDe=(v,mes)=>(v.disp||{})[mes]||null;
+
+/* ---------- montagem automática considerando disponibilidade, descanso e rodízio ---------- */
+esAutomatico=function(mes,mn){const L=cultosDoMes(mes).filter(c=>c.d>=hojeISO()),F=minFun(mn);let n=0;const cnt={},dias={};
+ VOLS.forEach(v=>{const E=escalasDoVol(v.id,mes).filter(e=>e.st!="recusou");cnt[v.id]=E.length;dias[v.id]=E.map(e=>e.c.d)});
+ const limite=v=>{const d=dispDe(v,mes);return Math.min(d&&d.max?d.max:99,v.freq||CFG.esc.freq||2)};
+ const pode=(v,c)=>{const d=dispDe(v,mes);return !d||!(d.ids||[]).length||d.ids.map(String).includes(String(c.id))};
+ const respondeu=v=>!!dispDe(v,mes);
+ const perto=(v,c)=>dias[v.id].some(x=>Math.abs((D(x)-D(c.d))/864e5)<6);
+ L.forEach(c=>{c.esc=c.esc||{};c.esc[mn]=c.esc[mn]||{};F.forEach(f=>{const e=c.esc[mn][f];if(e&&e.p&&e.st!="recusou")return;
+  const ja=new Set();for(const m in c.esc)for(const ff in c.esc[m]){const x=c.esc[m][ff];if(x&&x.p&&x.st!="recusou")ja.add(String(x.p))}
+  const C=VOLS.filter(v=>(v.min||[]).includes(mn)&&podeEscalar(v)&&!ja.has(String(v.id))&&!bloqueado(v,c.d)&&pode(v,c)&&cnt[v.id]<limite(v)&&!dias[v.id].includes(c.d)&&(!((v.fun||{})[mn]||[]).length||v.fun[mn].includes(f))&&!(e&&String(e.p)==String(v.id)))
+   .map(v=>({v,s:(respondeu(v)?0:10)+(perto(v,c)?6:0)+cnt[v.id]*3+((v.etapa||"ativo")=="treinamento"?4:0)+(((v.fun||{})[mn]||[]).includes(f)?0:2)+Math.random()}))
+   .sort((a,b)=>a.s-b.s);
+  if(C[0]){const v=C[0].v;c.esc[mn][f]={p:v.id,st:"pendente",auto:1};cnt[v.id]++;dias[v.id].push(c.d);n++}})});return n};
+
+/* ---------- aba "Mês": a rotina da escala ---------- */
+function esCiclo(){const mes=escMes,L=cultosDoMes(mes),cfg=CFG.esc.ciclo,st=CFG.esc.meses[mes]||{};const vs=VOLS.filter(v=>podeEscalar(v));
+ const resp=vs.filter(v=>dispDe(v,mes)).length;let tot=0,pre=0,ok=0,rec=0,tro=0;
+ L.forEach(c=>MINE.forEach(([mn])=>{const o=(c.esc||{})[mn]||{};minFun(mn).forEach(f=>{tot++;const e=o[f];if(e&&e.p){if(e.st=="recusou")rec++;else{pre++;if(e.st=="confirmado")ok++;if(e.troca)tro++}}})}));
+ const [y,mo]=mes.split("-").map(Number),ant=pbMesMv(mes,-1),dt=d=>`${String(d).padStart(2,"0")}/${ant.slice(5,7)}`;
+ const passo=(n,t,s,ok,acao)=>`<div class="pb-step ${ok?"ok":""}"><em>${ok?"✓":n}</em><div><b>${t}</b><small>${s}</small></div>${acao||""}</div>`;
+ return `<div class="pb-rot"><div><b>Rotina da escala de ${esc(mesNomeCurto(mes))}</b><small>Todo mês, o mesmo ritmo: quem serve sabe quando responder, e a escala sai sem correria.</small></div>
+ <div class="pb-rotd"><span><b>${dt(cfg.abre)}</b>abre a disponibilidade</span><span><b>${dt(cfg.fecha)}</b>fecha as respostas</span><span><b>${dt(cfg.publica)}</b>escala publicada</span><span><b>até o culto</b>confirma ou troca pelo link</span></div></div>
+ <div class="pb-steps">
+ ${passo(1,`Cultos de ${mesNomeCurto(mes)}`,L.length?`${L.length} cultos criados`:"Ainda sem cultos",L.length>0,L.length?"":`<button class="btn" id="ciCultos">Criar cultos do mês</button>`)}
+ ${passo(2,"Pedir disponibilidade",`${resp} de ${vs.length} voluntários responderam${st.aberto?` · pedido enviado em ${fmt(st.aberto.slice(0,10))}`:""}`,st.aberto&&resp>=vs.length*0.7,`<button class="btn ${st.aberto?"pb-ghost":""}" id="ciDisp">${st.aberto?"Lembrar quem falta":"Enviar pedido"}</button>`)}
+ ${passo(3,"Montar a escala",`${pre} de ${tot} vagas preenchidas em todos os ministérios`,tot&&pre>=tot,`<button class="btn ${pre?"pb-ghost":""}" id="ciMontar">⚡ Montar tudo</button>`)}
+ ${passo(4,"Publicar e enviar",st.publicado?`Publicada em ${fmt(st.publicado.slice(0,10))}`:"Cada voluntário recebe o link dele para confirmar",!!st.publicado,`<button class="btn ${st.publicado?"pb-ghost":""}" id="ciPub">${st.publicado?"Reenviar":"Publicar"}</button>`)}
+ ${passo(5,"Confirmações e trocas",`${ok} confirmados · ${pre-ok} esperando · ${rec} recusas para cobrir · ${tro} pedindo troca`,pre&&ok==pre&&!rec&&!tro,"")}
+ </div>
+ <div class="pb-two" style="margin-top:14px"><div class="pb-card"><div class="pb-k">Disponibilidade de ${esc(mesNomeCurto(mes))}</div>${vs.sort((a,b)=>a.n.localeCompare(b.n)).map(v=>{const d=dispDe(v,mes);return `<div class="pb-rk">${pbAv(v.n,minCor((v.min||[])[0]),30)}<span class="n">${esc(v.n)}</span><span class="bars" style="background:none;overflow:visible;height:auto;font-size:12.5px;color:var(--sub)">${d?`${(d.ids||[]).length} culto(s) · até ${d.max||"—"}×${d.obs?` · “${esc(d.obs)}”`:""}`:"não respondeu"}</span><button class="pb-mini-b" data-lk="${v.id}">Link</button></div>`}).join("")||'<p class="pb-vz">Nenhum voluntário ativo.</p>'}</div>
+ <div class="pb-card"><div class="pb-k">Pedidos de troca e recusas</div>${L.flatMap(c=>MINE.flatMap(([mn])=>Object.entries((c.esc||{})[mn]||{}).filter(([,e])=>e&&(e.troca||e.st=="recusou")).map(([f,e])=>({c,mn,f,e})))).map(({c,mn,f,e})=>{const v=volDe(e.p);return `<button class="pb-emp ${e.st=="recusou"?"atr":""}" data-cel2="${c.id}|${esc(mn)}|${esc(f)}"><b>${pbData(c)} · ${esc(f)}</b><small>${esc(mn)} · ${esc(v?v.n:"—")}</small><span>${e.st=="recusou"?`Recusou${e.motivo?`: ${esc(e.motivo)}`:""}`:`Pediu troca${e.troca&&e.troca.motivo?`: ${esc(e.troca.motivo)}`:""}`}</span><em>${e.st=="recusou"?"cobrir":"troca"}</em></button>`}).join("")||'<p class="pb-vz">Nenhum pedido. 🙌</p>'}<p class="tag" style="margin-top:8px">Quando alguém pede troca, os colegas do mesmo ministério veem a vaga no link deles e podem assumir. Você só entra se ninguém assumir.</p></div></div>`}
+function ciEnviar(tipo){const mes=escMes,vs=VOLS.filter(v=>podeEscalar(v)&&(tipo!="falta"||!dispDe(v,mes)));
+ const msg=v=>tipo=="pub"?`Olá, ${v.n.split(" ")[0]}! 🙌 A escala de ${mesNomeCurto(mes)} da PIB Cuiabá saiu.\nVeja suas datas, confirme ou peça troca por aqui:\n${volLink(v)}\n\nObrigado por servir!`:`Olá, ${v.n.split(" ")[0]}! 👋 Estamos montando a escala de ${mesNomeCurto(mes)} da PIB Cuiabá.\nMarque em quais cultos você pode servir e quantas vezes quer servir no mês, até dia ${String(CFG.esc.ciclo.fecha).padStart(2,"0")}:\n${volLink(v)}\n\nLeva 1 minuto. Obrigado! 🙏`;
+ if(tipo=="pub"){const E=new Set();cultosDoMes(mes).forEach(c=>Object.values(c.esc||{}).forEach(o=>Object.values(o).forEach(e=>{if(e&&e.p)E.add(String(e.p))})));vs.splice(0,vs.length,...vs.filter(v=>E.has(String(v.id))))}
+ modal(`<div class="mh"><h2>${tipo=="pub"?"Publicar a escala":"Pedir disponibilidade"}</h2><button class="close" data-x>✕</button></div><p class="tag">${tipo=="pub"?"Cada voluntário escalado recebe o link pessoal dele: vê as datas, confirma, recusa ou pede troca.":"Cada voluntário recebe o link pessoal dele para marcar os cultos em que pode servir e quantas vezes quer servir no mês. O link não pede senha."} Toque em WhatsApp para abrir a conversa com o texto pronto.</p>
+ <div class="pb-envs">${vs.map((v,i)=>`<div class="pb-env">${pbAv(v.n,minCor((v.min||[])[0]),36)}<div><b>${esc(v.n)}</b><small>${esc((v.min||[]).join(", "))}${dispDe(v,mes)?" · já respondeu":""}</small></div>${v.tel?`<a class="btn" target="_blank" href="${waTxt(v.tel,msg(v))}">WhatsApp</a>`:`<button class="btn pb-ghost" data-cp="${i}">Copiar texto</button>`}</div>`).join("")||'<p class="pb-vz">Ninguém para enviar.</p>'}</div>
+ <div class="pb-acts2"><button class="btn" id="ciFeito">Marcar como enviado</button></div>`,"wide");
+ $("#md").querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg(vs[+b.dataset.cp]));toast("Texto copiado")});
+ $("#ciFeito").onclick=()=>{const st=CFG.esc.meses[mes]=CFG.esc.meses[mes]||{};st[tipo=="pub"?"publicado":"aberto"]=st[tipo=="pub"?"publicado":"aberto"]||new Date().toISOString();fecharM();Escalas()}}
+const _EscalasBase=Escalas;
+let _ciIni=false;
+Escalas=function(){if(!_ciIni){_ciIni=true;escAba="ciclo";if(!escMes)escMes=proxMes()}if(!["ciclo","escala","vols","bloq","rel"].includes(escAba))escAba="ciclo";_EscalasBase();const m=$("#main");
+ const seg=m.querySelector(".pb-seg");if(seg&&!seg.querySelector('[data-ea="ciclo"]')){const b=document.createElement("button");b.dataset.ea="ciclo";b.textContent="Mês";if(escAba=="ciclo")b.className="on";b.onclick=()=>{escAba="ciclo";Escalas()};seg.insertBefore(b,seg.firstChild);seg.querySelectorAll("[data-ea]").forEach(x=>{if(x.dataset.ea!="ciclo"&&escAba=="ciclo")x.classList.remove("on")})}
+ if(escAba=="ciclo"){m.querySelector("#esBody").innerHTML=esCiclo();const mins=m.querySelector(".pb-mins");if(mins)mins.style.display="none";const a=m.querySelector(".pb-hd .pb-acts");if(a)a.innerHTML="";
+  const g=(s,f)=>{const e=$(s);if(e)e.onclick=f};
+  g("#ciCultos",()=>{const n=gerarMes(escMes);toast(`${n} culto(s) criados`);Escalas()});
+  g("#ciDisp",()=>ciEnviar(CFG.esc.meses[escMes]&&CFG.esc.meses[escMes].aberto?"falta":"disp"));
+  g("#ciMontar",()=>{if(!cultosDoMes(escMes).length)return toast("Crie os cultos do mês primeiro");let n=0;MINE.forEach(([mn])=>n+=esAutomatico(escMes,mn));toast(n?`${n} vaga(s) preenchidas com quem está disponível. Confira em "Escala do mês".`:"Nenhuma vaga dava para preencher com quem está disponível");Escalas()});
+  g("#ciPub",()=>ciEnviar("pub"));
+  m.querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>{const v=volDe(b.dataset.lk);navigator.clipboard&&navigator.clipboard.writeText(volLink(v));toast("Link de "+v.n.split(" ")[0]+" copiado")});
+  m.querySelectorAll("[data-cel2]").forEach(b=>b.onclick=()=>{const [cid,mn,f]=b.dataset.cel2.split("|");celModal(CULTOS.find(c=>String(c.id)==cid),mn,f)})}
+ m.querySelectorAll(".pb-cel").forEach(b=>{const [cid,f]=(b.dataset.cel||"").split("|");const c=CULTOS.find(x=>String(x.id)==cid);const e=c&&escDe(c,escMin,f);if(e&&e.troca){b.classList.add("troca");b.title="Pediu troca"+(e.troca.motivo?": "+e.troca.motivo:"")}})};
+const _celModal2=celModal;
+celModal=function(c,mn,f){_celModal2(c,mn,f);const e=c&&escDe(c,mn,f);if(!e)return;const cur=$("#md").querySelector(".pb-cur");if(!cur)return;
+ const info=e.troca?`🔁 Pediu troca${e.troca.motivo?`: “${esc(e.troca.motivo)}”`:""}`:e.st=="recusou"&&e.motivo?`Motivo: “${esc(e.motivo)}”`:e.de?`Assumiu no lugar de ${esc((volDe(e.de)||{}).n||"outro voluntário")}`:"";
+ if(info)cur.insertAdjacentHTML("afterend",`<div class="pb-info">${info}</div>`)};
+const _volModal2=volModal;
+volModal=function(v,mn0){_volModal2(v,mn0);if(!v)return;const md=$("#md"),a=md.querySelector(".pb-acts2");if(!a||md.querySelector("#vLk"))return;
+ const b=document.createElement("button");b.className="btn pb-ghost";b.id="vLk";b.textContent="🔗 Link pessoal";b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(volLink(v));toast("Link copiado. Mande para "+v.n.split(" ")[0])};a.insertBefore(b,a.firstChild)};
+
+/* ---------- página do voluntário (link pessoal, sem login) ---------- */
+let VP=null,vpAba="escala";
+async function voluntarioPublico(){document.title="Minha escala · PIB Cuiabá";document.body.className="pbck-body";
+ document.body.innerHTML=`<div id="pbck"><div class="ck-top"><img src="${SYMD}" alt=""><div><small>Voluntários</small><b>PIB Cuiabá</b></div></div><div id="vpb"><div class="ck-load">Carregando…</div></div></div>`;
+ try{const {data,error}=await sb.rpc("vol_ver",{tok:TOKV});if(error)throw error;VP=data;vpDesenha()}catch(e){$("#vpb").innerHTML=`<div class="ck-msg"><b>Não consegui abrir sua escala.</b><p>${esc(e.message||"Verifique a internet.")}</p></div>`}}
+function vpDesenha(){const b=$("#vpb"),d=VP;if(!d){b.innerHTML=`<div class="ck-msg"><b>Esse link não vale mais.</b><p>Peça o link novo para o líder do seu ministério.</p></div>`;return}
+ const v=d.v,nm=v.n.split(" ")[0],dl=x=>D(x).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}).replace(".","");
+ const pend=(d.minhas||[]).filter(x=>x.st!="confirmado"&&x.st!="recusou").length,tro=(d.trocas||[]).length;
+ const A=[["escala","Escala"+(pend?` · ${pend}`:"")],["disp","Disponível"],["trocas","Trocas"+(tro?` · ${tro}`:"")]];
+ let h=`<div class="vp-hi"><b>Olá, ${esc(nm)}!</b><small>${esc((v.min||[]).join(" · "))}</small></div><div class="vp-tabs">${A.map(([k,l])=>`<button class="${k==vpAba?"on":""}" data-vt="${k}">${l}</button>`).join("")}</div>`;
+ if(vpAba=="escala"){h+=(d.minhas||[]).map(x=>`<div class="vp-c ${x.st||"pendente"}"><div class="vp-d"><b>${esc(dl(x.d))}</b><small>${esc(x.h)}</small></div><div class="vp-t"><b>${esc(x.nome)}</b><small>${esc(x.m)} · ${esc(x.f)}</small>${x.troca?'<em>🔁 troca pedida · esperando alguém assumir</em>':x.st=="recusou"?'<em>você avisou que não pode</em>':x.st=="confirmado"?'<em class="vk">✓ confirmado</em>':""}</div>
+   ${x.st=="recusou"?"":`<div class="vp-a">${x.st!="confirmado"?`<button data-ok="${x.c}|${esc(x.m)}|${esc(x.f)}">Confirmar</button>`:""}${x.troca?"":`<button class="g" data-tr="${x.c}|${esc(x.m)}|${esc(x.f)}">Pedir troca</button>`}</div>`}</div>`).join("")||'<div class="ck-msg"><b>Nenhuma escala por enquanto.</b><p>Quando a escala do mês sair, suas datas aparecem aqui.</p></div>'}
+ if(vpAba=="disp"){const mes=d.mes_disp,cs=(d.cultos||[]).filter(c=>c.d.slice(0,7)==mes),dd=(v.disp||{})[mes]||{},sel=new Set((dd.ids||[]).map(String)),mx=dd.max||v.freq||2;
+  h+=`<div class="vp-box"><b>Em quais cultos de ${esc(mesNomeCurto(mes))} você pode servir?</b><small>Marque todos em que você pode. A liderança monta a escala respeitando isso e quantas vezes você quer servir.</small>
+  <div class="vp-cs">${cs.map(c=>`<label class="${sel.has(String(c.id))?"on":""}"><input type="checkbox" value="${c.id}" ${sel.has(String(c.id))?"checked":""}><span><b>${esc(dl(c.d))} · ${esc(c.h)}</b><small>${esc(c.nome)}</small></span></label>`).join("")||'<p class="ck-vz">Os cultos do mês ainda não foram criados.</p>'}</div>
+  <div class="vp-q"><b>Quantas vezes quer servir no mês?</b><div>${[1,2,3,4,6].map(n=>`<button class="${n==mx?"on":""}" data-mx="${n}">${n}×</button>`).join("")}</div></div>
+  <textarea id="vpObs" placeholder="Algum recado? (ex: só de manhã, prefiro câmera)">${esc(dd.obs||"")}</textarea>
+  <button class="vp-send" id="vpEnv">${dd.em?"Atualizar disponibilidade":"Enviar disponibilidade"}</button>${dd.em?`<p class="vp-note">Você respondeu em ${new Date(dd.em).toLocaleDateString("pt-BR")}. Pode mudar até a escala sair.</p>`:""}</div>`}
+ if(vpAba=="trocas"){h+=(d.trocas||[]).map(x=>`<div class="vp-c"><div class="vp-d"><b>${esc(dl(x.d))}</b><small>${esc(x.h)}</small></div><div class="vp-t"><b>${esc(x.f)}</b><small>${esc(x.nome)} · ${esc(x.m)}</small><em>${x.recusou?"vaga aberta":`${esc(x.quem||"Um colega")} pediu troca`}</em></div><div class="vp-a"><button data-as="${x.c}|${esc(x.m)}|${esc(x.f)}">Assumir</button></div></div>`).join("")||'<div class="ck-msg"><b>Nenhuma vaga aberta agora.</b><p>Quando um colega do seu ministério pedir troca, aparece aqui para você assumir.</p></div>'}
+ b.innerHTML=h;
+ b.querySelectorAll("[data-vt]").forEach(x=>x.onclick=()=>{vpAba=x.dataset.vt;vpDesenha()});
+ const call=async(fn,args,ok)=>{b.querySelectorAll("button").forEach(x=>x.disabled=true);try{const {error}=await sb.rpc(fn,{tok:TOKV,...args});if(error)throw error;const r=await sb.rpc("vol_ver",{tok:TOKV});VP=r.data;vpDesenha();ok&&setTimeout(()=>alert(ok),60)}catch(e){alert(e.message||"Não deu certo. Tente de novo.");vpDesenha()}};
+ b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=()=>{const [c,m,f]=x.dataset.ok.split("|");call("vol_resp",{cid:c,m,f,st:"confirmado",motivo:""})});
+ b.querySelectorAll("[data-tr]").forEach(x=>x.onclick=()=>{const [c,m,f]=x.dataset.tr.split("|");const mot=prompt("Pedir troca: conte rapidinho o motivo (opcional). Seus colegas do ministério vão ver a vaga e podem assumir.");if(mot===null)return;call("vol_troca",{cid:c,m,f,motivo:mot},"Pedido de troca enviado. Você continua escalado até alguém assumir.")});
+ b.querySelectorAll("[data-as]").forEach(x=>x.onclick=()=>{const [c,m,f]=x.dataset.as.split("|");if(!confirm("Assumir essa vaga? Ela passa a ser sua."))return;call("vol_assumir",{cid:c,m,f},"Pronto! A vaga agora é sua. Obrigado! 🙌")});
+ b.querySelectorAll(".vp-cs input").forEach(x=>x.onchange=()=>x.closest("label").classList.toggle("on",x.checked));
+ b.querySelectorAll("[data-mx]").forEach(x=>x.onclick=()=>{b.querySelectorAll("[data-mx]").forEach(y=>y.classList.remove("on"));x.classList.add("on")});
+ const env=$("#vpEnv");if(env)env.onclick=()=>{const ids=[...b.querySelectorAll(".vp-cs input:checked")].map(x=>x.value),mx=+(b.querySelector("[data-mx].on")||{}).dataset?.mx||2;call("vol_disp",{mes:d.mes_disp,ids,mx,obs:$("#vpObs").value.trim()},"Disponibilidade enviada. Obrigado! 🙏")}}
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -4521,7 +4640,7 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
-if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
+if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
 </script></body></html>
