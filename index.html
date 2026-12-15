@@ -1136,6 +1136,57 @@ html:has(body.pbck-body),body.pbck-body{margin:0;background:#0b0b0c!important;mi
 .pa-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pa-bt .btn{height:36px;padding:0 14px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
 .pa-bt .pa-wa{background:#22c55e;color:#fff}
 @keyframes pbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pb-3{display:flex;gap:10px}.pb-3>*{flex:1}.pb-2>*{flex:1}
+@media(max-width:700px){.pb-3{flex-direction:column}}
+/* ministérios */
+.mn-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mn-c{border-radius:18px;padding:14px;background:#f6f7fb;border:1.5px solid transparent;display:flex;flex-direction:column;gap:10px}
+.mn-c.on{background:#fff;border-color:var(--c);box-shadow:0 6px 18px rgba(20,20,40,.06)}
+.mn-t{display:flex;gap:10px;align-items:flex-start}.mn-t>i{width:12px;height:12px;border-radius:50%;background:var(--c);margin-top:5px;flex:none}.mn-t>div{flex:1}.mn-t b{display:block;font-size:15px}.mn-t small{color:var(--sub);font-size:12.5px;line-height:1.35}
+.mn-sw{border:0;border-radius:10px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#e6e8ef;color:var(--ink);white-space:nowrap}.mn-sw.on{background:var(--c);color:#fff}
+.mn-r{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);align-items:center}.mn-r label{display:flex;gap:6px;align-items:center}.mn-r input{height:30px;border-radius:8px;border:1.5px solid var(--line);padding:0 8px;font:inherit;width:140px}
+.mn-f{display:flex;gap:6px;flex-wrap:wrap}.mn-f span{font-size:12px;background:#eceef4;border-radius:8px;padding:4px 8px;font-weight:600}
+.mn-rg{display:flex;gap:6px;flex-wrap:wrap}
+.mn-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.mn-g div{background:#f6f7fb;border-radius:12px;padding:10px 12px}.mn-g b{display:block;font-size:13.5px}.mn-g small{color:var(--sub);font-size:12px}
+/* eventos */
+.ev-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:14px}
+.ev-c{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:0;border-radius:20px;padding:16px;cursor:pointer;font:inherit;color:inherit;box-shadow:0 6px 18px rgba(20,20,40,.06);position:relative;border-top:5px solid var(--c);animation:pbIn .35s both;animation-delay:calc(var(--j)*30ms)}
+.ev-c:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,20,40,.1)}
+.ev-dt{width:54px;height:58px;border-radius:14px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.ev-dt b{font-size:22px;line-height:1}.ev-dt small{font-size:12px;text-transform:uppercase;font-weight:700;opacity:.9}
+.ev-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.ev-tx b{font-size:16px;line-height:1.2}.ev-tx small{color:var(--sub);font-size:12.5px}
+.ev-st{align-self:flex-start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--s);background:color-mix(in srgb,var(--s) 12%,#fff);padding:3px 8px;border-radius:7px}
+.ev-pg{height:6px;border-radius:6px;background:#eceef4;overflow:hidden;margin-top:4px}.ev-pg i{display:block;height:100%;background:var(--c);border-radius:6px}
+.ev-c>em{position:absolute;top:14px;right:14px;font-style:normal;font-weight:800;font-size:12px;background:#16181d;color:#fff;border-radius:8px;padding:3px 8px}.ev-c>em.q{background:#e5484d}
+.ev-ps{display:flex;flex-direction:column;gap:10px;margin-top:14px}.ev-p{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(20,20,40,.06);border-left:5px solid #3e63dd}
+.ev-p div{display:flex;flex-direction:column;gap:3px}.ev-p small{color:var(--sub);font-size:12px}.ev-p b{font-size:16px}.ev-p span{font-size:13px;color:var(--sub)}
+.ev-vz{background:#fff;border-radius:20px;padding:28px;text-align:center;margin-top:14px}.ev-vz p{color:var(--sub);margin:6px 0 0}
+.ev-sec{display:flex;align-items:center;gap:10px;margin:18px 0 8px}.ev-sec span{width:26px;height:26px;border-radius:50%;background:#16181d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}.ev-sec b{font-size:15px}.ev-sec small{color:var(--sub);font-size:12px}
+.ev-warn{background:#fff4e5;color:#8a4b00;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:6px 0}
+.ev-lk{display:flex;flex-wrap:wrap;gap:8px}.ev-lk .btn{display:inline-flex;gap:8px;align-items:center}
+.ev-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:middle}
+.ev-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub);font-weight:600}.ev-top .btn{margin-left:auto}
+.ev-rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.ev-rs div{background:#f6f7fb;border-radius:12px;padding:10px 12px}.ev-rs small{display:block;color:var(--sub);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.ev-rs b{font-size:14px}
+.ev-ds{background:#f6f7fb;border-radius:12px;padding:12px;white-space:pre-wrap;margin:10px 0 0;font-size:14px}
+.ev-cl,.ev-el{display:flex;flex-direction:column;gap:8px}.ev-ci{display:flex;gap:10px;align-items:center;background:#f6f7fb;border-radius:12px;padding:10px 12px}.ev-ci b{flex:1;font-size:14px}.ev-ci small{color:var(--sub);font-size:12.5px}.ev-ci em{font-style:normal;font-weight:700;font-size:12.5px}.ev-ci em.q{color:#e5484d}
+.ev-ei{display:flex;gap:10px;align-items:center;background:#f6f7fb;border-radius:12px;padding:8px 12px}.ev-ei b{flex:1;font-size:14px}.ev-ei button{width:26px;height:26px;border-radius:8px;border:2px solid #c9cdd8;background:#fff;cursor:pointer;font-weight:800;color:#fff}.ev-ei.ok button{background:#1fb45a;border-color:#1fb45a}.ev-ei.ok b{text-decoration:line-through;color:var(--sub)}.ev-ei input{width:170px;height:32px;border-radius:8px;border:1.5px solid var(--line);padding:0 8px;font:inherit}
+.ev-tl{display:flex;flex-direction:column;gap:0;border-left:3px solid #e6e8ef;margin-left:10px}.ev-tl div{display:flex;gap:12px;align-items:center;padding:8px 0 8px 16px;position:relative}.ev-tl div::before{content:"";position:absolute;left:-8px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #c9cdd8}.ev-tl div.pas::before{background:#1fb45a;border-color:#1fb45a}.ev-tl div.hj::before{background:#ff7a1a;border-color:#ff7a1a}
+.ev-tl em{font-style:normal;font-weight:800;font-size:12px;width:44px}.ev-tl b{flex:1;font-size:14px}.ev-tl small{color:var(--sub);font-size:12.5px}.ev-tl .pas b{color:var(--sub)}
+.ev-ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}
+/* atendimento */
+.at-ag{display:flex;gap:10px;align-items:center;background:#16181d;color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:13px;flex-wrap:wrap}.at-ag i{width:10px;height:10px;border-radius:50%;background:#8b93a7}.at-ag i.on{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}.at-ag span{opacity:.75}
+.at-w{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:14px}@media(max-width:900px){.at-w{grid-template-columns:1fr}}
+.at-l{display:flex;flex-direction:column;gap:10px}
+.at-i{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(20,20,40,.06);border-left:5px solid #c9cdd8;animation:pbIn .3s both}.at-i.u-alta{border-left-color:#e5484d}.at-i.u-media{border-left-color:#ff7a1a}
+.at-h{display:flex;gap:10px;align-items:center}.at-h>div{flex:1;min-width:0}.at-h b{display:block;font-size:15px}.at-h small{color:var(--sub);font-size:12px}
+.at-tp{font-size:11.5px;font-weight:800;color:var(--t);background:var(--tb);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.at-i p{margin:10px 0 0;font-size:14px;line-height:1.45}.at-i p.at-ac{margin-top:6px;color:#2541d4;font-weight:600}
+.at-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.at-bt .btn{height:34px;padding:0 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}.at-ok{font-size:13px;font-weight:700;color:#137a3c}
+.at-r{background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 18px rgba(20,20,40,.06);display:flex;flex-direction:column;gap:6px;align-self:start}
+.at-p{display:flex;gap:10px;align-items:center;border:0;background:none;padding:6px;border-radius:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}.at-p:hover,.at-p.on{background:#f1f2f7}.at-p b{font-size:13.5px}.at-p small{font-size:11.5px;color:var(--sub)}.at-p em{font-style:normal;background:#e5484d;color:#fff;font-weight:800;font-size:12px;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.at-rs{background:#f6f7fb;border-radius:10px;padding:8px 10px}.at-rs b{display:block;font-size:12.5px}.at-rs small{font-size:12px;color:var(--sub)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.at-p>span:not(.pb-av){flex:1;display:flex;flex-direction:column}.at-p>.pb-av,.at-h>.pb-av{flex:none}
+.mn-t small{display:block}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -1403,7 +1454,7 @@ const $=s=>document.querySelector(s);
 const STATUS=[["entrada","#3e63dd"],["alvaro cruz","#ff3b30"],["vinícius palermo","#8d8d8d"],["isaac augusto","#f76808"],["manu alencastro","#e93d82"],["alvaro dutra","#ffc53d"],["carlos felipe","#12a594"],["thiago freitas","#2541d4"],["em produção","#2a00f4"],["aprovação","#ab4aba"],["ajuste","#e5484d"],["aprovado","#0ecb14"],["concluído","#008844"]];
 const PESSOAS={"Álvaro Cruz":"#ff3b30","Vinícius":"#6b6b6b","Isaac":"#f76808","Manu":"#e93d82","Álvaro Dutra":"#d9a200","Carlos":"#12a594","Thiago":"#2541d4"};
 const P2S={"Álvaro Cruz":"alvaro cruz","Vinícius":"vinícius palermo","Isaac":"isaac augusto","Manu":"manu alencastro","Álvaro Dutra":"alvaro dutra","Carlos":"carlos felipe","Thiago":"thiago freitas"};
-const CL={"PIB Cuiabá":"#2f5b5e","Jovens":"#7c3aed","Família":"#e5484d","Idosos":"#d98a00","Adoração":"#12a594","PIB Kids":"#ff7a1a"};
+const CL={"PIB Cuiabá":"#2f5b5e","Jovens":"#7c3aed","Família":"#e5484d","Idosos":"#d98a00","Adoração":"#12a594","PIB Kids":"#ff7a1a","Altitude Teen":"#ff5c39","Homens":"#16494b","Mulheres":"#b5487a","Restauração":"#0b7a8a","Ensino":"#8a5a00","Missão e Ação Social":"#137a3c","Recepção":"#d98a00","Comunicação":"#7c6cf0"};
 const EMP={};
 const TEAM=[["Vinícius","Vinícius Palermo","palermovinicius509@gmail.com","Direção criativa"],["Álvaro Cruz","Álvaro Cruz","zucchialvaro@gmail.com","Fotografia"],["Álvaro Dutra","Álvaro Dutra","advldesign580@gmail.com","Design"],["Isaac","Isaac Augusto","isaacsilva102017@gmail.com","Vídeo"],["Manu","Emanuelle Alencastro","emanuelleam26@gmail.com","Comunicação"],["Carlos","Carlos Felipe","mylifeedition@gmail.com","Comunicação"],["Thiago","Thiago Freitas","prthiagofreitas.pibcuiaba@gmail.com","Pastor · Comunicação e TI"]];
 const CONT={"PIB Cuiabá":[["Pr. José Júnior","Pastor presidente"],["Pr. Diogo Alves","Rede de pastoreio"],["Pr. Daniel Silveira","Rede de pastoreio"],["Pr. Flávio Borges","Rede de pastoreio"],["Pra. Cristina Borges","Rede de pastoreio"],["Daniel Barbosa","Rede de pastoreio"],["Gilson Alves","Rede de pastoreio"],["Pra. Erinalva Portela","Rede de pastoreio"],["Pr. Thiago Freitas","Comunicação e TI"]]};
@@ -1412,7 +1463,7 @@ const DRV="https://drive.google.com/drive/folders/";
 const PROD={};
 const TAGS={"Urgente":"#e5484d","Culto":"#2541d4","Evento":"#ff7a1a","Campanha":"#d9a200","Redes sociais":"#7c3aed","PIB News":"#1b8fd1","Natal":"#1fb45a","Ministério":"#7a1f35","Interno":"#16181d","Aguardando material":"#b5480f","Pedido do ministério":"#3e63dd","Reels":"#e93d82","Carrossel":"#ff7a1a","Stories":"#7c6cf0","Telão":"#0f9d8a","Captação":"#2541d4","Edição":"#ab4aba","Design":"#d9a200","Telão LED":"#0f9d8a","Youtube":"#cc0000","CULTOS DOMINGO":"#2541d4","CULTOS QUARTA":"#3e63dd"};
 const LOGO={};
-const SYM={"PIB Cuiabá":SYMD};const MONO={"Jovens":"JV","Família":"FA","Idosos":"60+","Adoração":"AD","PIB Kids":"KIDS"};
+const SYM={"PIB Cuiabá":SYMD};const MONO={"Jovens":"JV","Família":"FA","Idosos":"60+","Adoração":"AD","PIB Kids":"KIDS","Altitude Teen":"TEEN","Homens":"GU","Mulheres":"MU","Restauração":"CR","Ensino":"EBD","Missão e Ação Social":"MS","Recepção":"RC","Comunicação":"COM"};
 const logo=(c,h=34)=>(SYM[c]&&c!="_")?`<span class="lg lgs" style="background:#fff;height:${h+12}px;width:${h+12}px;padding:0;border-radius:50%;overflow:hidden"><img src="${SYM[c]}" alt="${c}" style="height:${h+12}px;width:${h+12}px;max-width:none;border-radius:50%"></span>`:LOGO[c]?`<span class="lg" style="background:${LOGO[c].bg};height:${h+12}px"><img src="${LOGO[c].s}" alt="${c}" style="height:${h}px"></span>`:`<span class="lg mono" style="background:${CL[c]||"#999"};height:${h+12}px;width:${h+12}px;font-size:${Math.round(h*.42)}px">${MONO[c]||ini(c)}</span>`;
 const PRI={urgente:["#e5484d","Urgente"],alta:["#ff7a1a","Alta"],normal:["#2541d4","Normal"],baixa:["#9aa0ad","Baixa"]};
 const D=s=>new Date(s+"T12:00:00"),HOJE=D((()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})());
@@ -1434,7 +1485,7 @@ let WEEK=[],semOff=0;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).pad
 const BOOK=[{dia:1,h:2,l:2,c:"Ensaio Relíquias",cor:"#ffc83d"},{dia:2,h:1,l:3,c:"TalkCast Concept",cor:"#2541d4"},{dia:3,h:4,l:2,c:"Ensaio família",cor:"#ff7a1a"},{dia:5,h:0,l:8,c:"Diária · editorial",cor:"#1fb45a"}];
 const HRS=["8h","10h","12h","14h","16h","18h","20h"],DIAS=["Seg 7","Ter 8","Qua 9","Qui 10","Sex 11","Sáb 12"];
 let mode="equipe",view="quadro",cview="aprovar",aberto=null;
-const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Ministérios"],["pastores","Pastores"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
+const ET=[["painel","Ao vivo"],["quadro","Demandas"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["atendimento","Atendimento"],["eventos","Eventos"],["clientes","Ministérios"],["pastores","Pastores"],["agenda","Agenda"],["culto","Ordem de culto"],["escalas","Escalas"],["checkin","Check-in"],["processos","Processos"],["galerias","Galeria"],["metricas","Métricas"]];
 const CT=[["aprovar","Aprovar"],["aprovados","Aprovados"],["pedir","Pedir"],["agenda","Studio"]];
 
 function tabs(){$("#tabs").innerHTML=mode=="equipe"?ET.map(([k,l])=>`<a href="#${k}" class="${k==view?"on":""}">${l}</a>`).join(""):"";$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente")}
@@ -2034,7 +2085,7 @@ function registrarPedido(){modal(`<div class="mh"><h2>Pedido que chegou no Whats
 <label class="full">Detalhes<textarea id="rb" rows="3" placeholder="Cole aqui a mensagem do cliente"></textarea></label></div><div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="rs2">Registrar e criar card</button></div>`);
 $("#rs2").onclick=()=>{const t=$("#rt").value.trim();if(!t)return toast("Escreva o que o cliente pediu");const p={id:Date.now(),c:$("#rc").value,quem:$("#rq").value||"Cliente",canal:"WhatsApp",t,f:$("#rf").value,d:$("#rd").value||"",brief:$("#rb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(p);criarCardPedido(p);fecharM();Pedidos();toast("Card criado na Entrada do Quadro")}}
 // demanda por áudio
-const ALIAS={"PIB Cuiabá":["pib","igreja","comunicação","comunicacao","interno"],"Jovens":["jovens","altitude","juventude"],"Família":["família","familia","casais"],"Idosos":["idosos","vida abundante","terceira idade"],"Adoração":["adoração","adoracao","louvor","música"],"PIB Kids":["kids","crianças","criancas","infantil"]};
+const ALIAS={"PIB Cuiabá":["pib","igreja","comunicação","comunicacao","interno"],"Jovens":["jovens","altitude","juventude"],"Família":["família","familia","casais"],"Idosos":["idosos","vida abundante","terceira idade"],"Adoração":["adoração","adoracao","louvor","música"],"PIB Kids":["kids","crianças","criancas","infantil"],"Altitude Teen":["teen","adolescentes","altitude teen"],"Homens":["guardiões","guardioes","homens"],"Mulheres":["mulheres","culto de mulheres"],"Restauração":["celebrando restauração","cr","restauração"],"Ensino":["ebd","escola bíblica","seminaristas"],"Missão e Ação Social":["missões","impacto","ação social","dia do abraço","hands on"],"Recepção":["recepção","acolhimento","somos família"],"Comunicação":["fotografia","mídia","comunica"]};
 const PALIAS={"Vinícius":["vinícius","vinicius","vini"],"Álvaro Cruz":["álvaro cruz","alvaro cruz"],"Álvaro Dutra":["dutra","álvaro dutra","alvaro dutra"],"Isaac":["isaac"],"Manu":["manu","emanuelle"],"Carlos":["carlos","carlos felipe"],"Thiago":["thiago","pr. thiago","pastor thiago"]};
 const FALIAS={"Reels":["reels","reel"],"Carrossel":["carrossel"],"Stories":["stories","story"],"Captação":["gravar","gravação","captação","captar","filmar"],"Edição":["editar","edição","corte","recorte"],"Design":["arte","design","layout"],"Legenda":["legenda","copy"],"Flyer":["flyer","panfleto"],"Campanha":["campanha"],"YouTube":["youtube"]};
 function lerTexto(tx){const t=" "+tx.toLowerCase()+" ";const ach=o=>Object.keys(o).find(k=>o[k].some(w=>t.includes(w)));const r={c:ach(ALIAS)||"PIB Cuiabá",r:ach(PALIAS)||"",tg:Object.keys(FALIAS).filter(k=>FALIAS[k].some(w=>t.includes(w))),p:/urgente|correndo|pra ontem/.test(t)?"urgente":/importante|prioridade/.test(t)?"alta":"normal",d:""};
@@ -2180,7 +2231,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos,pastores:Pastores}[view]||Quadro)()}
+function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias,culto:OrdemCulto,escalas:Escalas,checkin:Checkin,processos:Processos,pastores:Pastores,eventos:Eventos,atendimento:Atendimento}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -2195,7 +2246,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15f";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -4254,19 +4305,21 @@ function esEnviar(){const L=cultosDoMes(escMes);const P=VOLS.filter(v=>(v.min||[
 function esVols(){const L=VOLS.filter(v=>(v.min||[]).includes(escMin)).sort((a,b)=>a.n.localeCompare(b.n));
  return `<div class="pb-vg">${L.map(v=>{const s=statsVol(v.id,escMes);return `<button class="pb-vc" data-vol="${v.id}">${pbAv(v.n,minCor(escMin),46)}<b>${esc(v.n)}</b><small>${esc(((v.fun||{})[escMin]||[]).join(" · ")||"todas as funções")}</small>
  <div class="pb-vs"><span><b>${s.esc}</b>escalas</span><span><b>${s.serv}</b>serviu</span><span><b>${s.pres==null?"—":s.pres+"%"}</b>presença</span></div>${(v.min||[]).length>1?`<div class="pb-vm">${v.min.map(x=>`<i style="background:${minCor(x)}" title="${esc(x)}"></i>`).join("")}</div>`:""}</button>`}).join("")||`<div class="pb-vz big">Nenhum voluntário em ${esc(escMin)} ainda. Toque em "+ Voluntário".</div>`}</div>`}
-function volModal(v,mn0){const novo=!v;v=v||{id:pbNovoId(),n:"",tel:"",min:[mn0||escMin],fun:{},freq:CFG.esc.freq||2,bl:[]};const st={min:[...(v.min||[])],fun:JSON.parse(JSON.stringify(v.fun||{}))};
+function volModal(v,mn0){const novo=!v;v=v||{id:pbNovoId(),n:"",tel:"",min:[mn0||escMin],fun:{},freq:CFG.esc.freq||2,bl:[]};const st={min:[...(v.min||[])],fun:JSON.parse(JSON.stringify(v.fun||{})),dias:[...(v.dias||[])]};
  const draw=()=>{modal(`<div class="mh"><h2>${novo?"Novo voluntário":esc(v.n)}</h2><button class="close" data-x>✕</button></div>
  <div class="pb-2"><label class="pb-f"><span>Nome</span><input id="vN" value="${esc($("#vN")?$("#vN").value:v.n)}" placeholder="Nome e sobrenome"></label><label class="pb-f"><span>WhatsApp</span><input id="vT" value="${esc($("#vT")?$("#vT").value:v.tel||"")}" inputmode="tel" placeholder="65 99999-0000"></label></div>
  <div class="pb-k" style="margin:4px 0 6px">Ministérios</div><div class="pb-chips">${MINE.map(([n,c])=>`<button class="pb-ch ${st.min.includes(n)?"on":""}" style="--c:${c}" data-vm="${esc(n)}">${esc(n)}</button>`).join("")}</div>
  ${st.min.map(n=>`<div class="pb-k" style="margin:12px 0 6px">Funções em ${esc(n)} <small style="font-weight:500;text-transform:none;letter-spacing:0">(nenhuma marcada = qualquer uma)</small></div><div class="pb-chips">${minFun(n).map(f=>`<button class="pb-ch sm ${((st.fun[n]||[]).includes(f))?"on":""}" style="--c:${minCor(n)}" data-vf="${esc(n)}|${esc(f)}">${esc(f)}</button>`).join("")}</div>`).join("")}
+ <div class="pb-k" style="margin:12px 0 6px">Dias que pode servir <small style="font-weight:500;text-transform:none;letter-spacing:0">(nenhum marcado = qualquer dia)</small></div><div class="pb-chips">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map((d,i)=>`<button class="pb-ch sm ${st.dias.includes(i)?"on":""}" style="--c:#2f5b5e" data-vd="${i}">${d}</button>`).join("")}</div>
  <label class="pb-f" style="margin-top:12px"><span>Pode servir até quantas vezes por mês?</span><select id="vF">${[1,2,3,4,5,6,8].map(x=>`<option ${x==(v.freq||2)?"selected":""}>${x}</option>`).join("")}</select></label>
  ${novo?"":(()=>{const s=statsVol(v.id,escMes),E=escalasDoVol(v.id,escMes);return `<div class="pb-kp sm"><div style="--b:var(--lav)"><b>${s.esc}</b><span>escalas no mês</span></div><div style="--b:var(--mint)"><b>${s.serv}</b><span>serviu (check-in)</span></div><div style="--b:var(--pink)"><b>${s.falt}</b><span>faltas</span></div><div style="--b:var(--yel)"><b>${s.h.toFixed(1).replace(".",",")}h</b><span>servidas</span></div></div>${E.length?`<div class="pb-mini">${E.map(e=>`<span><b>${pbData(e.c)}</b> ${esc(e.c.nome)} ${e.c.h} · ${esc(e.f)}</span>`).join("")}</div>`:""}`})()}
  <div class="pb-acts2">${novo?"":`<button class="btn pb-ghost pb-del" id="vDel">Remover</button>`}<button class="btn" id="vOk">${novo?"Cadastrar":"Salvar"}</button></div>`)
   const md=$("#md");
   md.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{const n=b.dataset.vm;st.min=st.min.includes(n)?st.min.filter(x=>x!=n):[...st.min,n];draw()});
+  md.querySelectorAll("[data-vd]").forEach(b=>b.onclick=()=>{const d=+b.dataset.vd,i=st.dias.indexOf(d);i>=0?st.dias.splice(i,1):st.dias.push(d);b.classList.toggle("on")});
   md.querySelectorAll("[data-vf]").forEach(b=>b.onclick=()=>{const [n,f]=b.dataset.vf.split("|");const a=st.fun[n]=st.fun[n]||[];const i=a.indexOf(f);i>=0?a.splice(i,1):a.push(f);b.classList.toggle("on")});
   $("#vOk").onclick=()=>{const n=$("#vN").value.trim();if(!n)return toast("Escreva o nome");if(!st.min.length)return toast("Escolha pelo menos um ministério");
-   Object.assign(v,{n,tel:$("#vT").value.trim(),min:st.min,fun:st.fun,freq:+$("#vF").value});if(novo)VOLS.push(v);fecharM();toast(novo?"Voluntário cadastrado":"Salvo");if(view=="checkin")Checkin();else Escalas()};
+   Object.assign(v,{n,tel:$("#vT").value.trim(),min:st.min,fun:st.fun,dias:st.dias,freq:+$("#vF").value});if(novo)VOLS.push(v);fecharM();toast(novo?"Voluntário cadastrado":"Salvo");if(view=="checkin")Checkin();else Escalas()};
   const dl=$("#vDel");if(dl)dl.onclick=()=>{if(!confirm(`Remover ${v.n}? Sai também das escalas futuras.`))return;CULTOS.forEach(c=>{if(c.d<hojeISO())return;for(const m in c.esc||{})for(const f in c.esc[m])if(c.esc[m][f]&&String(c.esc[m][f].p)==String(v.id))delete c.esc[m][f]});VOLS.splice(VOLS.indexOf(v),1);fecharM();Escalas()}};
  draw()}
 function esBloq(){const L=VOLS.filter(v=>(v.min||[]).includes(escMin)&&(v.bl||[]).length);
@@ -4666,6 +4719,255 @@ function paModal(p){const novo=!p;p=p||{id:pbNovoId(),tit:"Pr.",n:"",fun:"Rede d
  <div class="mf">${novo?"":'<button class="btn pb-ghost" id="paDel" style="margin-right:auto;color:#e5484d">Remover</button>'}<button class="btn pb-ghost" data-x>Cancelar</button><button class="btn pri" id="paOk">Salvar</button></div>`);
  $("#paOk").onclick=()=>{const n=$("#paN").value.trim();if(!n)return toast("Coloque o nome");Object.assign(p,{tit:$("#paT").value,n,fun:$("#paF").value.trim(),tel:paDig($("#paW").value),email:$("#paE").value.trim(),nasc:$("#paB").value,obs:$("#paO").value.trim()});if(novo)PASTORES.push(p);fecharM();toast("Salvo");Pastores()};
  const d=$("#paDel");if(d)d.onclick=()=>{if(!confirm("Remover "+paNome(p)+" da lista?"))return;PASTORES.splice(PASTORES.indexOf(p),1);fecharM();toast("Removido");Pastores()}}
+
+/* =====================================================================
+   PIB Aprova · Ecossistema de ministérios, Eventos e Atendimento pastoral
+   ===================================================================== */
+
+/* ---------- 1. Ministérios: ecossistema de escalas ---------- */
+const MIN_ALL=[
+ ["Comunicação","#7c6cf0",["Líder do dia","Fotografia · Palco","Fotografia · Pessoas","Stories","Vídeo","Design"],60,{dia:1,fds:1},"Fotografia em dupla (palco e pessoas), stories ao vivo, vídeo e design. Uma dupla cobre o domingo inteiro."],
+ ["Produção e Transmissão","#3b5bdb",["Câmera 1","Câmera 2","Corte (switcher)","Projeção","Transmissão","Som (mesa)"],90,{dia:1},"Som, projeção, câmeras e transmissão ao vivo."],
+ ["Adoração","#12a594",["Ministro(a)","Vocal 1","Vocal 2","Vocal 3","Teclado","Violão","Guitarra","Baixo","Bateria"],120,{},"Ministério de louvor dos cultos."],
+ ["Coro Adoração","#0f9d8a",["Regência","Soprano","Contralto","Tenor","Baixo"],60,{},"Coro Adoração da PIB."],
+ ["Recepção e Diaconia","#ff7a1a",["Porta principal","Porta lateral","Boas-vindas","Acolhimento de visitantes","Ofertas","Santa Ceia"],45,{},"Recepção · Somos Família, acolhimento, ofertas e ceia."],
+ ["Estacionamento","#d98a00",["Coordenação","Entrada","Pátio 1","Pátio 2"],45,{},"Equipe do estacionamento."],
+ ["PIB Kids","#e93d82",["Coordenação","Berçário (0–2)","Maternal (3–5)","Kids (6–8)","Juniores (9–11)","Apoio e segurança"],45,{},"Salas do PIB Kids durante os cultos."],
+ ["Intercessão","#b5487a",["Sala de oração","Intercessão no culto","Ministração"],30,{},"Intercessão e sala de oração."],
+ ["Altitude","#7c3aed",["Recepção","Louvor","Mídia","Apoio"],60,{},"Equipe do Culto Altitude (jovens)."],
+ ["Altitude Teen","#ff5c39",["Recepção","Louvor","Mídia","Apoio"],60,{},"Equipe do Altitude Teen (adolescentes)."]];
+const MIN_GRUPOS=[["Liderança","Liderança PIB 2026 · Líderes Conectados · Líderes de GCs"],["Família","Ministério da Família · Pais de adolescentes · PIB Prospere entre irmãos"],["Homens e mulheres","Guardiões · Culto de mulheres"],["Melhor idade","Vida Abundante · Frutificar"],["Restauração","Celebrando Restauração (CR)"],["Ensino","EBD (professores) · Seminaristas"],["Cuidado","Visitadores hospitalares (Ágape) · Acolhimento"],["Missão","Impacto nos bairros · Dia do Abraço · Hands On"],["Eventos","Festa das Águas (batismo) · ALTCON · Glorificai · Decoração"]];
+CFG.esc.regras=CFG.esc.regras||{};CFG.esc.lider=CFG.esc.lider||{};
+const minAtivos=()=>Array.isArray(CFG.esc.ativos)&&CFG.esc.ativos.length?CFG.esc.ativos:["Comunicação"];
+function minSync(){const at=minAtivos();const L=MIN_ALL.filter(m=>at.includes(m[0]));if(L.map(x=>x[0]).join()===MINE.map(x=>x[0]).join()&&MINE.every((m,i)=>m===L[i]))return;MINE.length=0;L.forEach(m=>MINE.push(m));if(MINE.length&&!MINE.some(x=>x[0]==escMin))escMin=MINE[0][0]}
+const minRegra=m=>Object.assign({},(MIN_ALL.find(x=>x[0]==m)||[])[4]||{},CFG.esc.regras[m]||{});
+minSync();
+const DSEM=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+
+esAutomatico=function(mes,mn){const L=cultosDoMes(mes).filter(c=>c.d>=hojeISO()).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)),F=minFun(mn),R=minRegra(mn);let n=0;const cnt={},dias={};
+ VOLS.forEach(v=>{const E=escalasDoVol(v.id,mes).filter(e=>e.st!="recusou");dias[v.id]=[...new Set(E.map(e=>e.c.d))];cnt[v.id]=dias[v.id].length});
+ const limite=v=>{const d=dispDe(v,mes);return Math.min(d&&d.max?d.max:99,v.freq||CFG.esc.freq||2)};
+ const pode=(v,c)=>{const d=dispDe(v,mes);return !d||!(d.ids||[]).length||d.ids.map(String).includes(String(c.id))};
+ const diaOk=(v,c)=>!(v.dias||[]).length||v.dias.includes(D(c.d).getDay());
+ const fds=(v,c)=>{if(!R.fds)return false;const w=D(c.d).getDay();if(w!=0&&w!=6)return false;return dias[v.id].some(x=>x!=c.d&&Math.abs((D(x)-D(c.d))/864e5)<=1&&[0,6].includes(D(x).getDay()))};
+ const perto=(v,c)=>dias[v.id].some(x=>x!=c.d&&Math.abs((D(x)-D(c.d))/864e5)<6);
+ const respondeu=v=>!!dispDe(v,mes);
+ L.forEach(c=>{c.esc=c.esc||{};c.esc[mn]=c.esc[mn]||{};
+  const irmao=R.dia?L.find(o=>o!==c&&o.d==c.d&&o.h<c.h):null;
+  F.forEach(f=>{const e=c.esc[mn][f];if(e&&e.p&&e.st!="recusou")return;
+   const ja=new Set();for(const m in c.esc)for(const ff in c.esc[m]){const x=c.esc[m][ff];if(x&&x.p&&x.st!="recusou")ja.add(String(x.p))}
+   const prefer=irmao&&irmao.esc&&irmao.esc[mn]&&irmao.esc[mn][f]&&irmao.esc[mn][f].st!="recusou"?String(irmao.esc[mn][f].p):null;
+   const C=VOLS.filter(v=>(v.min||[]).includes(mn)&&podeEscalar(v)&&!ja.has(String(v.id))&&!bloqueado(v,c.d)&&pode(v,c)&&diaOk(v,c)&&!fds(v,c)
+     &&(dias[v.id].includes(c.d)?(R.dia&&String(v.id)===prefer):cnt[v.id]<limite(v))
+     &&(!((v.fun||{})[mn]||[]).length||v.fun[mn].includes(f))&&!(e&&String(e.p)==String(v.id)))
+    .map(v=>({v,s:(String(v.id)===prefer?-50:0)+(respondeu(v)?0:10)+(perto(v,c)?6:0)+cnt[v.id]*3+((v.etapa||"ativo")=="treinamento"?4:0)+(((v.fun||{})[mn]||[]).includes(f)?0:2)+Math.random()}))
+    .sort((a,b)=>a.s-b.s);
+   if(C[0]){const v=C[0].v;c.esc[mn][f]={p:v.id,st:"pendente",auto:1};if(!dias[v.id].includes(c.d)){cnt[v.id]++;dias[v.id].push(c.d)}n++}})});return n};
+
+function minModal(){const at=new Set(minAtivos());
+ const draw=()=>{modal(`<div class="mh"><h2>Ecossistema de ministérios</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 12px">Cada ministério que serve nos cultos tem funções, líder e regras de escala. Ative a escala de um ministério quando o time dele estiver cadastrado. Começamos pela Comunicação.</p>
+ <div class="mn-l">${MIN_ALL.map(([n,c,F,ant,,ds])=>{const R=minRegra(n),on=at.has(n),nv=VOLS.filter(v=>(v.min||[]).includes(n)).length;return `<div class="mn-c ${on?"on":""}" style="--c:${c}">
+  <div class="mn-t"><i></i><div><b>${esc(n)}</b><small>${esc(ds)}</small></div><button class="mn-sw ${on?"on":""}" data-at="${esc(n)}">${on?"Escala ativa":"Ativar escala"}</button></div>
+  <div class="mn-r"><span>👥 ${nv} voluntário(s)</span><span>⏱ chega ${ant} min antes</span><label>Líder <input data-ld="${esc(n)}" value="${esc(CFG.esc.lider[n]||"")}" placeholder="nome do líder"></label></div>
+  <div class="mn-f">${minFun(n).map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+  <div class="mn-rg"><button class="pb-ch sm ${R.dia?"on":""}" style="--c:${c}" data-rg="${esc(n)}|dia">Mesma pessoa no domingo inteiro</button><button class="pb-ch sm ${R.fds?"on":""}" style="--c:${c}" data-rg="${esc(n)}|fds">Não serve sábado e domingo no mesmo fim de semana</button></div></div>`}).join("")}</div>
+ <div class="pb-k" style="margin:16px 0 6px">Outros ministérios e frentes da PIB (sem escala de culto)</div>
+ <div class="mn-g">${MIN_GRUPOS.map(([a,b])=>`<div><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join("")}</div>
+ <div class="pb-acts2"><button class="btn" id="mnOk">Salvar</button></div>`,"wide");
+  const md=$("#md");
+  md.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{const n=b.dataset.at;at.has(n)?at.delete(n):at.add(n);if(!at.size)at.add("Comunicação");draw()});
+  md.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{const [n,k]=b.dataset.rg.split("|");const r=CFG.esc.regras[n]=Object.assign({},CFG.esc.regras[n]||{});r[k]=minRegra(n)[k]?0:1;b.classList.toggle("on")});
+  $("#mnOk").onclick=()=>{md.querySelectorAll("[data-ld]").forEach(i=>CFG.esc.lider[i.dataset.ld]=i.value.trim());CFG.esc.ativos=MIN_ALL.map(x=>x[0]).filter(n=>at.has(n));minSync();fecharM();toast("Ministérios salvos");go()}};
+ draw()}
+
+const _EscalasP5=Escalas;
+Escalas=function(){minSync();_EscalasP5.apply(this,arguments);const m=$("#main");if(!m)return;const h=m.querySelector(".pb-hd .pb-acts")||m.querySelector(".pb-acts");
+ if(h&&!$("#mnBtn")){const b=document.createElement("button");b.className="btn pb-ghost";b.id="mnBtn";b.textContent=`Ministérios · ${MINE.length}/${MIN_ALL.length}`;b.onclick=minModal;h.insertBefore(b,h.firstChild)}};
+const _CheckinP5=Checkin;Checkin=function(){minSync();return _CheckinP5.apply(this,arguments)};
+
+/* ---------- 2. Eventos ---------- */
+let EVENTOS=[];COLS.evt=()=>EVENTOS;let evAba="proximos";
+const EV_TIPOS=["Culto especial","Evento interno","Evento externo","Conferência ou congresso","Curso ou encontro","Ação social ou evangelismo","Batismo","Campanha"];
+const EV_LOCAIS=["Templo","Salão social","Sala de oração","Quadra do Colégio Batista","Externo"];
+const EV_PUB=["Até 50","50 a 200","200 a 500","Mais de 500"];
+const EV_PECAS=[["pibnews","PIB News",7,"PIB News","📺"],["post","Post no feed",10,"Redes sociais","🖼"],["carrossel","Carrossel",10,"Carrossel","🎞"],["reels","Reels",7,"Reels","🎬"],["stories","Stories de divulgação",3,"Stories","⭕"],["video","Vídeo convite ou teaser",14,"Edição","🎥"],["telao","Arte do telão",5,"Telão","🖥"],["impresso","Impresso (banner, flyer, faixa)",15,"Design","🖨"],["inscricao","Inscrição no app ou site",21,"Evento","📝"],["whats","Comunicado no WhatsApp",5,"Redes sociais","💬"]];
+const EV_COB=[["fotos","Cobertura de fotos",-1,"Captação","📷"],["sameday","Stories ao vivo",0,"Stories","⚡"],["resumo","Vídeo resumo",-3,"Edição","🎞"],["transmissao","Transmissão ao vivo",0,"Youtube","🔴"]];
+const EV_EST=[["som","Som (mesa e caixas)"],["mic","Microfones"],["proj","Projeção e telão"],["luz","Iluminação"],["palco","Palco"],["cadeiras","Cadeiras e mesas"],["decor","Decoração"],["recep","Recepção e acolhimento"],["estac","Estacionamento"],["kids","Espaço Kids"],["lanche","Lanche ou coffee break"],["limpeza","Limpeza"],["seg","Segurança"],["caixaext","Caixa de som para evento externo"],["transp","Transporte"],["hosped","Hospedagem do convidado"]];
+const EV_ST=[["pedido","Pedido","#3e63dd"],["aprovado","Aprovado","#12a594"],["producao","Em produção","#ff7a1a"],["divulgando","Divulgando","#7c3aed"],["realizado","Realizado","#1fb45a"],["encerrado","Encerrado","#8b93a7"],["cancelado","Cancelado","#e5484d"]];
+const evSt=k=>EV_ST.find(x=>x[0]==k)||EV_ST[0];
+const evDias=e=>e.d?Math.round((D(e.d)-D(hojeISO()))/864e5):null;
+const evMin=()=>Object.keys(CL);
+const evMarcos=e=>[[-21,"Pedido completo na Comunicação"],[-14,"Briefing fechado e artes em produção"],[-10,"Divulgação começa no feed e stories"],[-7,"Entra no PIB News"],[-3,"Estrutura confirmada com cada responsável"],[-1,"Checagem final e ensaio"],[0,"Dia do evento"],[1,"Fotos entregues"],[3,"Relatório pós-evento"]].map(([k,t])=>{const x=D(e.d);x.setDate(x.getDate()+k);return {k,t,d:iso(x)}});
+const evPrazo=(e,lead)=>{if(!e.d)return "";const x=D(e.d);x.setDate(x.getDate()-lead);const h=hojeISO();return iso(x)<h?h:iso(x)};
+const evCards=e=>(e.cards||[]).map(id=>T.find(t=>t.id==id)).filter(Boolean);
+const evProg=e=>{const C=evCards(e),es=(e.est||[]),a=C.filter(t=>["aprovado","concluído"].includes(t.s)).length+es.filter(x=>x.ok).length,b=C.length+es.length;return b?Math.round(a*100/b):0};
+const evCor=e=>CL[e.m]||"#2f5b5e";
+const evLab=(L,k)=>(L.find(x=>x[0]==k)||[,k])[1];
+function evNovo(base){return Object.assign({id:pbNovoId(),n:"",m:"PIB Cuiabá",tipo:"Evento interno",d:"",h:"19:00",df:"",local:"Templo",localtxt:"",pub:"",resp:"",tel:"",desc:"",pre:"",insc:"Não tem inscrição",vols:"",pecas:[],cob:[],est:[],st:"pedido",cards:[],ev:null,ped:null,por:eu||"Equipe",criado:new Date().toISOString(),rel:{}},base||{})}
+function evDeDet(p){const d=p.det||{},lk=(L,v)=>(L.find(x=>x[1]==v)||[])[0];
+ return evNovo({n:d.nome||p.t,m:CL[p.c]?p.c:"PIB Cuiabá",tipo:d.etipo||"Evento interno",d:d.data_d||p.d||"",h:d.data_h||"",local:d.local||"",localtxt:d.localtxt||"",pub:d.publico||"",pre:d.pre||"",insc:d.insc||"",vols:d.vols||"",resp:d.resp||p.quem||"",desc:[d.desc,d.obs].filter(Boolean).join("\n"),
+  pecas:(d.pecas||[]).map(v=>lk(EV_PECAS,v)).filter(Boolean),cob:(d.cob||[]).map(v=>lk(EV_COB,v)).filter(Boolean),est:(d.est||[]).map(v=>({k:lk(EV_EST,v)||v,ok:false,quem:""})),ped:p.id,por:p.quem||"Ministério"})}
+function evAgenda(e){if(!e.d)return;let x=e.ev&&EV.find(v=>v.id==e.ev);if(!x){x={id:pbNovoId(),src:"e",cat:"Evento",cor:"#ff7a1a",vis:0};EV.push(x);e.ev=x.id}
+ Object.assign(x,{d:e.d,i:e.h||"19:00",f:e.h?pbHH(pbMin(e.h)+120):"21:00",t:e.n,loc:e.local=="Externo"?(e.localtxt||"Externo"):e.local,evt:e.id})}
+function evGerarCards(e){const novos=[];const lista=[...e.pecas.map(k=>[k,EV_PECAS]),...e.cob.map(k=>[k,EV_COB])];
+ lista.forEach(([k,L])=>{const P=L.find(x=>x[0]==k);if(!P)return;if(evCards(e).some(t=>t.evk==k))return;
+  const t={id:pbNovoId()+novos.length,n:`[${String(e.m).toUpperCase()}] ${P[1]} · ${e.n}`.toUpperCase(),s:"entrada",r:[],c:e.m,p:evDias(e)!=null&&evDias(e)<P[2]+3?"alta":"normal",d:P[2]<0?(()=>{const x=D(e.d);x.setDate(x.getDate()-P[2]);return iso(x)})():P[2]==0?e.d:evPrazo(e,P[2]),
+   desc:`Peça do evento "${e.n}" (${fmt(e.d)}${e.h?" às "+e.h:""} · ${e.local=="Externo"?e.localtxt||"externo":e.local}).\nMinistério: ${e.m}. Responsável: ${e.resp||"—"}.\n${e.desc||""}`.trim(),drive:"",cm:[],tg:[...new Set(["Evento",P[3]].filter(x=>TAGS[x]))],fl:[],by:eu||"Equipe",evt:e.id,evk:k};
+  T.unshift(t);novos.push(t);e.cards=[...(e.cards||[]),t.id]});
+ if(novos.length&&e.st=="aprovado")e.st="producao";return novos.length}
+function evAprovar(e){if(!e.d)return toast("Coloque a data do evento");if(!EVENTOS.includes(e))EVENTOS.unshift(e);if(e.st=="pedido")e.st="aprovado";evAgenda(e);const n=evGerarCards(e);salvarJa();if(n)avisar("🎤 Evento aprovado · "+e.n,n+" demanda(s) criadas no quadro","eventos");return n}
+
+function Eventos(){const m=$("#main");m.className="wrap pbw";const h=hojeISO();
+ const pend=PEDIDOS.filter(p=>p.det&&p.det.tipo=="evento"&&!EVENTOS.some(e=>e.ped==p.id));
+ const prox=EVENTOS.filter(e=>!["realizado","encerrado","cancelado"].includes(e.st)&&(!e.d||e.d>=h)).sort((a,b)=>(a.d||"9").localeCompare(b.d||"9"));
+ const feitos=EVENTOS.filter(e=>!prox.includes(e)).sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+ const atras=prox.reduce((s,e)=>s+evCards(e).filter(t=>t.d&&t.d<h&&!["aprovado","concluído"].includes(t.s)).length,0);
+ const curto=prox.filter(e=>e.d&&evDias(e)<15&&e.st=="pedido").length;
+ const L=evAba=="pedidos"?null:evAba=="realizados"?feitos:prox;
+ m.innerHTML=`<div class="pb-hd"><div><h1>Eventos</h1><p class="lead">Do pedido ao pós-evento num lugar só: o pastor pede tudo que precisa, a Comunicação aprova e o app cria as demandas com prazo, a estrutura e o cronograma.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="evLink">Formulário para os pastores</button><button class="btn" id="evNovo">+ Novo evento</button></div></div>
+ <div class="pb-kp"><div style="--b:var(--lav)"><b>${prox.length}</b><span>próximos eventos</span></div><div style="--b:var(--sky)"><b>${pend.length}</b><span>pedidos esperando</span></div><div style="--b:var(--pink)"><b>${atras}</b><span>peças atrasadas</span></div><div style="--b:var(--yel)"><b>${curto}</b><span>pedidos em cima da hora</span></div></div>
+ <div class="pb-bar"><div class="pb-seg">${[["proximos","Próximos"],["pedidos",`Pedidos dos ministérios${pend.length?" · "+pend.length:""}`],["realizados","Realizados"]].map(([k,l])=>`<button class="${k==evAba?"on":""}" data-ea="${k}">${l}</button>`).join("")}</div></div>
+ ${evAba=="pedidos"?(pend.length?`<div class="ev-ps">${pend.map(p=>{const d=p.det||{};return `<div class="ev-p"><div><small>${esc(p.c)} · pedido por ${esc(p.quem||"—")} · ${fmt(String(p.rec||"").slice(0,10))}</small><b>${esc(d.nome||p.t)}</b><span>${d.data_d?fmt(d.data_d)+(d.data_h?" às "+d.data_h:""):"sem data"} · ${esc(d.local||"")} · ${(d.pecas||[]).length} peça(s) · ${(d.est||[]).length} item(ns) de estrutura</span></div><button class="btn" data-pe="${p.id}">Revisar e aprovar</button></div>`}).join("")}</div>`:`<div class="ev-vz"><b>Nenhum pedido esperando.</b><p>Os pedidos que os pastores fazem pelo link do ministério (Pedir › Evento completo) aparecem aqui.</p></div>`)
+ :L.length?`<div class="ev-g">${L.map((e,i)=>{const s=evSt(e.st),dd=evDias(e),pr=evProg(e),C=evCards(e);return `<button class="ev-c" data-ev="${e.id}" style="--c:${evCor(e)};--j:${i}">
+   <div class="ev-dt">${e.d?`<b>${D(e.d).getDate()}</b><small>${D(e.d).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small>`:"<b>?</b>"}</div>
+   <div class="ev-tx"><span class="ev-st" style="--s:${s[2]}">${s[1]}</span><b>${esc(e.n)}</b><small>${esc(e.m)} · ${esc(e.tipo)}${e.h?" · "+e.h:""} · ${esc(e.local=="Externo"?e.localtxt||"Externo":e.local)}</small>
+   <div class="ev-pg"><i style="width:${pr}%"></i></div><small>${C.length} peça(s) · ${(e.est||[]).filter(x=>x.ok).length}/${(e.est||[]).length} estrutura · ${pr}% pronto</small></div>
+   ${dd!=null&&dd>=0?`<em class="${dd<15&&e.st=="pedido"?"q":""}">${dd==0?"hoje":"D-"+dd}</em>`:""}</button>`}).join("")}</div>`:`<div class="ev-vz"><b>${evAba=="realizados"?"Nenhum evento realizado ainda.":"Nenhum evento por vir."}</b><p>Clique em "+ Novo evento" ou mande o formulário para os pastores.</p></div>`}`;
+ m.querySelectorAll("[data-ea]").forEach(b=>b.onclick=()=>{evAba=b.dataset.ea;Eventos()});
+ $("#evNovo").onclick=()=>evForm(evNovo());
+ $("#evLink").onclick=()=>evLinkModal();
+ m.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>evAbrir(EVENTOS.find(e=>e.id==b.dataset.ev)));
+ m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>{const p=PEDIDOS.find(x=>x.id==b.dataset.pe);evForm(evDeDet(p),p)})}
+
+function evLinkModal(){const M=Object.keys(CL);modal(`<div class="mh"><h2>Formulário de evento para os pastores</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 12px">Cada ministério tem um link próprio, sem login. No link, o pastor toca em <b>Pedir › Evento completo</b> e responde tudo que o evento precisa: peças de divulgação, cobertura, estrutura e voluntários. O pedido cai aqui em Eventos › Pedidos dos ministérios.</p>
+ <div class="ev-lk">${M.map(c=>`<button class="btn pb-ghost" data-lk="${esc(c)}"><span class="ev-dot" style="--c:${CL[c]}"></span>${esc(c)}</button>`).join("")}</div>`);
+ $("#md").querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>copiarLink(b.dataset.lk))}
+
+function evForm(e,ped){const novo=!EVENTOS.includes(e);const st={pecas:[...e.pecas],cob:[...e.cob],est:(e.est||[]).map(x=>x.k)};
+ const chips=(L,k)=>`<div class="pb-chips">${L.map(([id,l,,,ic])=>`<button class="pb-ch sm ${st[k].includes(id)?"on":""}" style="--c:#2f5b5e" data-${k}="${id}">${ic?ic+" ":""}${esc(l)}</button>`).join("")}</div>`;
+ const v=(id,def)=>$("#"+id)?$("#"+id).value:def;
+ const draw=()=>{const dd=v("eD",e.d),lead=Math.max(0,...st.pecas.map(k=>(EV_PECAS.find(x=>x[0]==k)||[,,0])[2])),falta=dd?Math.round((D(dd)-D(hojeISO()))/864e5):null;
+ modal(`<div class="mh"><h2>${novo?(ped?"Pedido de evento":"Novo evento"):esc(e.n)}</h2><button class="close" data-x>✕</button></div>
+ ${ped?`<p class="tag" style="margin:0 0 10px">Pedido de <b>${esc(ped.quem||"—")}</b> (${esc(ped.c)}) pelo link do ministério. Revise, ajuste e aprove: o app cria as demandas e coloca na agenda.</p>`:""}
+ <div class="ev-sec"><span>1</span><b>Sobre o evento</b></div>
+ <label class="pb-f"><span>Nome do evento</span><input id="eN" value="${esc(v("eN",e.n))}" placeholder="Ex.: Culto de Mulheres"></label>
+ <div class="pb-2"><label class="pb-f"><span>Ministério</span><select id="eM">${evMin().map(c=>`<option ${c==v("eM",e.m)?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label class="pb-f"><span>Tipo</span><select id="eT">${EV_TIPOS.map(t=>`<option ${t==v("eT",e.tipo)?"selected":""}>${t}</option>`).join("")}</select></label></div>
+ <div class="pb-3"><label class="pb-f"><span>Data</span><input id="eD" type="date" value="${esc(dd||"")}"></label><label class="pb-f"><span>Horário</span><input id="eH" type="time" value="${esc(v("eH",e.h)||"")}"></label><label class="pb-f"><span>Termina em (se for mais de 1 dia)</span><input id="eF" type="date" value="${esc(v("eF",e.df)||"")}"></label></div>
+ ${falta!=null&&falta<lead?`<div class="ev-warn">⚠️ Faltam ${falta} dia(s). Com as peças escolhidas, o ideal é pedir com ${lead} dias de antecedência. Dá para fazer, mas priorize o essencial.</div>`:""}
+ <div class="pb-2"><label class="pb-f"><span>Local</span><select id="eL">${EV_LOCAIS.map(t=>`<option ${t==v("eL",e.local)?"selected":""}>${t}</option>`).join("")}</select></label><label class="pb-f"><span>Endereço ou detalhe do local</span><input id="eLt" value="${esc(v("eLt",e.localtxt))}" placeholder="Se for externo, o endereço"></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Público esperado</span><select id="eP"><option value="">—</option>${EV_PUB.map(t=>`<option ${t==v("eP",e.pub)?"selected":""}>${t}</option>`).join("")}</select></label><label class="pb-f"><span>Inscrição</span><select id="eI">${["Não tem inscrição","Gratuita","Paga"].map(t=>`<option ${t==v("eI",e.insc)?"selected":""}>${t}</option>`).join("")}</select></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Responsável</span><input id="eR" value="${esc(v("eR",e.resp))}" placeholder="Pastor ou líder"></label><label class="pb-f"><span>WhatsApp do responsável</span><input id="eW" value="${esc(v("eW",e.tel))}" inputmode="tel"></label></div>
+ <label class="pb-f"><span>Preletor ou convidado</span><input id="ePr" value="${esc(v("ePr",e.pre))}"></label>
+ <label class="pb-f"><span>Objetivo e detalhes</span><textarea id="eDs" rows="3" placeholder="Para quem é, o que vai acontecer, o que não pode faltar">${esc(v("eDs",e.desc))}</textarea></label>
+ <div class="ev-sec"><span>2</span><b>Divulgação</b><small>cada peça vira uma demanda no quadro com prazo</small></div>${chips(EV_PECAS,"pecas")}
+ <div class="ev-sec"><span>3</span><b>Cobertura no dia</b></div>${chips(EV_COB,"cob")}
+ <div class="ev-sec"><span>4</span><b>Estrutura</b><small>vira um checklist com responsável</small></div>${chips(EV_EST,"est")}
+ <div class="ev-sec"><span>5</span><b>Pessoas</b></div>
+ <label class="pb-f"><span>Voluntários que vai precisar</span><textarea id="eV" rows="2" placeholder="Ex.: 6 na recepção, 2 no kids, 1 dupla de fotografia">${esc(v("eV",e.vols))}</textarea></label>
+ <div class="pb-acts2">${novo?"":`<button class="btn pb-ghost pb-del" id="eDel">Cancelar evento</button>`}<button class="btn pb-ghost" id="eSave">${novo?"Salvar como pedido":"Salvar"}</button><button class="btn" id="eOk">${novo||e.st=="pedido"?"Aprovar e criar demandas":"Salvar e atualizar demandas"}</button></div>`,"wide");
+  const md=$("#md");
+  ["pecas","cob","est"].forEach(k=>md.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{const id=b.getAttribute("data-"+k),a=st[k],i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);if(k=="pecas")draw();else b.classList.toggle("on")}));
+  const ler=()=>{const n=$("#eN").value.trim();if(!n){toast("Coloque o nome do evento");return false}
+   const est0=e.est||[];Object.assign(e,{n,m:$("#eM").value,tipo:$("#eT").value,d:$("#eD").value,h:$("#eH").value,df:$("#eF").value,local:$("#eL").value,localtxt:$("#eLt").value.trim(),pub:$("#eP").value,insc:$("#eI").value,resp:$("#eR").value.trim(),tel:$("#eW").value.trim(),pre:$("#ePr").value.trim(),desc:$("#eDs").value.trim(),vols:$("#eV").value.trim(),pecas:st.pecas,cob:st.cob,
+    est:st.est.map(k=>est0.find(x=>x.k==k)||{k,ok:false,quem:""})});return true};
+  $("#eSave").onclick=()=>{if(!ler())return;if(!EVENTOS.includes(e))EVENTOS.unshift(e);if(e.d)evAgenda(e);fecharM();toast("Evento salvo");go()};
+  $("#eOk").onclick=()=>{if(!ler())return;const n=evAprovar(e);fecharM();toast(n?`Aprovado · ${n} demanda(s) no quadro`:"Evento atualizado");evAba="proximos";go()};
+  const dl=$("#eDel");if(dl)dl.onclick=()=>{if(!confirm("Cancelar o evento "+e.n+"? As demandas ficam no quadro para você decidir."))return;e.st="cancelado";const x=e.ev&&EV.find(v=>v.id==e.ev);if(x)EV.splice(EV.indexOf(x),1);fecharM();go()}};
+ draw()}
+
+let evTab="resumo";
+function evAbrir(e){if(!e)return;const draw=()=>{const s=evSt(e.st),C=evCards(e),h=hojeISO();
+ const tabsH=[["resumo","Resumo"],["com",`Comunicação · ${C.length}`],["est",`Estrutura · ${(e.est||[]).filter(x=>x.ok).length}/${(e.est||[]).length}`],["cron","Cronograma"],["pos","Pós-evento"]];
+ let body="";
+ if(evTab=="resumo")body=`<div class="ev-rs">${[["Ministério",e.m],["Tipo",e.tipo],["Data",e.d?fmt(e.d)+(e.h?" às "+e.h:"")+(e.df?" até "+fmt(e.df):""):"—"],["Local",e.local=="Externo"?(e.localtxt||"Externo"):e.local+(e.localtxt?" · "+e.localtxt:"")],["Público",e.pub||"—"],["Inscrição",e.insc||"—"],["Responsável",[e.resp,e.tel].filter(Boolean).join(" · ")||"—"],["Preletor",e.pre||"—"],["Voluntários",e.vols||"—"],["Pedido por",e.por||"—"]].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join("")}</div>${e.desc?`<p class="ev-ds">${esc(e.desc)}</p>`:""}
+  <div class="pb-k" style="margin:14px 0 6px">Status</div><div class="pb-chips">${EV_ST.map(([k,l,c])=>`<button class="pb-ch sm ${k==e.st?"on":""}" style="--c:${c}" data-es="${k}">${l}</button>`).join("")}</div>`;
+ if(evTab=="com")body=`${C.length?`<div class="ev-cl">${C.map(t=>{const late=t.d&&t.d<h&&!["aprovado","concluído"].includes(t.s);return `<div class="ev-ci"><b>${esc(t.n.replace(/^\[[^\]]+\]\s*/,""))}</b><small>${esc(t.s)}${t.r&&t.r.length?" · "+esc(t.r.join(", ")):" · sem responsável"}</small><em class="${late?"q":""}">${t.d?fmt(t.d):"sem prazo"}</em></div>`}).join("")}</div>`:`<p class="tag">Nenhuma peça ainda.</p>`}
+  <div class="pb-acts2"><button class="btn pb-ghost" id="evEd">Editar peças</button>${e.st=="pedido"?`<button class="btn" id="evAp">Aprovar e criar demandas</button>`:`<button class="btn" id="evGc">Criar demandas que faltam</button>`}</div>`;
+ if(evTab=="est")body=(e.est||[]).length?`<div class="ev-el">${e.est.map((x,i)=>`<div class="ev-ei ${x.ok?"ok":""}"><button data-eo="${i}">${x.ok?"✓":""}</button><b>${esc(evLab(EV_EST,x.k))}</b><input data-eq="${i}" value="${esc(x.quem||"")}" placeholder="Quem cuida"></div>`).join("")}</div><p class="tag" style="margin-top:10px">Confirme cada item com o responsável até 3 dias antes.</p>`:`<p class="tag">Nenhum item de estrutura. Use "Editar" para adicionar.</p>`;
+ if(evTab=="cron")body=e.d?`<div class="ev-tl">${evMarcos(e).map(x=>`<div class="${x.d<h?"pas":x.d==h?"hj":""}"><em>${x.k==0?"Dia":x.k<0?"D"+x.k:"D+"+x.k}</em><b>${esc(x.t)}</b><small>${fmt(x.d)}</small></div>`).join("")}</div>`:`<p class="tag">Coloque a data do evento para ver o cronograma.</p>`;
+ if(evTab=="pos"){const r=e.rel||{};body=`<div class="pb-3"><label class="pb-f"><span>Público</span><input id="rP" inputmode="numeric" value="${esc(r.pub||"")}"></label><label class="pb-f"><span>Inscritos</span><input id="rI" inputmode="numeric" value="${esc(r.insc||"")}"></label><label class="pb-f"><span>Decisões / visitantes</span><input id="rD" value="${esc(r.dec||"")}"></label></div>
+  <label class="pb-f"><span>O que funcionou</span><textarea id="rOk" rows="2">${esc(r.ok||"")}</textarea></label><label class="pb-f"><span>O que melhorar na próxima</span><textarea id="rMe" rows="2">${esc(r.me||"")}</textarea></label><label class="pb-f"><span>Link das fotos</span><input id="rF" value="${esc(r.fotos||"")}"></label>
+  <div class="pb-acts2"><button class="btn" id="rOkB">Salvar relatório</button></div>`}
+ modal(`<div class="mh"><h2><span class="ev-dot" style="--c:${evCor(e)}"></span>${esc(e.n)}</h2><button class="close" data-x>✕</button></div>
+ <div class="ev-top"><span class="ev-st" style="--s:${s[2]}">${s[1]}</span><span>${e.d?fmt(e.d):"sem data"}${evDias(e)!=null&&evDias(e)>=0?" · D-"+evDias(e):""}</span><span>${evProg(e)}% pronto</span><button class="btn pb-ghost sm" id="evEd2">Editar</button></div>
+ <div class="pb-seg" style="margin:10px 0 14px">${tabsH.map(([k,l])=>`<button class="${k==evTab?"on":""}" data-et="${k}">${l}</button>`).join("")}</div>${body}`,"wide");
+ const md=$("#md");
+ md.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{evTab=b.dataset.et;draw()});
+ md.querySelectorAll("[data-es]").forEach(b=>b.onclick=()=>{e.st=b.dataset.es;if(e.st=="aprovado"||e.st=="producao"){evAgenda(e);evGerarCards(e)}draw();go()});
+ md.querySelectorAll("[data-eo]").forEach(b=>b.onclick=()=>{const x=e.est[+b.dataset.eo];x.ok=!x.ok;draw()});
+ md.querySelectorAll("[data-eq]").forEach(i=>i.onchange=()=>{e.est[+i.dataset.eq].quem=i.value.trim()});
+ const g=(id,f)=>{const b=$("#"+id);if(b)b.onclick=f};
+ g("evEd",()=>evForm(e));g("evEd2",()=>evForm(e));
+ g("evAp",()=>{const n=evAprovar(e);toast(n+" demanda(s) criadas");draw();go()});
+ g("evGc",()=>{const n=evGerarCards(e);toast(n?n+" demanda(s) criadas":"Todas as peças já têm demanda");draw();go()});
+ g("rOkB",()=>{e.rel={pub:$("#rP").value,insc:$("#rI").value,dec:$("#rD").value,ok:$("#rOk").value,me:$("#rMe").value,fotos:$("#rF").value.trim()};if(e.st!="encerrado")e.st="realizado";toast("Relatório salvo");draw();go()})};
+ evTab="resumo";draw()}
+
+/* pedido guiado do ministério: tipos da igreja */
+(()=>{const T0=[["pibnews","📺","PIB News","Aviso no boletim em vídeo"],["post","🖼","Post ou arte","Feed, aviso, convite"],["carrossel","🎞","Carrossel","Várias telas"],["reels","🎬","Reels ou vídeo curto","Até 1 minuto"],["stories","⭕","Stories","Sequência ou avulso"],["telao","🖥","Arte do telão","Tela de 2352×840"],["video","🎥","Vídeo","Convite, testemunho, institucional"],["campanha","📣","Campanha","Várias peças, um tema"],["evento","🎤","Evento completo","Tudo que o evento precisa"],["cobertura","📷","Cobertura","Fotos, vídeo ou transmissão"],["ajuste","✏️","Ajuste em algo pronto","Mudar uma peça já feita"],["outro","✳️","Outra coisa","Conte o que precisa"]];
+ PED_TIPOS.length=0;T0.forEach(x=>PED_TIPOS.push(x));
+ PED_OBJ.length=0;["Divulgar evento","Convidar para culto","Aviso ou informação","Inscrições","Campanha","Engajamento"].forEach(x=>PED_OBJ.push(x));
+ PED_ONDE.length=0;["Feed","Stories","Reels","PIB News","Telão","WhatsApp","Impresso","YouTube"].forEach(x=>PED_ONDE.push(x));
+ delete PED_Q.ensaio;delete PED_Q.podcast;
+ PED_Q.pibnews=[pq("tema","Qual é o aviso?","txt"),pq("texto","O que precisa ser dito (data, horário, local, inscrição)","area"),pq("semanas","Por quantos domingos?","um",["1 domingo","2 domingos","3 domingos ou mais"]),pq("quem","Quem pode gravar ou dar mais informações?","txt")];
+ PED_Q.telao=[pq("tema","Sobre o que é?","txt"),pq("texto","Texto que aparece na tela","area"),pq("quando","Em qual culto vai passar?","varios",["Domingo 09h","Domingo 18h","Quarta 19h30","Sábado 19h","Evento específico"])];
+ PED_Q.video=[pq("tema","Sobre o que é o vídeo?","txt"),pq("vtipo","Tipo","um",["Convite","Testemunho","Institucional","Resumo de evento"]),pq("dur","Duração","um",["Até 30 s","1 min","2 a 3 min","Mais de 3 min"]),pq("grav","Gravação","um",["Precisa gravar","Já tenho o material","Misturar os dois"])];
+ PED_Q.cobertura=[pq("nome","Qual culto ou evento?","txt"),pq("data","Data e horário","datahora"),pq("local","Local","txt"),pq("entregas","O que precisa","varios",["Fotos","Stories ao vivo","Vídeo resumo","Transmissão ao vivo"])];
+ PED_Q.campanha=[pq("nome","Nome da campanha","txt"),pq("periodo","Período","datas"),pq("pecas","Peças","varios",["PIB News","Posts","Carrosséis","Reels","Stories","Telão","Vídeo principal","Impresso"]),pq("publico","Para quem é?","txt")];
+ PED_Q.evento=[pq("nome","Nome do evento","txt"),pq("etipo","Tipo de evento","um",EV_TIPOS),pq("data","Data e horário","datahora"),pq("local","Local","um",EV_LOCAIS),pq("localtxt","Endereço ou detalhe do local","txt"),pq("publico","Público esperado","um",EV_PUB),
+  pq("pecas","Divulgação que vai precisar","varios",EV_PECAS.map(x=>x[1])),pq("cob","Cobertura no dia","varios",EV_COB.map(x=>x[1])),pq("est","Estrutura que vai precisar","varios",EV_EST.map(x=>x[1])),
+  pq("pre","Preletor ou convidado","txt"),pq("vols","Voluntários que vai precisar (ex.: 6 na recepção, 2 no kids)","area"),pq("insc","Inscrição","um",["Não tem inscrição","Gratuita","Paga"]),pq("resp","Responsável e WhatsApp","txt"),pq("desc","Objetivo e detalhes","area")];})();
+
+/* ---------- 3. Atendimento pastoral (CRM dos pastores e grupos da PIB) ---------- */
+CFG.atend=CFG.atend||{grupos:["Equipe de culto PIB","MKT PIBCuiaba","FOTOGRAFIA // PIB","Comunica KK","Voluntários altcamp 2026","ALTCON 27","Glorificai 2026","Grupo Decoração Natal"]};
+let atFiltro="";
+const atNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\b(pr|pra|pastor|pastora)\.?\s+/g,"").trim();
+function atPastor(x){const dg=paDig(x.contato).slice(-8);return PASTORES.find(p=>dg&&paDig(p.tel).slice(-8)==dg)||PASTORES.find(p=>{const n=atNorm(p.n),a=atNorm(x.autor),c=atNorm(x.conversa);return n&&(a&&(a.includes(n)||n.includes(a)&&a.length>4)||c&&c.includes(n))})}
+const atAbertas=()=>MSGS.filter(x=>!x.ok&&x.tipo!="conversa");
+function Atendimento(){const m=$("#main");m.className="wrap pbw";const h=hojeISO(),ab=atAbertas();
+ const L=ab.filter(x=>!atFiltro||(atPastor(x)||{}).id==atFiltro).sort((a,b)=>(CX_URG[b.urg]||2)-(CX_URG[a.urg]||2)||String(a.quando).localeCompare(String(b.quando)));
+ const urg=ab.filter(x=>x.urg=="alta").length,esp=ab.filter(x=>(Date.now()-new Date(x.quando||Date.now()))/36e5>2).length,res=MSGS.filter(x=>x.ok&&String(x.ok_em||"").slice(0,10)==h).length;
+ const ult=CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima):null;
+ const pas=paOrd().map(p=>({p,n:ab.filter(x=>(atPastor(x)||{}).id==p.id).length,u:MSGS.filter(x=>(atPastor(x)||{}).id==p.id).map(x=>x.quando).sort().pop()}));
+ m.innerHTML=`<div class="pb-hd"><div><h1>Atendimento</h1><p class="lead">Tudo que os pastores e os grupos da PIB pedem para a Comunicação, num lugar só. O agente lê o WhatsApp de hora em hora, das 6h às 23h, registra aqui e já cria a demanda no quadro.</p></div><div class="pb-acts"><button class="btn pb-ghost" id="atGr">Grupos lidos · ${CFG.atend.grupos.length}</button><button class="btn" id="atNovo">+ Registrar pedido</button></div></div>
+ <div class="at-ag"><i class="${ult&&Date.now()-ult<2*36e5?"on":""}"></i><b>Agente de atendimento</b><span>${ult?"última leitura "+ult.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"ainda não rodou"}${CFG.crm&&CFG.crm.resumo?" · "+esc(CFG.crm.resumo):""}</span></div>
+ <div class="pb-kp"><div style="--b:var(--lav)"><b>${ab.length}</b><span>em aberto</span></div><div style="--b:var(--pink)"><b>${urg}</b><span>urgentes</span></div><div style="--b:var(--yel)"><b>${esp}</b><span>esperando há mais de 2h</span></div><div style="--b:var(--mint)"><b>${res}</b><span>resolvidos hoje</span></div></div>
+ <div class="at-w"><div class="at-l">${atFiltro?`<button class="btn pb-ghost sm" id="atLimpa">Mostrando: ${esc(paNome(PASTORES.find(p=>p.id==atFiltro)||{n:""}))} · ver todos</button>`:""}
+  ${L.length?L.map(x=>{const p=atPastor(x),tp=CX_TIPOS[x.tipo]||CX_TIPOS.outro,t=x.card&&T.find(c=>c.id==x.card);return `<div class="at-i u-${x.urg}">
+   <div class="at-h">${pbAv(p?p.n:(x.autor||x.conversa||"?"),p?"#2f5b5e":"#8b93a7",36)}<div><b>${esc(p?paNome(p):(x.autor||x.conversa||"—"))}</b><small>${esc(x.direta?"conversa direta":x.conversa||"")} · há ${cxIdade(x)}</small></div><span class="at-tp" style="--t:${tp[2]};--tb:${tp[3]}">${tp[0]} ${tp[1]}</span></div>
+   <p>${esc(x.resumo)}</p>${x.acao?`<p class="at-ac">→ ${esc(x.acao)}</p>`:""}
+   <div class="at-bt">${t?`<span class="at-ok">📌 Demanda no quadro · ${esc(t.s)}</span>`:`<button class="btn sm" data-dm="${x.id}">Criar demanda</button>`}${p&&p.tel?`<a class="btn pb-ghost sm" href="${paWa(p.tel)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`:""}<button class="btn pb-ghost sm" data-ok="${x.id}">Resolvido</button></div></div>`}).join(""):`<div class="ev-vz"><b>Nada esperando resposta. 🙌</b><p>Quando um pastor ou grupo da PIB pedir algo, aparece aqui.</p></div>`}</div>
+  <div class="at-r"><div class="pb-k">Pastores</div>${pas.map(({p,n,u})=>`<button class="at-p ${atFiltro==p.id?"on":""}" data-pf="${p.id}">${pbAv(p.n,"#2f5b5e",30)}<span><b>${esc(paNome(p))}</b><small>${u?"último contato "+fmt(String(u).slice(0,10)):"sem registros"}</small></span>${n?`<em>${n}</em>`:""}</button>`).join("")}
+   <div class="pb-k" style="margin-top:14px">Resolvidos recentes</div>${MSGS.filter(x=>x.ok).sort((a,b)=>String(b.ok_em||"").localeCompare(String(a.ok_em||""))).slice(0,6).map(x=>`<div class="at-rs"><b>${esc(x.autor||x.conversa)}</b><small>${esc(String(x.resumo).slice(0,80))}</small></div>`).join("")||'<p class="tag">—</p>'}</div></div>`;
+ m.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{atFiltro=atFiltro==b.dataset.pf?"":b.dataset.pf;Atendimento()});
+ const lp=$("#atLimpa");if(lp)lp.onclick=()=>{atFiltro="";Atendimento()};
+ m.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const x=MSGS.find(y=>y.id==b.dataset.ok);if(x){x.ok=true;x.ok_em=new Date().toISOString();x.ok_por=eu||"Equipe"}Atendimento()});
+ m.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const x=MSGS.find(y=>y.id==b.dataset.dm);if(x)atDemanda(x)});
+ $("#atNovo").onclick=()=>atModal();$("#atGr").onclick=()=>atGrupos()}
+function atDemanda(x){const p=atPastor(x);const c=CL[x.cliente]?x.cliente:"PIB Cuiabá";
+ const t={id:pbNovoId(),n:`[${c.toUpperCase()}] ${String(x.resumo).split(/[.!?\n]/)[0].slice(0,70)}`.toUpperCase(),s:"entrada",r:[],c,p:x.urg=="alta"?"alta":"normal",d:"",desc:`${p?paNome(p):x.autor||x.conversa} pediu${x.direta?" no WhatsApp direto":" no grupo "+x.conversa}:\n${x.resumo}${x.acao?"\n\nO que fazer: "+x.acao:""}${x.origem?"\n\nOrigem: "+x.origem:""}`,drive:"",cm:[],tg:["Pedido do ministério"].filter(k=>TAGS[k]),fl:[],by:eu||"Equipe"};
+ T.unshift(t);x.card=t.id;toast("Demanda criada na Entrada");Atendimento()}
+function atModal(){modal(`<div class="mh"><h2>Registrar pedido</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 10px">Para o que chegou por ligação, no corredor ou numa reunião.</p>
+ <div class="pb-2"><label class="pb-f"><span>Quem pediu</span><select id="aP">${paOrd().map(p=>`<option value="${p.id}">${esc(paNome(p))}</option>`).join("")}<option value="">Outra pessoa</option></select></label><label class="pb-f"><span>Ministério</span><select id="aC">${Object.keys(CL).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label></div>
+ <div class="pb-2"><label class="pb-f"><span>Tipo</span><select id="aT">${["demanda","pergunta","agenda","entrega","aprovacao","outro"].map(k=>`<option value="${k}">${(CX_TIPOS[k]||CX_TIPOS.outro)[1]}</option>`).join("")}</select></label><label class="pb-f"><span>Urgência</span><select id="aU"><option value="media">Normal</option><option value="alta">Urgente</option><option value="baixa">Pode esperar</option></select></label></div>
+ <label class="pb-f"><span>O que pediu</span><textarea id="aR" rows="3"></textarea></label><label class="pb-f"><span>O que a Comunicação precisa fazer</span><input id="aA"></label>
+ <label class="ev-ck"><input type="checkbox" id="aD" checked> Já criar a demanda no quadro</label>
+ <div class="pb-acts2"><button class="btn" id="aOk">Registrar</button></div>`);
+ $("#aOk").onclick=()=>{const r=$("#aR").value.trim();if(!r)return toast("Escreva o que foi pedido");const p=PASTORES.find(x=>x.id==$("#aP").value);
+  const x={id:pbNovoId(),conversa:"Registro manual",cliente:$("#aC").value,autor:p?paNome(p):"",contato:p?p.tel:"",direta:true,quando:new Date().toISOString(),resumo:r,acao:$("#aA").value.trim(),tipo:$("#aT").value,urg:$("#aU").value,card:null,ok:false,origem:"Manual · "+(eu||"Equipe")+" · "+new Date().toLocaleString("pt-BR")};
+  MSGS.unshift(x);fecharM();if($("#aD").checked)atDemanda(x);else Atendimento()}}
+function atGrupos(){modal(`<div class="mh"><h2>Grupos que o agente lê</h2><button class="close" data-x>✕</button></div>
+ <p class="tag" style="margin:0 0 10px">Além das conversas diretas com os pastores, o agente lê estes grupos do WhatsApp (só leitura, nunca responde). Um por linha, com o nome igual ao do WhatsApp. Grupos com "PIB" no nome também entram.</p>
+ <textarea id="gL" rows="10">${esc(CFG.atend.grupos.join("\n"))}</textarea><div class="pb-acts2"><button class="btn" id="gOk">Salvar</button></div>`);
+ $("#gOk").onclick=()=>{CFG.atend.grupos=$("#gL").value.split("\n").map(s=>s.trim()).filter(Boolean);fecharM();Atendimento()}}
+
+const _pibPonteP5=pibPonte;
+pibPonte=function(q){if(q.op=="pib_atend")return {ok:true,grupos:CFG.atend.grupos,pastores:paOrd().map(p=>({nome:paNome(p),funcao:p.fun,whatsapp:p.tel})),ministerios:Object.keys(CL),abertas:atAbertas().length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
+ if(q.op=="pib_eventos")return {ok:true,eventos:EVENTOS.map(e=>({nome:e.n,ministerio:e.m,data:e.d,status:e.st,pronto:evProg(e)+"%",pecas:evCards(e).map(t=>({n:t.n,s:t.s,prazo:t.d})),estrutura_pendente:(e.est||[]).filter(x=>!x.ok).map(x=>evLab(EV_EST,x.k))})),pedidos_esperando:PEDIDOS.filter(p=>p.det&&p.det.tipo=="evento"&&!EVENTOS.some(e=>e.ped==p.id)).length};
+ return _pibPonteP5(q)};
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
