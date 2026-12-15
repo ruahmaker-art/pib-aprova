@@ -1608,6 +1608,19 @@ body.pl-body{background:#f4f2ee}
 .mc-r em{font-style:normal;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:99px;padding:2px 8px}
 @media(max-width:760px){.mc-r{grid-template-columns:1.5fr 1fr .8fr}.mc-r>span:nth-child(3),.mc-r>span:nth-child(4),.mc-r>span:nth-child(5),.mc-r>span:nth-child(6){display:none}}
 .mb-cam .mb-flow,.mb-cam .mb-ft{margin-left:0;margin-right:0}.mb-cam .qbar{padding:0;margin:0 0 8px;justify-content:flex-end}
+
+.pl-inst{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#17372C;color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 14px;text-align:left;font:inherit;cursor:pointer}
+.pl-inst i{font-style:normal;font-size:26px}.pl-inst span{flex:1}.pl-inst b{display:block;font-size:15.5px}.pl-inst small{font-size:12.5px;color:#cfd8d3}.pl-inst em{font-style:normal;font-size:22px;color:#9fb3a9}
+.pi-m{text-align:center;padding:4px}.pi-ic{font-size:44px}.pi-m h2{margin:6px 0 12px}
+.pi-s{list-style:none;padding:0;margin:0 0 12px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.pi-s li{display:flex;gap:10px;align-items:flex-start;background:#f4f2ee;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.4}
+.pi-s i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:#17372C;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.pi-s em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #d6d9e1;font-size:13px;margin-left:2px}
+.pi-w{background:#fff3c7;border-radius:14px;padding:10px 12px;margin:0 0 12px;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:14px}.pi-w b{font-size:15px}.pi-w.top{margin-top:6px}
+.pi-n{font-size:13.5px;color:#6b7180;margin:0 0 10px}
+.pl-cx.sm{padding:0;background:none;margin:0 0 10px}.pl-cxb{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#16181d;color:#fff;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;text-align:left}.pl-cxb span{font-size:18px}.pl-cxb b{flex:1;font-size:13.5px}.pl-cxb em{font-style:normal;color:#9aa0ad}
+.pl-cx.sm .pl-l{background:#16181d;border-radius:14px;padding:8px;margin-top:6px}
+.pl-l[hidden],.pl-cx [hidden]{display:none!important}
 /* telas · equipe */
 .tl-pd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin:0 20px 10px}
 .tl-pd>b{flex-basis:100%;font-size:14px}
@@ -1653,6 +1666,78 @@ body.pl-body{background:#f4f2ee}
 .ptv-aj{background:#fde8e8;color:#b42323}.ptv-ap{background:#1fb45a;color:#fff}
 .ptv-ok{margin-top:12px;background:#d7f5e1;color:#0f5c2e;border-radius:14px;padding:12px;font-weight:800;text-align:center}
 .ptv-f{margin-top:12px}
+/* ao vivo do pastor */
+.pav-sw{display:flex;background:#e9e6df;border-radius:14px;padding:4px;gap:4px;margin:0 0 12px}
+.pav-sw button{flex:1;border:0;background:none;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;font-size:13.5px;color:#555b68;cursor:pointer}.pav-sw button.on{background:#fff;color:#16181d;box-shadow:0 2px 6px #0001}
+.pav-k{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 6px}
+.pav-k div{background:#fff;border-radius:14px;padding:8px 4px;text-align:center;border-top:3px solid var(--c)}.pav-k b{display:block;font-size:20px}.pav-k span{font-size:10.5px;color:#6b7180;line-height:1.15;display:block}
+.pav-c{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:6px}
+.pav-c>i{width:8px;align-self:stretch;border-radius:8px;background:var(--c);flex:none}
+.pav-c>div{flex:1;min-width:0}.pav-c b{display:block;font-size:14px;line-height:1.3}.pav-c small{display:block;font-size:12px;color:#6b7180}.pav-c span{display:block;font-size:12.5px;color:#3a3f4b;margin-top:2px}
+.pav-c small .r{font-style:normal;color:#e5484d;font-weight:800}
+.pav-c.meu{box-shadow:inset 0 0 0 2px var(--c)}
+.pav-e{font-style:normal;font-size:11.5px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:99px;padding:4px 8px;white-space:nowrap}
+.pav-u{text-align:center;color:#a3a8b5;font-size:12px;margin:12px 0}
+/* ===== celular: fluido e certinho ===== */
+html.cel *,html.cel *::before,html.cel *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.cel{-webkit-text-size-adjust:100%;touch-action:manipulation}
+html.cel body{overscroll-behavior-y:none}
+html.cel input,html.cel select,html.cel textarea{font-size:16px!important}
+html.cel button,html.cel a,html.cel .card{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+ #main{overflow-x:hidden}
+ .board{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-left:12px!important;padding-right:12px!important;gap:10px}
+ .board .col{scroll-snap-align:start;min-width:84vw!important;max-width:84vw}
+ .qbar{padding-left:12px!important;padding-right:12px!important}
+ .sm-tt h1{font-size:26px}.sm-nv{width:100%}.sm-nv .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
+ .kpis{grid-template-columns:1fr 1fr!important;gap:8px!important}.kpi b{font-size:24px!important}
+ .pb-hd{flex-direction:column;align-items:stretch!important;gap:10px}.pb-hd .pb-acts{flex-wrap:wrap}.pb-hd .pb-acts .btn{flex:1}
+ .pb-bar{flex-direction:column;align-items:stretch!important;gap:8px}.pb-seg{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.pb-seg button{white-space:nowrap}
+ .es-tb{flex-direction:column;align-items:stretch}.es-bt{margin-left:0}.es-bt .btn{flex:1}
+ .es-g,.mg-g{grid-template-columns:1fr!important}
+ .mg-cs{height:130px;gap:3px}.mg-c span{font-size:10px}
+ .mg-rh .btn{flex:1}
+ .tl-pd,.mb-flow,.mb-ft{margin-left:12px!important;margin-right:12px!important}
+ .pa-arl{grid-template-columns:1fr}
+ .md .mbox,.mbox{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .vc-g{grid-template-columns:1fr!important}
+ #nstack{left:8px!important;right:8px!important;top:8px!important}
+}
+/* nav do pastor com 6 botões */
+.pa-body #mbN{gap:2px}.pa-body #mbN button{min-width:0;flex:1}.pa-body #mbN button i{font-size:19px}
+/* área do voluntário */
+.vc-in{background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 12px}.vc-in>b{display:block;font-size:15px}.vc-in span{font-size:13.5px;color:#555b68}
+.vc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.vc-c{position:relative;background:#fff;border-radius:20px;padding:14px;border-top:4px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.vc-fx{position:absolute;right:12px;top:10px;font-size:12px;font-weight:800;color:#d98a00}
+.vc-h{display:flex;flex-direction:column;gap:4px}.vc-h small{font-size:12px;color:#8b93a7}
+.vc-im{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+.vc-t{font-size:16px}.vc-x{margin:0;font-size:13.5px;color:#3a3f4b;white-space:pre-line}
+.vc-ps{display:flex;flex-direction:column;gap:5px}.vc-p{display:grid;grid-template-columns:1fr 90px 26px;gap:8px;align-items:center;font-size:13px}
+.vc-p>i{height:10px;background:#eef0f5;border-radius:6px;overflow:hidden;display:block}.vc-p>i>i{display:block;height:100%;background:var(--c)}.vc-p b{text-align:right}.vc-ps small{color:#8b93a7;font-size:12px}
+.vc-st{font-size:13px;font-weight:700;color:#555b68}
+.vc-a{display:flex;gap:6px;flex-wrap:wrap}
+.vc-vv{font-style:normal;font-size:12px;background:#e6f6ec;color:#155c33;border-radius:99px;padding:2px 8px;margin-left:auto}
+.vc-op{display:block;width:100%;margin-bottom:6px}
+.vc-fxl{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-weight:700;font-size:14px}
+.vp-nb{font-style:normal;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}
+.vpc{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.vpc-c{position:relative;background:#fff;color:#16181d;text-align:left;border-radius:18px;padding:14px;border-left:5px solid var(--c);box-shadow:0 6px 16px rgba(20,20,40,.05)}
+.vpc-c.novo{box-shadow:inset 0 0 0 2px var(--c)}
+.vpc-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--c)}.vpc-h em{font-style:normal;background:var(--c);color:#fff;border-radius:99px;padding:1px 8px;font-size:11px}
+.vpc-t{display:block;font-size:17px;margin:6px 0 4px}.vpc-c p{margin:0 0 8px;font-size:14.5px;line-height:1.45;white-space:pre-line;color:#3a3f4b}
+.vpc-v{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:6px 0}.vpc-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vpc-vd{width:100%;border-radius:12px;background:#000;margin:6px 0}
+.vpc-im{width:100%;border-radius:12px;margin:6px 0;display:block}
+.vpc-pdf{display:block;background:#f1f3f8;border-radius:12px;padding:12px;font-weight:700;margin:6px 0;text-decoration:none;color:#16181d}
+.vpc-ops{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.vpc-ops>button{border:0;background:#f1f3f8;border-radius:14px;padding:13px 14px;text-align:left;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.vpc-ops>button:active{background:var(--c);color:#fff}
+.vpc-r{position:relative;overflow:hidden;background:#f1f3f8;border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;font-size:14.5px}
+.vpc-r>i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--c) 22%,#fff);z-index:0}.vpc-r span,.vpc-r b{position:relative;z-index:1}.vpc-r.eu{font-weight:800}
+.vpc-ops small{color:#8b93a7;font-size:12.5px}.vpc-ops .lk{border:0;background:none;color:#3e63dd;font:inherit;font-weight:700;padding:0;cursor:pointer}
+.vpc-ci{width:100%;border:0;background:var(--c);color:#fff;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.vpc-ok{text-align:center;color:#1fb45a;font-weight:800;font-size:14px;padding:6px}
 
 .lsym{background:#2f5b5e!important;overflow:hidden}.lsym img{width:38px!important;height:38px!important}
 </style></head><body>
@@ -2712,7 +2797,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15t";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-15v";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -6186,8 +6271,9 @@ async function pastoresEntrar(){document.body.classList.add("mb-body","pl-body")
 /* área dos ministérios: os nomes dos pastores logo no início */
 const _CliP10=Cliente;
 Cliente=function(){const r=_CliP10.apply(this,arguments);if(typeof cview!="undefined"&&cview!="aprovar")return r;const b=document.querySelector(".pBody");if(!b||b.querySelector(".pl-cx"))return r;
- const box=document.createElement("div");box.className="pl-cx";box.innerHTML=`<div class="pl-cxh"><b>Pastores</b><span>Toque no seu nome para entrar na sua área</span></div><div class="pl-l sm"><p class="pl-k">Carregando…</p></div>`;b.prepend(box);
- paLista().then(L=>{const s=lsG(PA_LS);box.querySelector(".pl-l").innerHTML=(s?`<div class="pl-me"><button class="btn pri sm" id="plCont">Continuar como ${esc(s.n)} ›</button><button class="btn cx sm" id="plSair">Não sou eu</button></div>`:"")+paBotoes(L);paLigar(box,L)});return r};
+ const box=document.createElement("div");box.className="pl-cx sm";box.innerHTML=`<button class="pl-cxb" id="plAbre"><span>⛪</span><b>Sou pastor · entrar na minha área</b><em>›</em></button><div class="pl-l sm" hidden></div>`;b.prepend(box);
+ box.querySelector("#plAbre").onclick=()=>{const l=box.querySelector(".pl-l");l.hidden=!l.hidden;if(l.hidden||l.dataset.ok)return;l.dataset.ok=1;l.innerHTML='<p class="pl-k">Carregando…</p>';
+  paLista().then(L=>{const s=lsG(PA_LS);l.innerHTML=(s?`<div class="pl-me"><button class="btn pri sm" id="plCont">Continuar como ${esc(s.n)} ›</button><button class="btn cx sm" id="plSair">Não sou eu</button></div>`:"")+paBotoes(L);paLigar(box,L)})};return r};
 /* área do pastor: botão sair */
 if(typeof pastorApp=="function"){const _pa10=pastorApp;pastorApp=async function(){const r=await _pa10.apply(this,arguments);setTimeout(()=>{const h=document.querySelector(".pa-cv .mb-br");if(h&&!document.querySelector("#paSair")){const b=document.createElement("button");b.id="paSair";b.className="pa-sair";b.textContent="Trocar de pastor";b.onclick=()=>{lsS(PA_LS,null);location.href=location.pathname+"?pastores"};h.appendChild(b)}},400);return r}}
 /* equipe: link de entrada dos pastores */
@@ -6282,11 +6368,25 @@ function mbImportar(){modal(`<div class="mh"><h2>Importar lista de membros</h2><
 /* o caminho de quem chega: o quadro que já existia */
 function mbCaminhoEl(){const d=document.createElement("div");d.className="mb-cam";Membros0(d);const tt=d.querySelector(".sm-tt");if(tt)tt.remove();const nv=d.querySelector(".sm-nv");if(nv){const lk=nv.querySelector("#mbLk");if(lk)lk.remove()}return d}
 {const i=CX_NAV.findIndex(x=>x[0]=="mural");if(i>=0)CX_NAV.splice(i,1)}
-/* atalho na tela de início dos pastores: abre direto a entrada dos pastores */
-{const q=new URLSearchParams(location.search);if(q.has("pastores")||q.get("pastor")){try{const base=location.origin+location.pathname.replace(/[^/]*$/,"");
- const mf={name:"PIB Pastores",short_name:"PIB Pastores",start_url:location.origin+location.pathname+"?pastores",scope:base,display:"standalone",background_color:"#f4f2ee",theme_color:"#17372C",icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"}]};
- const l=document.querySelector('link[rel="manifest"]');if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}));
- const t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.content="PIB Pastores";document.title="PIB Pastores"}catch(e){}}}
+/* atalho na tela de início dos pastores: manifesto próprio (pastores.webmanifest) + botão de instalar */
+let paInstEv=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();paInstEv=e;document.querySelectorAll(".pl-inst").forEach(b=>b.hidden=false)});
+const paStand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const paIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+const paInApp=()=>/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
+{const q=new URLSearchParams(location.search);if(q.has("pastores")||q.get("pastor")){const l=document.querySelector('link[rel="manifest"]');if(l)l.href="pastores.webmanifest";
+ const t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.content="PIB Pastores";document.title="PIB Pastores";
+ if(!document.querySelector('meta[name="apple-mobile-web-app-capable"]')){const m=document.createElement("meta");m.name="apple-mobile-web-app-capable";m.content="yes";document.head.appendChild(m)}}}
+function paInstalar(){if(paInstEv){paInstEv.prompt();paInstEv.userChoice.finally(()=>{paInstEv=null});return}
+ const ios=paIOS(),inapp=paInApp();
+ modal(`<div class="pi-m"><div class="pi-ic">📲</div><h2>Colocar na tela de início</h2>
+ ${inapp?`<div class="pi-w"><b>Abra este link no ${ios?"Safari":"Chrome"} primeiro.</b><span>Pelo navegador de dentro do WhatsApp ou do Instagram não aparece a opção. Toque nos <b>⋯</b> no canto da tela e escolha <b>Abrir no ${ios?"Safari":"navegador"}</b>.</span><button class="btn cx sm" id="piCp">Copiar o link</button></div>`:""}
+ ${ios?`<ol class="pi-s"><li><i>1</i><span>No <b>Safari</b>, toque em <b>Compartilhar</b> <em class="pi-sh">⬆︎</em> na barra de baixo.</span></li><li><i>2</i><span>Role e toque em <b>Adicionar à Tela de Início</b> <em>＋</em>.</span></li><li><i>3</i><span>Toque em <b>Adicionar</b>. O ícone <b>PIB Pastores</b> aparece no celular.</span></li></ol>`
+ :`<ol class="pi-s"><li><i>1</i><span>No <b>Chrome</b>, toque nos <b>⋮</b> no canto de cima.</span></li><li><i>2</i><span>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</span></li><li><i>3</i><span>Confirme. O ícone <b>PIB Pastores</b> aparece no celular.</span></li></ol>`}
+ <p class="pi-n">Depois, abra sempre pelo ícone. Na primeira vez, toque no seu nome e digite os 4 números.</p><button class="mbf-ok" data-x style="--c:#17372C">Entendi</button></div>`,"mbf-m");
+ const c=$("#piCp");if(c)c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+"?pastores");toast("Link copiado. Cole no Safari ou no Chrome.")}}
+const _pe10i=pastoresEntrar;pastoresEntrar=async function(){await _pe10i.apply(this,arguments);if(paStand())return;const w=document.querySelector(".pl-in");if(!w)return;
+ const b=document.createElement("button");b.className="pl-inst";b.innerHTML=`<i>📲</i><span><b>Colocar na tela de início</b><small>Para abrir como um aplicativo, sem procurar o link</small></span><em>›</em>`;b.onclick=paInstalar;const h=w.querySelector(".pl-ld");if(h)h.after(b);
+ if(paInApp()){const a=document.createElement("div");a.className="pi-w top";a.innerHTML=`<b>Abra no ${paIOS()?"Safari":"Chrome"}</b><span>Para colocar na tela de início, abra este link fora do WhatsApp: toque nos ⋯ e escolha "Abrir no navegador".</span>`;w.prepend(a)}};
 
 /* =====================================================================
    PIB Aprova · Telas para aprovação do pastor, pedidos sob medida
@@ -6414,6 +6514,130 @@ Membros=function(){_Memb11.apply(this,arguments);const a=$("#main .pb-hd .pb-act
  const b=document.createElement("button");b.className="btn pb-ghost";b.id="mbEx";b.textContent=tem?"Apagar dados de exemplo":"Carregar dados de exemplo";
  b.onclick=()=>{if(tem){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Tocar de novo para apagar o exemplo";return}for(let i=MEMB.length-1;i>=0;i--)if(MEMB[i].demo)MEMB.splice(i,1);toast("Dados de exemplo apagados");Membros();return}
   const n=mbExemplo();toast(`${n} membros de exemplo carregados`);mbAba="geral";Membros()};a.insertBefore(b,a.firstChild)};
+
+/* =====================================================================
+   PIB Aprova · área do voluntário: informativos, vídeos e enquetes
+   equipe publica em Escalas › Comunicação; o voluntário vê no link dele
+   ===================================================================== */
+const VOLCOM=[];COLS.volcom=()=>VOLCOM;
+if(!ES_ABAS.some(a=>a[0]=="com"))ES_ABAS.splice(2,0,["com","Comunicação"]);
+const VC_T={info:["📣","Informativo","#3e63dd"],video:["🎬","Vídeo","#e93d82"],enquete:["📊","Enquete","#12a594"]};
+let VCR=null;
+async function vcResp(){try{const {data}=await sb.from("vol_resp").select("vid,cid,acao,op");VCR=data||[]}catch(e){VCR=[]}return VCR}
+const vcPublico=p=>VOLS.filter(v=>podeEscalar(v)&&(!(p.min||[]).length||(v.min||[]).some(m=>p.min.includes(m))));
+const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
+const _EscB12=Escalas;
+Escalas=function(){const w=escAba;_EscB12.apply(this,arguments);if(w!="com")return;const m=$("#main"),a=m.querySelector(".pb-hd .pb-acts"),mins=m.querySelector(".pb-mins");if(mins)mins.style.display="none";
+ if(a)a.innerHTML=`<button class="btn pb-ghost" data-vcn="info">📣 Informativo</button><button class="btn pb-ghost" data-vcn="video">🎬 Vídeo</button><button class="btn" data-vcn="enquete">📊 Enquete</button>`;
+ m.querySelectorAll("[data-vcn]").forEach(b=>b.onclick=()=>vcModal(null,b.dataset.vcn));
+ const B=m.querySelector("#esBody");B.innerHTML=vcLista();vcLiga(B);if(!VCR)vcResp().then(()=>{if(view=="escalas"&&escAba=="com"){B.innerHTML=vcLista();vcLiga(B)}})};
+function vcLista(){const L=VOLCOM.filter(p=>!p.oculto).sort((a,b)=>(b.fix||0)-(a.fix||0)||String(b.em).localeCompare(String(a.em)));
+ const tv=VOLS.filter(v=>podeEscalar(v)).length;
+ return `<div class="vc-in"><b>Fale com os voluntários</b><span>Tudo que você publicar aqui aparece na aba <b>Avisos</b> do link pessoal de cada voluntário, o mesmo link da escala. Escolha para quais ministérios vai. Você acompanha quem viu e o resultado das enquetes.</span></div>
+ ${L.length?`<div class="vc-g">${L.map(p=>{const [ic,l,c]=VC_T[p.tipo]||VC_T.info,pub=vcPublico(p),R=(VCR||[]).filter(r=>String(r.cid)==String(p.id)),vis=new Set(R.filter(r=>r.acao=="lido").map(r=>String(r.vid))),im=(p.fl||[]).find(f=>/^image/.test(f.type)),yt=ytId(p.yt);
+  const votos=(p.ops||[]).map((o,i)=>R.filter(r=>r.acao=="voto"&&+r.op==i).length),tvz=votos.reduce((s,x)=>s+x,0);
+  return `<div class="vc-c" style="--c:${c}">${p.fix?'<span class="vc-fx">📌 fixado</span>':""}<div class="vc-h"><span class="chip" style="background:${c}22;color:${c}">${ic} ${l}</span><small>${new Date(p.em).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} · ${esc((p.min||[]).length?(p.min||[]).join(", "):"Todos os voluntários")}</small></div>
+   ${yt?`<img class="vc-im" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="">`:im?`<img class="vc-im" src="${im.url}" alt="">`:(p.fl||[]).find(f=>/^video/.test(f.type))?`<video class="vc-im" src="${p.fl.find(f=>/^video/.test(f.type)).url}" muted preload="metadata"></video>`:""}
+   <b class="vc-t">${esc(p.tit||"")}</b>${p.txt?`<p class="vc-x">${esc(p.txt).slice(0,220)}${p.txt.length>220?"…":""}</p>`:""}
+   ${p.tipo=="enquete"?`<div class="vc-ps">${(p.ops||[]).map((o,i)=>`<div class="vc-p"><span>${esc(o)}</span><i><i style="width:${tvz?votos[i]*100/tvz:0}%"></i></i><b>${votos[i]}</b></div>`).join("")}<small>${tvz} voto${tvz==1?"":"s"}</small></div>`:""}
+   <div class="vc-st"><span title="${esc(pub.filter(v=>vis.has(String(v.id))).map(v=>v.n).join(", "))}">👀 ${pub.filter(v=>vis.has(String(v.id))).length} de ${pub.length} viram</span></div>
+   <div class="vc-a"><button class="btn cx sm" data-vce="${p.id}">Editar</button><button class="btn cx sm" data-vcq="${p.id}">Quem viu</button><button class="btn sm" data-vcw="${p.id}">📲 Avisar no WhatsApp</button></div></div>`}).join("")}</div>`
+ :`<div class="mg-vz"><b>Nenhum aviso ainda</b><p>Publique um informativo, um vídeo de treinamento ou uma enquete. Ex.: "Qual horário é melhor para o treinamento de janeiro?" Hoje ${tv} voluntários recebem pelo link.</p></div>`}`}
+function vcLiga(B){B.querySelectorAll("[data-vce]").forEach(b=>b.onclick=()=>vcModal(VOLCOM.find(x=>String(x.id)==b.dataset.vce)));
+ B.querySelectorAll("[data-vcq]").forEach(b=>b.onclick=()=>{const p=VOLCOM.find(x=>String(x.id)==b.dataset.vcq),pub=vcPublico(p),R=(VCR||[]).filter(r=>String(r.cid)==String(p.id)),vis=new Set(R.filter(r=>r.acao=="lido").map(r=>String(r.vid)));
+  const voto=v=>{const r=R.find(x=>x.acao=="voto"&&String(x.vid)==String(v.id));return r?(p.ops||[])[+r.op]:""};
+  modal(`<div class="mh"><h2>Quem viu · ${esc(p.tit)}</h2><button class="close" data-x>✕</button></div>${[["Viram",pub.filter(v=>vis.has(String(v.id)))],["Ainda não viram",pub.filter(v=>!vis.has(String(v.id)))]].map(([t,L])=>`<div class="pb-k" style="margin:10px 0 6px">${t} · ${L.length}</div>${L.map(v=>`<div class="pb-rk">${pbAv(v.n,minCor((v.min||[])[0]),28)}<span class="n">${esc(v.n)}</span>${voto(v)?`<em class="vc-vv">${esc(voto(v))}</em>`:""}</div>`).join("")||'<p class="pb-vz">—</p>'}`).join("")}`)});
+ B.querySelectorAll("[data-vcw]").forEach(b=>b.onclick=()=>{const p=VOLCOM.find(x=>String(x.id)==b.dataset.vcw),R=(VCR||[]).filter(r=>String(r.cid)==String(p.id)&&r.acao=="lido"),vis=new Set(R.map(r=>String(r.vid))),L=vcPublico(p).filter(v=>!vis.has(String(v.id)));
+  const msg=v=>`Olá, ${v.n.split(" ")[0]}! 👋 Tem ${p.tipo=="enquete"?"uma enquete":p.tipo=="video"?"um vídeo":"um aviso"} novo para os voluntários da PIB: *${p.tit}*.\nVeja aqui (é o mesmo link da sua escala):\n${volLink(v)}`;
+  modal(`<div class="mh"><h2>Avisar no WhatsApp</h2><button class="close" data-x>✕</button></div><p class="tag">Quem ainda não viu · ${L.length}. Toque em WhatsApp para abrir a conversa com a mensagem pronta.</p><div class="pb-envs">${L.map((v,i)=>`<div class="pb-env">${pbAv(v.n,minCor((v.min||[])[0]),34)}<div><b>${esc(v.n)}</b><small>${esc((v.min||[]).join(", "))}</small></div>${v.tel?`<a class="btn sm" target="_blank" rel="noopener" href="${waTxt(v.tel,msg(v))}">WhatsApp</a>`:`<button class="btn cx sm" data-vcc="${i}">Copiar</button>`}</div>`).join("")||'<p class="pb-vz">Todo mundo já viu 🎉</p>'}</div>`,"wide");
+  $("#md").querySelectorAll("[data-vcc]").forEach(x=>x.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg(L[+x.dataset.vcc]));toast("Mensagem copiada")})})}
+function vcModal(p,tipo){const nv=!p;p=p||{id:String(Date.now()),tipo:tipo||"info",tit:"",txt:"",fl:[],ops:["",""],min:[],em:new Date().toISOString(),por:eu||""};const fl=[...(p.fl||[])],sel=new Set(p.min||[]);const [ic,l,c]=VC_T[p.tipo];
+ const mins=MIN_ALL.map(x=>x[0]);
+ const draw=()=>{const g=$("#vcFs");if(!g)return;g.innerHTML=fl.map((f,i)=>`<div class="tl-f">${/^image/.test(f.type)?`<img src="${f.url}" alt="">`:/^video/.test(f.type)?`<video src="${f.url}" muted></video>`:`<b>${esc(f.name)}</b>`}<button data-rf="${i}">✕</button></div>`).join("");g.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{fl.splice(+b.dataset.rf,1);draw()})};
+ modal(`<div class="mh"><h2>${ic} ${nv?"Novo "+l.toLowerCase():esc(p.tit||l)}</h2><button class="close" data-x>✕</button></div>
+ <label class="pb-f"><span>${p.tipo=="enquete"?"Pergunta":"Título"}</span><input id="vcT" value="${esc(p.tit||"")}" placeholder="${p.tipo=="enquete"?"Ex.: Qual o melhor dia para o treinamento?":p.tipo=="video"?"Ex.: Treinamento de câmera · parte 1":"Ex.: Escala especial de Natal"}"></label>
+ <label class="pb-f"><span>${p.tipo=="enquete"?"Explicação (opcional)":"Texto"}</span><textarea id="vcX" rows="4">${esc(p.txt||"")}</textarea></label>
+ ${p.tipo=="enquete"?`<div class="pb-k" style="margin:8px 0 6px">Opções</div><div id="vcOps">${(p.ops||[]).map((o,i)=>`<input class="vc-op" value="${esc(o)}" placeholder="Opção ${i+1}">`).join("")}</div><button class="btn cx sm" id="vcAddOp">+ opção</button>`:""}
+ ${p.tipo=="video"?`<label class="pb-f"><span>Link do YouTube (ou suba o vídeo abaixo)</span><input id="vcY" value="${esc(p.yt||"")}" placeholder="https://youtu.be/…"></label>`:""}
+ ${p.tipo!="enquete"?`<div class="tl-fs" id="vcFs" style="margin-top:8px"></div><label class="drop tl-up"><input type="file" id="vcIn" accept="${p.tipo=="video"?"video/*":"image/*,application/pdf"}" multiple hidden><b>＋ ${p.tipo=="video"?"Subir vídeo":"Imagens ou PDF"}</b><span>${p.tipo=="video"?"qualidade original":"opcional"}</span></label>`:""}
+ <div class="pb-k" style="margin:12px 0 6px">Para quem</div><div class="pb-chips"><button class="pb-ch sm ${sel.size?"":"on"}" data-vca style="--c:#16181d">Todos os voluntários</button>${mins.map(n=>`<button class="pb-ch sm ${sel.has(n)?"on":""}" data-vcm="${esc(n)}" style="--c:${minCor(n)}">${esc(n)}</button>`).join("")}</div>
+ <label class="vc-fxl"><input type="checkbox" id="vcF" ${p.fix?"checked":""}> 📌 Fixar no topo</label>
+ <div class="pb-acts2">${nv?"":`<button class="btn pb-del" id="vcDel">Excluir</button>`}<button class="btn" id="vcOk">${nv?"Publicar para os voluntários":"Salvar"}</button></div>`,"wide");
+ draw();const inp=$("#vcIn");if(inp)inp.onchange=e=>lerArquivos(e.target,fl,draw);
+ const ad=$("#vcAddOp");if(ad)ad.onclick=()=>{const i=document.createElement("input");i.className="vc-op";i.placeholder="Opção "+($("#vcOps").children.length+1);$("#vcOps").appendChild(i);i.focus()};
+ const md=$("#md"),all=md.querySelector("[data-vca]");md.querySelectorAll("[data-vcm]").forEach(b=>b.onclick=()=>{const n=b.dataset.vcm;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle("on");all.classList.toggle("on",!sel.size)});
+ all.onclick=()=>{sel.clear();md.querySelectorAll("[data-vcm]").forEach(b=>b.classList.remove("on"));all.classList.add("on")};
+ $("#vcOk").onclick=()=>{const t=$("#vcT").value.trim();if(!t)return toast(p.tipo=="enquete"?"Escreva a pergunta":"Escreva o título");
+  if(p.tipo=="enquete"){const ops=[...md.querySelectorAll(".vc-op")].map(i=>i.value.trim()).filter(Boolean);if(ops.length<2)return toast("Coloque pelo menos 2 opções");p.ops=ops}
+  if(p.tipo=="video"){p.yt=$("#vcY").value.trim();if(!p.yt&&!fl.length)return toast("Cole o link do YouTube ou suba o vídeo")}
+  Object.assign(p,{tit:t,txt:$("#vcX").value.trim(),fl:[...fl],min:[...sel],fix:$("#vcF").checked?1:0});if(nv)VOLCOM.push(p);fecharM();sfx("ok");toast(nv?"Publicado. Os voluntários já veem no link deles.":"Salvo");escAba="com";Escalas()};
+ const d=$("#vcDel");if(d)d.onclick=()=>{if(!d.dataset.ok){d.dataset.ok=1;d.textContent="Tocar de novo para excluir";return}VOLCOM.splice(VOLCOM.indexOf(p),1);fecharM();Escalas()}}
+
+/* ---------- no link do voluntário: aba Avisos ---------- */
+let VPC=null;
+async function vpCarregaCom(){try{const {data}=await sb.rpc("vol_com",{tok:TOKV});VPC=data||{posts:[],meus:[],votos:{}}}catch(e){VPC={posts:[],meus:[],votos:{}}}}
+const vpLido=id=>(VPC&&VPC.meus||[]).some(r=>String(r.cid)==String(id)&&r.acao=="lido"),vpVoto=id=>{const r=(VPC&&VPC.meus||[]).find(r=>String(r.cid)==String(id)&&r.acao=="voto");return r?+r.op:null};
+if(typeof vpDesenha=="function"){const _vpD12=vpDesenha;vpDesenha=function(){if(!VPC){VPC={posts:[],meus:[],votos:{}};vpCarregaCom().then(()=>vpDesenha())}
+ const t=vpAba;if(t=="avisos")vpAba="escala";_vpD12.apply(this,arguments);vpAba=t;const b=$("#vpb"),tb=b&&b.querySelector(".vp-tabs");if(!tb)return;
+ const nov=(VPC.posts||[]).filter(p=>!vpLido(p.id)).length;const bt=document.createElement("button");bt.dataset.vt="avisos";bt.innerHTML="Avisos"+(nov?` <em class="vp-nb">${nov}</em>`:"");tb.insertBefore(bt,tb.children[1]||null);
+ tb.querySelectorAll("[data-vt]").forEach(x=>{x.classList.toggle("on",x.dataset.vt==vpAba);x.onclick=()=>{vpAba=x.dataset.vt;vpDesenha()}});
+ if(vpAba!="avisos")return;[...b.children].forEach(el=>{if(!el.classList.contains("vp-hi")&&!el.classList.contains("vp-tabs"))el.remove()});
+ const L=VPC.posts||[];const box=document.createElement("div");box.className="vpc";
+ box.innerHTML=L.length?L.map(p=>{const [ic,l,c]=VC_T[p.tipo]||VC_T.info,lido=vpLido(p.id),vt=vpVoto(p.id),yt=ytId(p.yt),vd=(p.fl||[]).find(f=>/^video/.test(f.type)),ims=(p.fl||[]).filter(f=>/^image/.test(f.type)),pdf=(p.fl||[]).filter(f=>/pdf/.test(f.type));
+  const tot=(p.ops||[]).reduce((s,_,i)=>s+(+((VPC.votos||{})[p.id+":"+i]||0)),0);
+  return `<div class="vpc-c ${lido?"lido":"novo"}" style="--c:${c}">${p.fix?'<span class="vc-fx">📌</span>':""}<div class="vpc-h"><span>${ic} ${l}</span>${lido?"":'<em>novo</em>'}</div><b class="vpc-t">${esc(p.tit)}</b>${p.txt?`<p>${esc(p.txt)}</p>`:""}
+   ${yt?`<div class="vpc-v"><iframe src="https://www.youtube.com/embed/${yt}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:vd?`<video class="vpc-vd" src="${vd.url}" controls playsinline preload="metadata"></video>`:""}
+   ${ims.map(f=>`<img class="vpc-im" src="${f.url}" alt="" loading="lazy">`).join("")}${pdf.map(f=>`<a class="vpc-pdf" href="${f.url}" target="_blank" rel="noopener">📄 ${esc(f.name)}</a>`).join("")}
+   ${p.tipo=="enquete"?`<div class="vpc-ops">${(p.ops||[]).map((o,i)=>{const n=+((VPC.votos||{})[p.id+":"+i]||0),pc=tot?Math.round(n*100/tot):0;return vt==null?`<button data-vv="${p.id}|${i}">${esc(o)}</button>`:`<div class="vpc-r ${vt==i?"eu":""}"><span>${esc(o)}${vt==i?" ✓":""}</span><b>${pc}%</b><i style="width:${pc}%"></i></div>`}).join("")}${vt!=null?`<small>${tot} voto${tot==1?"":"s"} · <button class="lk" data-vtr="${p.id}">mudar meu voto</button></small>`:""}</div>`
+   :lido?'<div class="vpc-ok">✓ Ciente</div>':`<button class="vpc-ci" data-vl="${p.id}">✓ Ciente</button>`}</div>`}).join("")
+  :'<div class="ck-msg"><b>Nenhum aviso por enquanto.</b><p>Quando a liderança mandar informativos, vídeos ou enquetes para o seu ministério, aparece aqui.</p></div>';
+ b.appendChild(box);
+ const enviar=async(cid,acao,op)=>{box.querySelectorAll("button").forEach(x=>x.disabled=true);try{const {error}=await sb.rpc("vol_com_resp",{tok:TOKV,cid:String(cid),acao,op:op==null?null:+op});if(error)throw error;await vpCarregaCom();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}vpDesenha()}catch(e){alert(e.message||"Não deu certo. Tente de novo.");vpDesenha()}};
+ box.querySelectorAll("[data-vl]").forEach(x=>x.onclick=()=>enviar(x.dataset.vl,"lido"));
+ box.querySelectorAll("[data-vv]").forEach(x=>x.onclick=()=>{const [c,i]=x.dataset.vv.split("|");enviar(c,"voto",+i)});
+ box.querySelectorAll("[data-vtr]").forEach(x=>x.onclick=()=>{VPC.meus=(VPC.meus||[]).filter(r=>!(String(r.cid)==x.dataset.vtr&&r.acao=="voto"));vpDesenha()})}}
+
+/* =====================================================================
+   PIB Aprova · Ao vivo na área do pastor + app mais leve no celular
+   ===================================================================== */
+/* ---------- celular: menos trabalho por segundo ---------- */
+{const _sy13=sync;let ult=0;sync=function(){const n=Date.now();if(document.hidden&&n-ult<15000)return;if(n-ult<2000)return;ult=n;return _sy13.apply(this,arguments)};
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){ult=0;try{_sy13()}catch(e){}}})}
+if(typeof sfx=="function"){const _sfx13=sfx;sfx=function(t){if(t=="tap"||t=="swipe")return;return _sfx13.apply(this,arguments)}}
+const ehCel=()=>matchMedia("(max-width: 760px)").matches||matchMedia("(pointer: coarse)").matches;
+if(ehCel())document.documentElement.classList.add("cel");
+
+/* ---------- área do pastor: Ao vivo ---------- */
+let PAV=null,paAvF="meus",paAvT=null;
+const paTit=s=>String(s||"").split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ");
+function paEtapa(x){const s=String(x.s||"").toLowerCase(),r=(x.r||[]).map(paTit).join(", ");
+ if(!s||s=="entrada")return ["fila","Na fila","Recebido, esperando começar","#3e63dd"];
+ if(s=="aprovação")return ["apr","Para aprovar","Pronto, esperando aprovação","#ab4aba"];
+ if(s=="ajuste")return ["aj","Em ajuste","Fazendo os ajustes pedidos"+(r?" · com "+r:""),"#e5484d"];
+ if(s=="aprovado")return ["ok","Pronto ✓","Aprovado e entregue","#1fb45a"];
+ if(s=="em produção")return ["prod","Em produção",r?"com "+r:"a equipe está fazendo","#d98a00"];
+ return ["prod","Em produção","com "+paTit(s),"#d98a00"]}
+async function paAvCarrega(){try{const {data}=await sb.rpc("pastor_producao",{tok:TOKP});PAV=Array.isArray(data)?data:[]}catch(e){PAV=PAV||[]}}
+function paAoVivoHTML(){if(!PAV)return '<div class="mb-ld">Carregando…</div>';const hj=PA.hoje||hojeISO(),meus=PAV.filter(x=>x.meu),L=(paAvF=="meus"?meus:PAV);
+ const G=[["fila","Na fila"],["prod","Em produção"],["aj","Em ajuste"],["apr","Para aprovar"],["ok","Prontos"]],cnt=k=>L.filter(x=>paEtapa(x)[0]==k).length;
+ return `<div class="pa-hi"><h2>Ao vivo</h2><p>Tudo que a Comunicação está produzindo agora: em que pé está e com quem. Atualiza sozinho.</p></div>
+ <div class="pav-sw"><button class="${paAvF=="meus"?"on":""}" data-avf="meus">Meus pedidos · ${meus.length}</button><button class="${paAvF=="todos"?"on":""}" data-avf="todos">Toda a igreja · ${PAV.length}</button></div>
+ <div class="pav-k">${G.map(([k,l])=>{const e=paEtapa({s:k=="fila"?"entrada":k=="apr"?"aprovação":k=="aj"?"ajuste":k=="ok"?"aprovado":"em produção"});return `<div style="--c:${e[3]}"><b>${cnt(k)}</b><span>${l}</span></div>`}).join("")}</div>
+ ${L.length?G.filter(([k])=>cnt(k)).map(([k,l])=>`<div class="mb-k">${l}</div>${L.filter(x=>paEtapa(x)[0]==k).map(x=>{const [,et,sub,c]=paEtapa(x),atr=x.d&&x.d<hj&&k!="ok";
+  return `<div class="pav-c ${x.meu?"meu":""}" style="--c:${c}"><i></i><div><b>${esc(x.n||"")}</b><small>${esc(x.c||"")}${x.d?` · ${atr?"<em class=r>atrasado</em> ":""}prazo ${fmt(x.d)}`:""}</small><span>${esc(sub)}</span></div><em class="pav-e">${et}</em></div>`}).join("")}`).join("")
+ :`<p class="pa-vz">${paAvF=="meus"?"Nenhum pedido seu em produção agora. Peça em <b>Pedir</b>.":"Nada em produção agora."}</p>`}
+ <p class="pav-u">Atualizado às ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</p>`}
+if(typeof paDraw=="function"){const _paD13=paDraw;paDraw=function(){const t=paTab;if(t=="aovivo"||t=="agenda2"){paTab="hoje";_paD13();paTab=t}else _paD13();
+ const n=$("#mbN"),m=$("#mbM");if(!n||!m)return;
+ const ag=n.querySelector('[data-pt="agenda"]');if(ag)ag.remove();
+ if(!n.querySelector('[data-pt="aovivo"]')){const b=document.createElement("button");b.dataset.pt="aovivo";b.innerHTML="<i>🔴</i>Ao vivo";n.insertBefore(b,n.children[1]||null)}
+ n.querySelectorAll("[data-pt]").forEach(b=>{b.classList.toggle("on",b.dataset.pt==paTab);b.onclick=()=>{paTab=b.dataset.pt;paNota=null;paMi=null;paDraw();window.scrollTo({top:0})}});
+ clearInterval(paAvT);
+ if(paTab=="aovivo"){m.innerHTML=paAoVivoHTML();m.querySelectorAll("[data-avf]").forEach(b=>b.onclick=()=>{paAvF=b.dataset.avf;paDraw()});
+  if(!PAV)paAvCarrega().then(()=>{if(paTab=="aovivo")paDraw()});paAvT=setInterval(async()=>{if(document.hidden||paTab!="aovivo")return;await paAvCarrega();if(paTab=="aovivo"&&!$("#md").classList.contains("on"))m.innerHTML=paAoVivoHTML(),m.querySelectorAll("[data-avf]").forEach(b=>b.onclick=()=>{paAvF=b.dataset.avf;paDraw()})},30000)}
+ if(paTab=="hoje"){if(!PAV)paAvCarrega().then(()=>{if(paTab=="hoje")paDraw()});else{const meus=PAV.filter(x=>x.meu&&paEtapa(x)[0]!="ok");if(meus.length&&!m.querySelector(".pav-hj")){const a=document.createElement("button");a.className="pa-lb pav-hj";a.style.setProperty("--c","#d98a00");
+   a.innerHTML=`<span>🔴</span><div><b>${meus.length} pedido${meus.length>1?"s":""} seu${meus.length>1?"s":""} em andamento</b><small>${esc(meus.slice(0,2).map(x=>x.n+" · "+paEtapa(x)[1]).join(" | "))}</small></div><em>›</em>`;a.onclick=()=>{paTab="aovivo";paDraw()};const h=m.querySelector(".pa-hi");if(h)h.after(a)}}
+  if(!m.querySelector(".pav-ag")){const c=m.querySelector(".mb-cu");const a=document.createElement("button");a.className="pa-lb pav-ag";a.style.setProperty("--c","#2f5b5e");a.innerHTML=`<span>📅</span><div><b>Agenda da igreja</b><small>Cultos e eventos dos próximos dias</small></div><em>›</em>`;a.onclick=()=>{paTab="agenda";paDraw();window.scrollTo({top:0})};(c||m.lastElementChild)&&(c||m.lastElementChild).after(a)}}}}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
