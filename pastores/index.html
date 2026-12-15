@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PIB Pastores</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PIB Pastores">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17372C">
+<link rel="apple-touch-icon" href="https://rwdptrohvmopvlfbkukc.supabase.co/storage/v1/object/public/midia/anexos/pib-aprova-icon-192.png">
+<style>body{margin:0;background:#f4f2ee;font-family:system-ui,sans-serif}.ld{display:grid;place-items:center;height:100vh;color:#6b7180;font-size:15px}</style>
+</head><body><div class="ld">Carregando a área dos pastores…</div>
+<script>
+/* Área dos pastores: carrega o app da PIB só no modo pastor, sem acesso à equipe */
+fetch("../index.html?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+ t=t.replace('<link rel="manifest" href="manifest.json">','<link rel="manifest" href="manifest.webmanifest">')
+  .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*">/,'<meta name="apple-mobile-web-app-title" content="PIB Pastores"><meta name="apple-mobile-web-app-capable" content="yes">')
+  .replace(/<title>[^<]*<\/title>/,'<title>PIB Pastores</title>')
+  .replace('l.href="pastores.webmanifest"','l.href="manifest.webmanifest"')
+  .replace('has("pastores"))pastoresEntrar();','has("pastores")||1)pastoresEntrar();');
+ document.open();document.write(t);document.close();
+}).catch(function(){document.querySelector(".ld").textContent="Sem conexão. Tente de novo."});
+</script></body></html>
