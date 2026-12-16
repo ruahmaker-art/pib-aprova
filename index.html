@@ -2797,7 +2797,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-15v";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-16a";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -6658,6 +6658,124 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
+/* ---------- Área do ministério: Ao vivo + acompanhamento + prova social no feed ---------- */
+(function(){
+ const st=document.createElement("style");st.textContent=`
+.av-live{background:#16181d;color:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.av-lk{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.av-dot{width:9px;height:9px;border-radius:50%;background:#e5484d;animation:avp 1.6s infinite}
+@keyframes avp{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@media (prefers-reduced-motion:reduce){.av-dot{animation:none}}
+.av-h{font-size:19px;font-weight:800;line-height:1.25;margin:0}
+.av-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.av-n div{background:rgba(255,255,255,.09);border-radius:12px;padding:9px 10px}.av-n b{display:block;font-size:21px}.av-n small{font-size:11px;color:#c9ccd6}
+.av-tt{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 10px}.av-tt b{font-size:16px}.av-tt small{font-size:11px;color:#6b7180}
+.av-c{width:100%;text-align:left;background:#fff;border:1px solid #e8eaf0;border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.av-et{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.av-nm{font-size:14.5px;font-weight:700;line-height:1.3;margin-top:2px}.av-mt{font-size:12px;color:#6b7180;margin-top:2px}
+.av-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.av-bar i{height:6px;border-radius:3px;background:#e3e6ee}.av-bar i.on{background:var(--az)}
+.av-lb{display:flex;justify-content:space-between;font-size:9.5px;color:#6b7180;font-weight:600}
+.av-ul{font-size:12px;color:#3a3f4b;background:#f6f7fb;border-radius:10px;padding:8px 10px}
+.av-box{background:#fff;border:1px solid #e8eaf0;border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.av-box>b{font-size:13px}.av-ev{display:flex;gap:9px;font-size:12px;color:#3a3f4b;line-height:1.4}.av-ev i{width:8px;height:8px;margin-top:4px;border-radius:50%;flex:none}
+.av-tl{display:flex;flex-direction:column;margin:8px 0}.av-st{display:flex;gap:12px}.av-st>span{display:flex;flex-direction:column;align-items:center;width:22px}
+.av-st>span i{width:22px;height:22px;border-radius:50%;border:2px solid #d4d8e3;box-sizing:border-box;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;font-weight:800}
+.av-st>span em{flex:1;width:2px;min-height:16px;background:#e3e6ee}
+.av-st.av-ok>span i{background:var(--az);border-color:var(--az)}.av-st.av-ok>span em{background:var(--az)}.av-st.av-ag>span i{border-color:var(--az)}
+.av-st div{flex:1;padding-bottom:12px}.av-st div b{font-size:14px;display:block}.av-st div small{font-size:12px;color:#6b7180}
+.av-st.av-fa div b{color:#6b7180;font-weight:600}.av-st.av-ag div b{color:var(--az)}
+.av-prova{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}.av-prova span{font-size:11.5px;font-weight:700;background:#eef1fd;color:var(--az);padding:6px 10px;border-radius:99px}
+`;document.head.appendChild(st);
+
+ /* nova navegação: Ao vivo vira a primeira aba e Aprovados vira Feed */
+ CX_NAV.splice(0,CX_NAV.length,["aovivo","Ao vivo","●"],["aprovar","Aprovar","✓"],["aprovados","Feed","▦"],["pedir","Pedir","+"]);
+
+ const PASSOS=["Recebido","Na fila","Produção","Aprovar","Aprovado","No ar"];
+ const tms=v=>{if(!v)return 0;if(typeof v=="number")return v>1e12?v:0;const t=Date.parse(v);return isNaN(t)?0:t};
+ const ha=t=>{if(!t)return "";const m=Math.round((Date.now()-t)/6e4);if(m<1)return "agora";if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d==1?"ontem":`há ${d} dias`};
+ const dh=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+ const logDe=(p,s)=>(p.log||[]).filter(l=>l.st==s).slice(-1)[0];
+ const tAprov=p=>{const l=logDe(p,"aprovado");return l?tms(l.em):0};
+
+ function etapaPost(p){
+  if(p.st=="publicado")return {n:5,et:"No ar",cor:"#008844"};
+  if(p.st=="aprovado")return {n:4,et:"Aprovado",cor:"#0b8a10"};
+  if(p.st=="com o cliente")return {n:3,et:"Esperando você",cor:"#9b3aa8"};
+  if(p.st=="ajuste")return {n:2,et:"Ajustando",cor:"#d1343a"};
+  if(p.st=="em produção")return {n:2,et:"Em produção",cor:"#2a00f4"};
+  return {n:1,et:"Na fila",cor:"#6b7180"}}
+ function etapaPed(p){
+  if(p.st=="producao")return {n:2,et:"Em produção",cor:"#2a00f4"};
+  if(p.st=="aguardando")return {n:0,et:"Falta uma informação sua",cor:"#b7791f"};
+  return {n:0,et:"Pedido recebido",cor:"#3e63dd"}}
+
+ function itens(){
+  const ps=POSTS.filter(p=>p.c==cliente),L=[];
+  ps.forEach(p=>{const e=etapaPost(p);if(e.n>=4)return;let ul="";
+   if(p.st=="com o cliente")ul=`Pronto para você aprovar${p.env?" · "+ha(tms(p.env)):""}`;
+   else if(p.st=="ajuste"){const a=ajTxt(p.aj).trim();ul=`A Comunicação está fazendo o ajuste${a?": “"+a.slice(0,80)+"”":""}`}
+   else if(p.st=="em produção")ul="A Comunicação está produzindo esta peça";
+   else ul="Na fila da Comunicação";
+   L.push({k:"p"+p.id,tipo:"post",ref:p,nome:p.t||p.f||"Peça",fmt:p.f||"",prazo:p.dia||"",e,ul})});
+  PEDIDOS.filter(p=>p.c==cliente&&!p.interno&&p.f!="Studio"&&p.st!="entregue").forEach(p=>{const e=etapaPed(p);
+   L.push({k:"d"+p.id,tipo:"pedido",ref:p,nome:p.t||"Pedido",fmt:p.f||"",prazo:p.d||"",e,ul:p.st=="aguardando"?"A Comunicação precisa de um detalhe seu para começar":`Pedido recebido ${ha(tms(p.rec))}`.trim()})});
+  const ordem={3:0,2:1,1:2,0:3};return L.sort((a,b)=>(ordem[a.e.n]-ordem[b.e.n]))}
+
+ function eventos(){const ps=POSTS.filter(p=>p.c==cliente),E=[],lim=Date.now()-14*864e5;
+  ps.forEach(p=>{const nm=esc(p.t||p.f||"Peça");
+   if(p.env&&tms(p.env)>lim)E.push({t:tms(p.env),cor:"#ab4aba",h:`<b>${nm}</b> chegou para você aprovar`});
+   (p.log||[]).forEach(l=>{const t=tms(l.em);if(t<lim)return;
+    if(l.st=="aprovado")E.push({t,cor:"#0b8a10",h:`<b>${nm}</b> foi aprovado${l.via=="prazo"?" pelo prazo":l.quem?" por "+esc(l.quem):""}`});
+    if(l.st=="ajuste")E.push({t,cor:"#e5484d",h:`Ajuste pedido em <b>${nm}</b>`})})});
+  PEDIDOS.filter(p=>p.c==cliente&&!p.interno).forEach(p=>{const t=tms(p.rec);if(t>lim)E.push({t,cor:"#3e63dd",h:`Pedido <b>${esc(p.t||"")}</b> recebido pela Comunicação`})});
+  return E.sort((a,b)=>b.t-a.t).slice(0,6)}
+
+ function barra(n){return `<div class="av-bar">${PASSOS.map((x,i)=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><div class="av-lb">${PASSOS.map(x=>`<span>${x}</span>`).join("")}</div>`}
+
+ function aoVivoHtml(){const L=itens(),E=eventos(),ps=POSTS.filter(p=>p.c==cliente),mes=iso(new Date()).slice(0,7);
+  const prod=L.filter(x=>x.e.n<=2).length,pend=ps.filter(p=>p.st=="com o cliente").length;
+  const noAr=ps.filter(p=>["aprovado","publicado"].includes(p.st)&&((p.dia&&String(p.dia).slice(0,7)==mes)||(tAprov(p)&&iso(new Date(tAprov(p))).slice(0,7)==mes))).length;
+  const frase=L.length?`A Comunicação está cuidando de ${L.length} ${L.length==1?"coisa":"coisas"} do ${esc(cliente)}.`:`Nada em andamento agora. Quando você fizer um pedido, ele aparece aqui.`;
+  return `<div class="av-live"><div class="av-lk"><span class="av-dot"></span>Ao vivo agora</div><p class="av-h">${frase}</p>
+  <div class="av-n"><div><b>${prod}</b><small>em produção</small></div><div><b>${pend}</b><small>para aprovar</small></div><div><b>${noAr}</b><small>aprovados no mês</small></div></div></div>
+  ${L.length?`<div class="av-tt"><b>Suas demandas</b><small>atualiza sozinho</small></div>${L.map(x=>`<button class="av-c" data-av="${x.k}"><div><div class="av-et" style="color:${x.e.cor}">${esc(x.e.et)}</div><div class="av-nm">${esc(x.nome)}</div><div class="av-mt">${esc(x.fmt)}${x.prazo?` · para ${fmt(x.prazo)}`:""}</div></div>${barra(x.e.n)}<div class="av-ul">${x.ul}</div></button>`).join("")}`:""}
+  ${E.length?`<div class="av-box"><b>Últimos dias</b>${E.map(e=>`<div class="av-ev"><i style="background:${e.cor}"></i><span>${e.h} · ${ha(e.t)}</span></div>`).join("")}</div>`:""}`}
+
+ function detalhe(x){const p=x.ref,e=x.e,S=[];
+  if(x.tipo=="post"){const ped=PEDIDOS.find(d=>d.c==cliente&&d.card&&String(d.card)==String(p.card||""));
+   const tRec=ped?tms(ped.rec):tms(p.id),tEnv=tms(p.env),tAp=tAprov(p);
+   S.push(["Pedido recebido",tRec?dh(tRec):""],["Na fila da Comunicação",""],["Em produção",p.st=="ajuste"?"Fazendo o ajuste que você pediu":""],["Para você aprovar",tEnv?"Enviado "+dh(tEnv):"Você recebe o aviso no WhatsApp quando chegar aqui"],["Aprovado",tAp?dh(tAp):"Vai para o seu feed"],["No ar",p.dia?(p.st=="publicado"?"Saiu em ":"Previsto para ")+fmt(p.dia):"Instagram, telão ou YouTube"])}
+  else S.push(["Pedido recebido",dh(tms(p.rec))],["Na fila da Comunicação",p.st=="aguardando"?"Esperando um detalhe seu":""],["Em produção",""],["Para você aprovar","Você recebe o aviso no WhatsApp quando chegar aqui"],["Aprovado","Vai para o seu feed"],["No ar","Instagram, telão ou YouTube"]);
+  const tl=S.map(([t,d],i)=>`<div class="av-st ${i<e.n?"av-ok":i==e.n?"av-ag":"av-fa"}"><span><i>${i<e.n?"✓":""}</i>${i<5?"<em></em>":""}</span><div><b>${t}</b>${d?`<small>${esc(d)}</small>`:""}</div></div>`).join("");
+  const brief=x.tipo=="pedido"?(p.brief||""):"";
+  modal(`<div class="mh"><h2>${esc(x.nome)}</h2></div><div class="av-et" style="color:${e.cor};margin:-4px 0 6px">${esc(e.et)} · etapa ${e.n+1} de 6</div><div class="av-mt">${esc(x.fmt)}${x.prazo?` · para ${fmt(x.prazo)}`:""}</div>
+   <div class="av-tl">${tl}</div>${brief?`<div class="av-box"><b>Seu pedido</b><div class="av-mt" style="white-space:pre-line">${esc(brief).slice(0,600)}</div></div>`:""}
+   <div class="mf">${x.tipo=="post"&&p.st=="com o cliente"?`<button class="btn pri" id="avAp">Abrir para aprovar</button>`:""}<button class="btn cx" data-x>Fechar</button></div>`);
+  const b=document.getElementById("avAp");if(b)b.onclick=()=>{fecharM();cview="aprovar";CX.slide=0;Cliente()}}
+
+ function pastorBox(b){if(typeof paLista!="function"||b.querySelector(".pl-cx"))return;const box=document.createElement("div");box.className="pl-cx sm";
+  box.innerHTML=`<button class="pl-cxb" id="plAbre"><span>⛪</span><b>Sou pastor · entrar na minha área</b><em>›</em></button><div class="pl-l sm" hidden></div>`;b.append(box);
+  box.querySelector("#plAbre").onclick=()=>{const l=box.querySelector(".pl-l");l.hidden=!l.hidden;if(l.hidden||l.dataset.ok)return;l.dataset.ok=1;l.innerHTML='<p class="pl-k">Carregando…</p>';
+   paLista().then(L=>{const s=lsG(PA_LS);l.innerHTML=(s?`<div class="pl-me"><button class="btn pri sm" id="plCont">Continuar como ${esc(s.n)} ›</button><button class="btn cx sm" id="plSair">Não sou eu</button></div>`:"")+paBotoes(L);paLigar(box,L)})}}
+
+ function provaSocial(b){const ps=POSTS.filter(p=>p.c==cliente&&["aprovado","publicado"].includes(p.st));if(!ps.length)return;
+  const tempos=ps.map(p=>{const a=tAprov(p),e=tms(p.env);return a&&e&&a>e?a-e:0}).filter(Boolean);
+  const med=tempos.length?tempos.reduce((s,v)=>s+v,0)/tempos.length:0;const medTxt=!med?"":med<864e5?`${Math.max(1,Math.round(med/36e5))} h`:`${(med/864e5).toFixed(1).replace(".",",")} dias`;
+  const primeira=ps.filter(p=>!(p.hist||[]).length).length;const ano=String(new Date().getFullYear());
+  const doAno=ps.filter(p=>String(p.dia||"").startsWith(ano)||iso(new Date(tAprov(p)||0)).startsWith(ano)).length;
+  const ch=[`${doAno} peças em ${ano}`];if(medTxt)ch.push(`aprovado em média em ${medTxt}`);if(ps.length>=3)ch.push(`${Math.round(primeira/ps.length*100)}% de primeira`);
+  const bio=b.querySelector(".ig-bio");if(!bio||b.querySelector(".av-prova"))return;const d=document.createElement("div");d.className="av-prova";d.innerHTML=ch.map(c=>`<span>${esc(c)}</span>`).join("");bio.after(d)}
+
+ const _CliAV=Cliente;
+ Cliente=function(){
+  if(CX._avK!==cliente){CX._avK=cliente;if(cview=="aprovar")cview="aovivo"}
+  const r=_CliAV.apply(this,arguments);const b=document.querySelector(".pBody");if(!b)return r;
+  if(cview=="aovivo"){b.innerHTML=aoVivoHtml();pastorBox(b);const L=itens();b.querySelectorAll("[data-av]").forEach(el=>el.onclick=()=>{const x=L.find(i=>i.k==el.dataset.av);if(x)detalhe(x)})}
+  if(cview=="aprovados")provaSocial(b);
+  const ul=document.querySelector(".side ul.tag");if(ul&&!ul.querySelector(".av-li")){const li=document.createElement("li");li.className="av-li";li.innerHTML="<b>Ao vivo:</b> o que a Comunicação está fazendo agora para o ministério, em que etapa cada demanda está e o que aconteceu nos últimos dias.";ul.prepend(li);ul.querySelectorAll("li b").forEach(x=>{if(x.textContent=="Aprovados:")x.textContent="Feed:"})}
+  return r};
+})();
+
 if(TOKP)pastorApp();else if(new URLSearchParams(location.search).has("pastores"))pastoresEntrar();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
