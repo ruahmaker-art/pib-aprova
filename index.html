@@ -2797,7 +2797,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-16a";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-16c";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -6776,7 +6776,432 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
   return r};
 })();
 
-if(TOKP)pastorApp();else if(new URLSearchParams(location.search).has("pastores"))pastoresEntrar();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
+/* =====================================================================
+   PIB Aprova · App do pastor v2 (?pastor=<link pessoal>)
+   Computador: menu lateral. Celular: barra inferior. Mesmo servidor de antes.
+   ===================================================================== */
+let PP={tab:"inicio",ed:null,nota:null,fil:"todas",sol:"andamento",V:null,X:{},rec:null};
+const PP_IC={
+ inicio:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ minist:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+ notas:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/>',
+ solic:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+ agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ agentes:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pin:'<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',
+ log:'<path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ ges:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',est:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ ti:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',ok:'<path d="M5 12l5 5L20 7"/>',sair:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+ news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',vid:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',spk:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="6.5" r="1"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ tela:'<rect x="2" y="5" width="20" height="12" rx="1.5"/><path d="M8 21h8"/>',seta:'<path d="M9 5l7 7-7 7"/>',check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>'};
+const PP_TINT={log:['#ea580c','#fff4ed'],ges:['#2541d4','#eef1fe'],est:['#7c3aed','#f4f0ff'],ti:['#059669','#ecfdf5'],tela:['#0891b2','#ecfeff'],news:['#2541d4','#eef1fe'],img:['#db2777','#fdf2f8'],vid:['#dc2626','#fef2f2'],agenda:['#7c3aed','#f4f0ff'],spk:['#ea580c','#fff4ed'],spark:['#525252','#f5f5f5'],mic:['#fff','#262626'],sino:['#ea580c','#fff4ed'],minist:['#059669','#ecfdf5'],solic:['#2541d4','#eef1fe']};
+const ppIc=(k,s=18)=>{const t=PP_TINT[k]||['#0a0a0a','#f5f5f5'];return `<span class="pp-agi" style="--c:${t[0]};--t:${t[1]}">${ppI(k,s)}</span>`};
+const ppI=(k,s=18)=>`<svg class="pp-i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PP_IC[k]||""}</svg>`;
+const PP_NAV=[["inicio","Início"],["minist","Ministrações"],["notas","Notas"],["solic","Solicitações"],["agenda","Agenda"],["agentes","Agentes"]];
+const PP_CULTOS=["Culto Conexão 9h","Culto Conexão 18h","Culto Conexão Fé","Culto Altitude"];
+const PP_CAT=[["oracao","Oração"],["visita","Visita"],["pregacao","Ideia de pregação"],["reuniao","Reunião"],["pessoal","Pessoal"]];
+const PP_MK="\n⁣PPNOTA";
+const ppHoje=()=>PP.hojeI||hojeISO();
+const ppDias=d=>Math.round((D(d)-D(ppHoje()))/864e5);
+const ppData=d=>d?D(d).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"}).replace(/\./g,""):"";
+const ppNome=()=>{const p=PA.pastor||{};return ((p.tit?p.tit+" ":"")+String(p.n||"").split(" ")[0]).trim()};
+
+/* notas: texto + metadados (lembrete, categoria, checklist, fixada) guardados no fim do texto */
+function ppNotaLer(x){const t=String(x.txt||"");const i=t.indexOf(PP_MK);let meta={};if(i>=0){try{meta=JSON.parse(t.slice(i+PP_MK.length))}catch(e){}}return {...x,corpo:i>=0?t.slice(0,i):t,meta}}
+function ppNotaTxt(corpo,meta){const m={};for(const k in meta){const v=meta[k];if(v&&!(Array.isArray(v)&&!v.length))m[k]=v}return Object.keys(m).length?corpo+PP_MK+JSON.stringify(m):corpo}
+
+const PP_CSS=`
+body.pp-body{margin:0;background:#fafafa;color:#0a0a0a;font-family:Geist,Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.pp{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}
+.pp>div{min-width:0}
+.pp-sd{background:#fff;border-right:1px solid #ededed;padding:20px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100dvh;box-sizing:border-box}
+.pp-br{display:flex;align-items:center;gap:10px;padding:2px 8px}.pp-br img{width:30px;height:30px;border-radius:8px}
+.pp-br b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}.pp-br small{font-size:12px;color:#8a8a8a}
+.pp-nv{display:flex;flex-direction:column;gap:2px}
+.pp-nv button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:500;color:#525252}
+.pp-nv button:hover{background:#f5f5f5;color:#0a0a0a}.pp-nv button.on{background:#eef1fe;color:#2541d4}
+.pp-nv em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;background:#2541d4;color:#fff;border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.pp-me{margin-top:auto;padding:10px;border-radius:12px;background:#fafafa;border:1px solid #ededed;display:flex;align-items:center;gap:10px}
+.pp-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2541d4,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.pp-me b{font-size:13px;font-weight:600;display:block}.pp-me button{all:unset;cursor:pointer;font-size:12px;color:#8a8a8a}.pp-me button:hover{color:#0a0a0a}
+.pp-mn{min-width:0;padding:32px 40px 64px}.pp-wr{max-width:1100px;margin:0 auto}
+.pp-tp{display:none}
+.pp-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.pp-ey{font-size:13px;color:#8a8a8a;font-weight:500}
+.pp-h1{font-weight:650;font-size:30px;line-height:1.15;margin:4px 0 0;letter-spacing:-.035em}
+.pp-ld{color:#737373;font-size:14.5px;margin:6px 0 0;max-width:600px;line-height:1.5}
+.pp-b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:500;box-sizing:border-box;white-space:nowrap;transition:background .15s,border-color .15s}
+.pp-b.pri{background:#0a0a0a;color:#fff}.pp-b.pri:hover{background:#262626}
+.pp-b.sec{background:#fff;color:#0a0a0a;border:1px solid #e5e5e5;box-shadow:0 1px 2px rgba(0,0,0,.04)}.pp-b.sec:hover{background:#fafafa}
+.pp-b.gh{color:#737373;padding:0 8px}.pp-b.gh:hover{color:#0a0a0a;background:#f5f5f5}
+.pp-b.ou{background:#fff;color:#dc2626;border:1px solid #fecaca}
+.pp-b:disabled{opacity:.5}
+.pp-g{display:grid;gap:14px}.pp-g2{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.pp-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp-c{background:#fff;border:1px solid #ededed;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pp-ct{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pp-ct b{font-size:14.5px;font-weight:600}.pp-ct small{font-size:12.5px;color:#8a8a8a}
+.pp-sec{font-size:14.5px;font-weight:600;color:#0a0a0a;margin:30px 0 12px;letter-spacing:-.01em}
+.pp-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.pp-k{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #ededed;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pp-k:hover{border-color:#d4d4d4}.pp-k b{font-size:26px;font-weight:650;letter-spacing:-.03em;line-height:1}.pp-k span{font-size:13px;color:#737373}
+.pp-k .pp-agi{width:32px;height:32px;border-radius:9px}
+.pp-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:14px;padding:13px 4px;border-top:1px solid #f2f2f2}
+.pp-row:first-child{border-top:0}.pp-row>div{flex:1;min-width:0}
+.pp-rt{font-size:14.5px;font-weight:550;color:#0a0a0a;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-rs{font-size:13px;color:#737373;margin-top:2px;display:block}
+.pp-tag{font-size:12px;font-weight:500;padding:3px 9px 3px 8px;border-radius:99px;background:#f5f5f5;color:#525252;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pp-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.pp-tag.g{background:#ecfdf3;color:#067647}.pp-tag.a{background:#fff6ed;color:#c4320a}.pp-tag.r{background:#fef3f2;color:#d92d20}.pp-tag.p{background:#f4f3ff;color:#5925dc}.pp-tag.b{background:#eef1fe;color:#2541d4}
+.pp-tag.n::before{display:none}
+.pp-ag{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #ededed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:170px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:border-color .15s,transform .15s}
+.pp-ag:hover{border-color:#d4d4d4;transform:translateY(-1px)}
+.pp-agh{display:flex;align-items:center;gap:12px}.pp-agi{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--t,#f5f5f5);color:var(--c,#0a0a0a)}
+.pp-agh b{font-size:14.5px;font-weight:600;display:block}.pp-agh small{font-size:12.5px;color:#8a8a8a}
+.pp-agt{font-size:14px;line-height:1.45;color:#262626;flex:1;font-weight:500}.pp-agf{font-size:12.5px;color:#8a8a8a;display:flex;justify-content:space-between;align-items:center}
+.pp-at{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #f2f2f2}.pp-at:first-child{border-top:0;padding-top:2px}
+.pp-dot{width:8px;height:8px;border-radius:50%;flex:none;align-self:flex-start;margin-top:7px}
+.pp-at b{font-size:14.5px;font-weight:550;display:block}.pp-at p{margin:2px 0 0;font-size:13px;color:#737373;line-height:1.45}.pp-at>div{flex:1;min-width:0}
+.pp-at .pp-b{height:32px;font-size:12.5px;padding:0 12px}
+.pp-tb{display:inline-flex;gap:2px;background:#f2f2f2;border-radius:11px;padding:3px;margin-bottom:16px;overflow-x:auto;max-width:100%;box-sizing:border-box}
+.pp-tb button{all:unset;cursor:pointer;padding:7px 13px;font-size:13px;font-weight:500;color:#737373;border-radius:8px;white-space:nowrap}
+.pp-tb button.on{color:#0a0a0a;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pp-tbl{width:100%;border-collapse:collapse}.pp-tbl th{text-align:left;font-size:12.5px;color:#8a8a8a;font-weight:500;padding:4px 12px 10px}
+.pp-tbl td{padding:13px 12px;border-top:1px solid #f2f2f2;font-size:14px;vertical-align:middle;color:#404040}.pp-tbl tr{cursor:pointer}.pp-tbl tbody tr:hover td{background:#fafafa}
+.pp-tbl td b{font-weight:550;color:#0a0a0a}
+.pp-vz{text-align:center;padding:44px 20px;color:#737373;font-size:14px}.pp-vz b{display:block;color:#0a0a0a;font-size:15.5px;margin-bottom:4px;font-weight:600}
+.pp-f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.pp-f>span{font-size:13px;font-weight:500;color:#404040}
+.pp-f input,.pp-f select,.pp-f textarea{font:inherit;font-size:14px;border:1px solid #e5e5e5;border-radius:10px;padding:9px 12px;background:#fff;color:#0a0a0a;outline:none;box-sizing:border-box;width:100%;min-width:0}
+.pp-f input:focus,.pp-f select:focus,.pp-f textarea:focus,.pp-ed:focus{border-color:#2541d4;box-shadow:0 0 0 3px rgba(37,65,212,.12)}
+.pp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pp-edw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.pp-tt{all:unset;width:100%;font-size:30px;font-weight:650;letter-spacing:-.035em;line-height:1.2;color:#0a0a0a;margin-bottom:14px}
+.pp-tt::placeholder{color:#c4c4c4}
+.pp-tl{display:flex;gap:2px;flex-wrap:wrap;padding:6px;border:1px solid #ededed;border-bottom:0;border-radius:14px 14px 0 0;background:#fff}
+.pp-tl button{all:unset;cursor:pointer;height:30px;min-width:30px;padding:0 9px;border-radius:7px;font-size:13px;font-weight:500;color:#525252;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+.pp-tl button:hover{background:#f5f5f5;color:#0a0a0a}.pp-tl .rec{color:#d92d20;background:#fef3f2}
+.pp-ed{min-height:440px;background:#fff;border:1px solid #ededed;border-radius:0 0 14px 14px;padding:22px 24px;font-size:15.5px;line-height:1.7;outline:none;color:#262626}
+.pp-ed:empty::before{content:attr(data-ph);color:#a3a3a3}.pp-ed h3{font-size:17px;font-weight:600;margin:18px 0 6px;letter-spacing:-.01em}.pp-ed blockquote{margin:12px 0;padding:10px 14px;border-radius:10px;background:#f5f7ff;color:#2541d4}
+.pp-inf{font-size:12.5px;color:#a3a3a3;margin-top:10px}
+.pp-chs{display:flex;gap:6px;flex-wrap:wrap}.pp-chs button{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:6px 11px;border-radius:99px;border:1px solid #e5e5e5;background:#fff;color:#404040}
+.pp-chs button:hover{border-color:#d4d4d4}.pp-chs button.on{background:#eef1fe;color:#2541d4;border-color:#c7d0fb}
+.pp-nts{columns:3 280px;column-gap:14px}.pp-nt{all:unset;box-sizing:border-box;cursor:pointer;break-inside:avoid;display:block;width:100%;background:#fff;border:1px solid #ededed;border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pp-nt:hover{border-color:#d4d4d4}.pp-nt b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:6px;letter-spacing:-.01em}.pp-nt p{margin:0;font-size:13.5px;line-height:1.5;color:#525252;white-space:pre-line}
+.pp-ntf{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}.pp-ntf small{font-size:12px;color:#a3a3a3;margin-left:auto}
+.pp-ck{display:flex;align-items:center;gap:10px;padding:5px 0}.pp-ck input[type=checkbox]{width:17px;height:17px;accent-color:#2541d4}.pp-ck input[type=text]{flex:1;border:0;border-bottom:1px solid #f2f2f2;border-radius:0;padding:6px 2px;font:inherit;font-size:14px;outline:none;background:none}
+.pp-ty{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.pp-ty button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #ededed;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+.pp-ty button:hover{border-color:#2541d4}.pp-ty b{font-size:14px;font-weight:600}.pp-ty small{font-size:12.5px;color:#8a8a8a;line-height:1.35}
+.pp-ty button.au{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.pp-ty button.au small{color:#a3a3a3}.pp-ty button.au .pp-agi{background:#262626;color:#fff}
+.pp-ty .pp-agi{width:34px;height:34px;border-radius:10px}
+.pp-prz{font-size:13px;padding:10px 12px;border-radius:10px;margin:2px 0 14px;background:#f5f5f5;color:#404040}.pp-prz.cur{background:#fff6ed;color:#c4320a}.pp-prz.ok{background:#ecfdf3;color:#067647}
+.pp-stp{display:flex;gap:4px;margin-top:9px;max-width:260px}.pp-stp i{flex:1;height:4px;border-radius:2px;background:#ededed}.pp-stp i.on{background:#2541d4}
+.pp-mw{position:fixed;inset:0;background:rgba(10,10,10,.35);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:9000;padding:20px}
+.pp-md{background:#fff;border-radius:20px;width:min(600px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.pp-md.lg{width:min(900px,100%)}
+.pp-mh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 0}.pp-mh h2{font-weight:650;font-size:21px;letter-spacing:-.03em;margin:2px 0 0}
+.pp-mb{padding:18px 24px 22px}.pp-mf{display:flex;gap:8px;justify-content:flex-end;padding:0 24px 22px;flex-wrap:wrap}
+.pp-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#737373}.pp-x:hover{background:#f5f5f5;color:#0a0a0a}
+.pp-rcb{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:#f5f7ff;margin-bottom:16px}
+.pp-rcb .pp-b{flex:none}.pp-rcb span{font-size:13px;color:#404040;line-height:1.45}
+.pp-pulse{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:pppu 1.4s infinite}
+@keyframes pppu{0%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+@media (prefers-reduced-motion:reduce){.pp-pulse{animation:none}}
+.pp-tls{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.pp-tls img{height:180px;border-radius:10px;border:1px solid #ededed}
+.pp-ag2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pp-age{display:flex;gap:14px;padding:12px 0;border-top:1px solid #f2f2f2;align-items:center}.pp-age:first-child{border-top:0}
+.pp-agd{width:46px;height:46px;flex:none;text-align:center;border-radius:12px;background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pp-agd b{display:block;font-size:17px;font-weight:650;line-height:1;letter-spacing:-.02em}.pp-agd small{font-size:10.5px;color:#8a8a8a;margin-top:2px}
+.pp-age>div:last-child b{font-size:14.5px;font-weight:550;display:block}.pp-age>div:last-child small{font-size:13px;color:#737373}
+.pp-bn{display:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0a0a0a;color:#fff;font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999;max-width:90vw}
+#toast.on,#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pp-i{display:block;flex:none}
+.pp-tag .pp-i,.pp-nt b .pp-i{display:inline-block}
+[hidden]{display:none!important}
+@media (max-width:960px){
+ .pp{grid-template-columns:1fr}.pp-sd{display:none}
+ .pp-tp{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid #ededed;position:sticky;top:0;z-index:50}
+ .pp-tp img{width:28px;height:28px;border-radius:8px}.pp-tp b{font-size:15px;font-weight:600;flex:1}
+ .pp-tp button{all:unset;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#0a0a0a}
+ #toast{bottom:92px}
+ .pp-mn{padding:20px 16px 100px}.pp-h1{font-size:26px}
+ .pp-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pp-g2,.pp-g3,.pp-g4,.pp-ag2{grid-template-columns:1fr}.pp-edw{grid-template-columns:1fr}
+ .pp-tbl thead{display:none}.pp-tbl td.hm{display:none}.pp-tt{font-size:25px}.pp-ed{min-height:300px;padding:16px}
+ .pp-bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #ededed;padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:60}
+ .pp-bn button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:#8a8a8a;padding:6px 0;min-height:44px;justify-content:center;position:relative}
+ .pp-bn button.on{color:#2541d4}.pp-bn em{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:600;background:#2541d4;color:#fff;border-radius:99px;padding:0 5px}
+ .pp-md{border-radius:20px 20px 0 0;max-height:92dvh;align-self:flex-end}.pp-mw{padding:0}
+}`;
+
+/* ---------- carregar ---------- */
+async function ppCarregar(){const [a,b,c]=await Promise.all([sb.rpc("pastor_ver",{tok:TOKP}).catch(()=>({})),sb.rpc("pastor_extra",{tok:TOKP}).catch(()=>({})),sb.rpc("pastor_producao",{tok:TOKP}).catch(()=>({}))]);
+ PA=(a&&a.data)||{};PAX=(b&&b.data)||PAX||{};PP.V=Array.isArray(c&&c.data)?c.data:(PP.V||[]);PP.hojeI=PA.hoje||hojeISO();PP.sync=new Date()}
+
+async function pastorApp2(){document.body.className="pp-body";document.title="PIB Cuiabá · Área do pastor";
+ if(!document.getElementById("ppFonts")){const l=document.createElement("link");l.id="ppFonts";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";document.head.appendChild(l)}
+ document.querySelectorAll('style,link[rel="stylesheet"]').forEach(e=>e.remove());const s=document.createElement("style");s.id="ppCss";s.textContent=PP_CSS;document.head.appendChild(s);
+ [...document.body.children].forEach(e=>{if(e.tagName!="SCRIPT"&&!["toast","md"].includes(e.id)&&!String(e.id||"").startsWith("pp"))e.style.display="none"});
+ const w=document.createElement("div");w.id="ppRoot";document.body.appendChild(w);
+ w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Carregando…</b></div>';
+ await ppCarregar();if(!PA.pastor){w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Esse link não vale mais.</b>Peça um link novo para a Comunicação.</div>';return}
+ ppDraw();setInterval(async()=>{if(document.hidden||PP.ed||PP.nota||document.querySelector(".pp-mw"))return;await ppCarregar();ppDraw(true)},60000);
+ ppAvisarLembretes();setInterval(ppAvisarLembretes,60000)}
+
+/* ---------- moldura ---------- */
+function ppBadge(k){if(k=="solic"){const n=ppTelasPend().length+ppParaAprovar().length;return n}if(k=="agentes"){return ppAgentes().reduce((s,a)=>s+a.itens.filter(i=>i.u).length,0)}return 0}
+function ppDraw(silencio){const r=document.getElementById("ppRoot");const nm=((PA.pastor.tit||"")+" "+PA.pastor.n).trim(),ini=String(PA.pastor.n||"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ const y=silencio?scrollY:0;
+ r.innerHTML=`<div class="pp"><aside class="pp-sd"><div class="pp-br"><img src="${SYMD}" alt=""><div><b>Área do pastor</b><small>PIB Cuiabá</small></div></div>
+ <nav class="pp-nv" aria-label="Seções">${PP_NAV.map(([k,l])=>{const n=ppBadge(k);return `<button class="${PP.tab==k?"on":""}" data-pt="${k}">${ppI(k)}${l}${n?`<em>${n}</em>`:""}</button>`}).join("")}</nav>
+ <div class="pp-me"><span class="pp-av">${esc(ini)}</span><div><b>${esc(nm)}</b><button id="ppSair">Trocar de pastor</button></div></div></aside>
+ <div><header class="pp-tp"><img src="${SYMD}" alt=""><b>${esc(nm)}</b><button data-pt="agentes" aria-label="Agentes">${ppI("agentes",20)}</button></header>
+ <main class="pp-mn"><div class="pp-wr" id="ppM"></div></main></div>
+ <nav class="pp-bn" aria-label="Seções">${PP_NAV.filter(([k])=>k!="agentes").map(([k,l])=>{const n=ppBadge(k);return `<button class="${PP.tab==k?"on":""}" data-pt="${k}">${ppI(k,20)}${l}${n?`<em>${n}</em>`:""}</button>`}).join("")}</nav></div>`;
+ r.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>ppIr(b.dataset.pt));
+ r.querySelector("#ppSair").onclick=()=>{lsS(PA_LS,null);location.href=location.pathname+"?pastores"};
+ const m=r.querySelector("#ppM");
+ ({inicio:ppInicio,minist:ppMinist,notas:ppNotas,solic:ppSolic,agenda:ppAgenda,agentes:ppAgentesTela})[PP.tab](m);
+ if(silencio)scrollTo(0,y)}
+function ppIr(t,extra){PP.tab=t;PP.ed=null;PP.nota=null;Object.assign(PP,extra||{});ppDraw();scrollTo(0,0)}
+
+/* ---------- dados derivados ---------- */
+const ppTelasPend=()=>(PAX.telas||[]).filter(t=>(t.st||"aprovacao")=="aprovacao");
+const ppParaAprovar=()=>(PP.V||[]).filter(x=>x.meu&&String(x.s||"").toLowerCase()=="aprovação");
+function ppEtapa(s){s=String(s||"").toLowerCase();
+ if(!s||s=="entrada")return {n:0,l:"Recebido",c:"b"};if(s=="aprovação")return {n:3,l:"Para você aprovar",c:"p"};if(s=="ajuste")return {n:2,l:"Em ajuste",c:"r"};
+ if(s=="aprovado"||s=="concluído")return {n:4,l:"Concluído",c:"g"};return {n:2,l:"Em produção",c:"a"}}
+function ppMeusPedidos(){const L=(PAX.pedidos||[]).map(p=>({t:p.t,f:p.f,d:p.d,rec:p.rec,s:p.s}));
+ (PP.V||[]).filter(x=>x.meu).forEach(x=>{if(!L.some(p=>p.t&&x.n&&String(x.n).toLowerCase().includes(String(p.t).toLowerCase().slice(0,18))))L.push({t:x.n,f:x.c,d:x.d,s:x.s,r:x.r})});return L}
+function ppNotasL(){return (PA.notas||[]).map(ppNotaLer)}
+
+/* ---------- agentes ministeriais: leem os dados do pastor e da igreja ---------- */
+function ppAgentes(){const hj=ppHoje(),w=D(hj).getDay(),hr=new Date().getHours(),M=PA.minist||[],P=ppMeusPedidos(),N=ppNotasL(),E=PA.eventos||[],C=PA.cultos||[];
+ const temPed=(f,d)=>P.some(p=>String(p.f||"").toLowerCase().includes(f)&&(!d||p.d==d));
+ /* Logística */
+ const lo=[];
+ M.filter(x=>x.data&&ppDias(x.data)>=0&&ppDias(x.data)<=9).forEach(x=>{if(!temPed("tela",x.data))lo.push({u:ppDias(x.data)<=3,t:`Telas para “${x.titulo||"sua ministração"}”`,d:`Pregação ${ppData(x.data)}${x.culto?" · "+x.culto:""}. Ainda não há pedido de telas. A Comunicação pede o esboço até sexta.`,a:["Pedir telas","telas",{minist:x.id}]})});
+ if(w>=1&&w<=3&&!(w==3&&hr>=12))lo.push({u:w==3,t:"Avisos do PIB News fecham quarta, 12h",d:w==3?"Último dia para mandar avisos do boletim desta semana.":"Se tiver algum aviso para a igreja, mande até quarta ao meio-dia.",a:["Mandar aviso","pibnews"]});
+ E.filter(e=>ppDias(e.d)>=0&&ppDias(e.d)<=14).slice(0,3).forEach(e=>{if(!P.some(p=>String(p.t||"").toLowerCase().includes(String(e.n||"").toLowerCase().slice(0,12))))lo.push({u:false,t:`${e.n} · ${ppData(e.d)}`,d:`Faltam ${ppDias(e.d)} dias. Precisa de som, microfone, projetor ou cobertura? Equipamentos se pedem com 3 dias.`,a:["Pedir equipamento","equip",{d:e.d,local:e.local||""}]})});
+ /* Gestão */
+ const ge=[];const tp=ppTelasPend(),pa=ppParaAprovar();
+ if(tp.length)ge.push({u:true,t:`${tp.length} conjunto${tp.length>1?"s":""} de telas para aprovar`,d:"A Comunicação mandou as telas. Aprove ou peça ajuste antes do culto.",a:["Ver telas","#telas"]});
+ if(pa.length)ge.push({u:true,t:`${pa.length} pedido${pa.length>1?"s":""} esperando sua aprovação`,d:pa.slice(0,2).map(x=>x.n).join(" · "),a:["Acompanhar","#andamento"]});
+ (PP.V||[]).filter(x=>x.meu&&x.d&&x.d<hj&&ppEtapa(x.s).n<4).slice(0,3).forEach(x=>ge.push({u:true,t:`Atrasado: ${x.n}`,d:`O prazo era ${ppData(x.d)}. Status: ${ppEtapa(x.s).l.toLowerCase()}.`,a:["Acompanhar","#andamento"]}));
+ N.filter(n=>n.meta.lem&&n.meta.lem.slice(0,10)<=hj&&!n.meta.feito).slice(0,4).forEach(n=>ge.push({u:true,t:`Lembrete: ${n.t||"nota"}`,d:`${n.meta.lem.slice(0,10)<hj?"Venceu em ":"Hoje, "}${n.meta.lem.slice(0,10)<hj?ppData(n.meta.lem.slice(0,10)):n.meta.lem.slice(11,16)}.`,a:["Abrir nota","#nota",{id:n.id}]}));
+ const pend=N.reduce((s,n)=>s+(n.meta.ck||[]).filter(c=>!c.f).length,0);if(pend)ge.push({u:false,t:`${pend} ${pend>1?"itens":"item"} de checklist em aberto`,d:"Nas suas notas com lista de tarefas.",a:["Ver notas","#notas"]});
+ M.filter(x=>x.st!="enviado"&&x.data&&ppDias(x.data)>=0&&ppDias(x.data)<=7).forEach(x=>ge.push({u:ppDias(x.data)<=2,t:`Rascunho: ${x.titulo||"sem título"}`,d:`É para ${ppData(x.data)} e ainda não foi enviado para a Comunicação.`,a:["Abrir","#minist",{id:x.id}]}));
+ /* Estratégia */
+ const es=[];const env=M.filter(x=>x.st=="enviado"&&x.data&&ppDias(x.data)<=0&&ppDias(x.data)>=-21);
+ env.slice(0,2).forEach(x=>{if(!P.some(p=>/reels|recorte|v[ií]deo/i.test(String(p.f||"")+" "+String(p.t||""))&&String(p.t||"").toLowerCase().includes(String(x.titulo||"").toLowerCase().slice(0,10))))es.push({u:false,t:`Transformar “${x.titulo}” em conteúdo`,d:"Uma ministração pregada rende um recorte em Reels e um carrossel com os pontos principais durante a semana.",a:["Pedir recorte","video",{t:x.titulo,tipo:"Recorte da ministração"}]})});
+ E.filter(e=>ppDias(e.d)>=15&&ppDias(e.d)<=35).slice(0,2).forEach(e=>{if(!P.some(p=>String(p.t||"").toLowerCase().includes(String(e.n||"").toLowerCase().slice(0,12))))es.push({u:false,t:`Divulgar ${e.n} agora`,d:`Faltam ${ppDias(e.d)} dias. Eventos pedem 3 semanas de divulgação para encher.`,a:["Pedir divulgação","evento",{t:e.n,d:e.d}]})});
+ const ult=M.filter(x=>x.data&&ppDias(x.data)<=0&&ppDias(x.data)>=-60);const livros=ult.map(x=>String(x.base||"").replace(/[\d:,.\-–\s]+$/,"").trim()).filter(Boolean);
+ const rep=livros.find((l,i)=>livros.indexOf(l)!=i);if(rep)es.push({u:false,t:`Série em ${rep}?`,d:`Você pregou mais de uma vez em ${rep} nos últimos 60 dias. Uma série com identidade visual própria ajuda a igreja a acompanhar.`,a:["Pedir identidade da série","arte",{t:"Série em "+rep}]});
+ const fut=C.filter(c=>ppDias(c.d)>=0&&ppDias(c.d)<=14).length,ag=M.filter(x=>x.data&&ppDias(x.data)>=0).length;if(fut&&!ag)es.push({u:false,t:"Planeje as próximas pregações",d:`Há ${fut} cultos nos próximos 14 dias e nenhuma ministração agendada. Comece um esboço com título e texto-base.`,a:["Nova ministração","#novamin"]});
+ /* TI */
+ const ti=[];const inst=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ if(!inst)ti.push({u:false,t:"Instale o app no celular e no computador",d:"Abre direto, sem procurar o link no WhatsApp. No celular: compartilhar › Adicionar à tela de início. No Chrome do computador: ícone de instalar na barra de endereço.",a:PP.inst?["Instalar agora","#instalar"]:null});
+ if("Notification" in window&&Notification.permission!="granted")ti.push({u:false,t:"Ative os avisos dos lembretes",d:"Com os avisos ligados, o app avisa na hora do lembrete das suas notas enquanto estiver aberto.",a:["Ativar avisos","#avisos"]});
+ if(!(window.SpeechRecognition||window.webkitSpeechRecognition))ti.push({u:false,t:"Ditado por voz indisponível neste navegador",d:"Para falar em vez de digitar, use o Google Chrome ou o Safari atualizado."});
+ ti.push({u:false,t:"Seu link é pessoal",d:`Suas notas são só suas. Não repasse este link. Última sincronização às ${PP.sync?PP.sync.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"--"}.`});
+ return [{k:"log",n:"Logística",s:"Cultos, telas, equipamentos e prazos",itens:lo,vz:"Nenhum prazo apertando nesta semana."},
+  {k:"ges",n:"Gestão",s:"Aprovações, atrasos, lembretes e tarefas",itens:ge,vz:"Tudo em dia. Nada esperando por você."},
+  {k:"est",n:"Estratégia",s:"Conteúdo, séries e divulgação",itens:es,vz:"Sem sugestões novas por enquanto."},
+  {k:"ti",n:"TI",s:"App, avisos e acesso",itens:ti,vz:"O app está em ordem."}]}
+function ppAcao(a){if(!a)return;const [,k,x]=a;
+ if(k=="#telas")return ppIr("solic",{sol:"telas"});if(k=="#andamento")return ppIr("solic",{sol:"andamento"});if(k=="#notas")return ppIr("notas");
+ if(k=="#nota"){PP.tab="notas";PP.nota=ppNotasL().find(n=>String(n.id)==String(x.id))||null;return ppDraw()}
+ if(k=="#minist"){PP.tab="minist";PP.ed=(PA.minist||[]).find(m=>String(m.id)==String(x.id))||null;return ppDraw()}
+ if(k=="#novamin"){PP.tab="minist";PP.ed={};return ppDraw()}
+ if(k=="#avisos"){Notification.requestPermission().then(()=>ppDraw(true));return}
+ if(k=="#instalar"){if(PP.inst){PP.inst.prompt();PP.inst=null}return}
+ ppPedido(k,x||{})}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();PP.inst=e});
+
+/* ---------- Início ---------- */
+function ppInicio(m){const h=new Date().getHours(),A=ppAgentes(),urg=A.flatMap(a=>a.itens.filter(i=>i.u).map(i=>({...i,ag:a})));
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div><h1 class="pp-h1">${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}, ${esc(ppNome())}.</h1><p class="pp-ld">Seus agentes leram a semana e separaram o que precisa de você.</p></div></div>
+ ${ppKpis()}<div class="pp-c"><div class="pp-ct"><b>Precisa da sua atenção</b><small>${urg.length?urg.length+" "+(urg.length>1?"itens":"item"):"nada pendente"}</small></div>
+ ${urg.length?urg.slice(0,6).map((i,n)=>ppItem(i,"u"+n,i.ag.n)).join(""):'<p class="pp-rs" style="margin:0">Nada urgente agora. Bom momento para escrever ou orar.</p>'}</div>
+ <div class="pp-sec">Agentes ministeriais</div>
+ <div class="pp-g pp-g4">${A.map(a=>`<button class="pp-ag" data-ag="${a.k}"><div class="pp-agh">${ppIc(a.k)}<div><b>${a.n}</b><small>${a.itens.length?a.itens.length+" "+(a.itens.length>1?"pontos":"ponto"):"em dia"}</small></div></div><div class="pp-agt">${esc(a.itens[0]?a.itens[0].t:a.vz)}</div><div class="pp-agf"><span>${a.s}</span>${ppI("seta",14)}</div></button>`).join("")}</div>`;
+ ppLigarItens(m,urg.slice(0,6));m.querySelectorAll("[data-kp]").forEach(k=>k.onclick=()=>{const v=k.dataset.kp;if(v=="aprovar")ppIr("solic",{sol:ppTelasPend().length?"telas":"andamento"});else if(v=="andamento")ppIr("solic",{sol:"andamento"});else if(v=="notas")ppIr("notas",{fil:"lem"});else ppIr("minist")});m.querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>ppIr("agentes",{agF:b.dataset.ag}))}
+function ppItem(i,id,rot){const cor=i.u?"#a3262f":"#c9a96e";return `<div class="pp-at"><span class="pp-dot" style="background:${cor}"></span><div><b>${esc(i.t)}</b><p>${esc(i.d||"")}${rot?` <span class="pp-tag" style="margin-left:4px">${esc(rot)}</span>`:""}</p></div>${i.a?`<button class="pp-b sec" data-it="${id}">${esc(i.a[0])}</button>`:""}</div>`}
+function ppLigarItens(m,L){m.querySelectorAll("[data-it]").forEach(b=>{const n=+b.dataset.it.replace(/\D/g,"");const i=L[n];if(i)b.onclick=()=>ppAcao(i.a)})}
+
+function ppKpis(){const hj=ppHoje(),apr=ppTelasPend().length+ppParaAprovar().length,and=ppMeusPedidos().filter(p=>ppEtapa(p.s).n<4).length,
+ lem=ppNotasL().filter(n=>n.meta.lem&&n.meta.lem.slice(0,10)<=hj&&!n.meta.feito).length,pr=(PA.minist||[]).filter(x=>x.data&&ppDias(x.data)>=0).sort((a,b)=>a.data.localeCompare(b.data))[0];
+ return `<div class="pp-kpi"><button class="pp-k" data-kp="aprovar">${ppIc("ok",17).replace("--c:#0a0a0a;--t:#f5f5f5","--c:#5925dc;--t:#f4f3ff")}<b>${apr}</b><span>para você aprovar</span></button>
+ <button class="pp-k" data-kp="andamento">${ppIc("solic",17)}<b>${and}</b><span>pedidos em andamento</span></button>
+ <button class="pp-k" data-kp="notas">${ppIc("sino",17)}<b>${lem}</b><span>lembretes para hoje</span></button>
+ <button class="pp-k" data-kp="minist">${ppIc("minist",17)}<b>${pr?D(pr.data).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".",""):"—"}</b><span>${pr?"próxima pregação":"nenhuma pregação agendada"}</span></button></div>`}
+/* ---------- Agentes ---------- */
+function ppAgentesTela(m){const A=ppAgentes();
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Agentes ministeriais</div><h1 class="pp-h1">Quem cuida da sua semana</h1><p class="pp-ld">Quatro agentes leem a agenda da igreja, suas ministrações, notas e pedidos, e apontam o que fazer. Eles sugerem; você decide.</p></div></div>
+ <div class="pp-ag2">${A.map((a,ai)=>`<div class="pp-c" id="ag-${a.k}"><div class="pp-agh" style="margin-bottom:16px">${ppIc(a.k)}<div><b>Agente de ${a.n}</b><small>${a.s}</small></div></div>
+ ${a.itens.length?a.itens.map((i,n)=>ppItem(i,`a${ai}x${n}`)).join(""):`<p class="pp-rs" style="margin:0">${a.vz}</p>`}</div>`).join("")}</div>`;
+ m.querySelectorAll("[data-it]").forEach(b=>{const [ai,n]=b.dataset.it.slice(1).split("x").map(Number);const i=A[ai].itens[n];if(i)b.onclick=()=>ppAcao(i.a)});
+ if(PP.agF){const e=m.querySelector("#ag-"+PP.agF);PP.agF=null;if(e)setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),50)}}
+
+/* ---------- Ministrações ---------- */
+function ppMinist(m){if(PP.ed)return ppMinEd(m);const L=(PA.minist||[]).slice().sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Ministrações</div><h1 class="pp-h1">Suas pregações</h1><p class="pp-ld">Escreva o esboço aqui. Ao enviar, a Comunicação recebe o texto para montar as telas e o conteúdo da semana.</p></div><button class="pp-b pri" id="ppNovaM">${ppI("plus",16)}Nova ministração</button></div>
+ <div class="pp-c" style="padding:8px 8px 4px">${L.length?`<table class="pp-tbl"><thead><tr><th>Título</th><th>Culto</th><th>Data</th><th class="hm">Texto-base</th><th>Status</th></tr></thead><tbody>${L.map(x=>`<tr data-mi="${esc(x.id)}"><td><b>${esc(x.titulo||"Sem título")}</b></td><td class="hm">${esc(x.culto||"—")}</td><td>${x.data?ppData(x.data):"—"}</td><td class="hm">${esc(x.base||"—")}</td><td><span class="pp-tag ${x.st=="enviado"?"g":""}">${x.st=="enviado"?"Enviada":"Rascunho"}</span></td></tr>`).join("")}</tbody></table>`
+ :'<div class="pp-vz"><b>Nenhuma ministração ainda</b>Comece com o título, o culto e o texto-base.</div>'}</div>`;
+ m.querySelector("#ppNovaM").onclick=()=>{PP.ed={};ppDraw()};m.querySelectorAll("[data-mi]").forEach(r=>r.onclick=()=>{PP.ed=(PA.minist||[]).find(x=>String(x.id)==r.dataset.mi);ppDraw()})}
+function ppMinEd(m){const x=PP.ed;const cu=String(x.culto||"");const tipo=/^Evento/.test(cu)?"Evento":/^Estudo/.test(cu)?"Estudo":/^Outro/.test(cu)?"Outro":"Culto";
+ const prox=(PA.cultos||[]).filter(c=>ppDias(c.d)>=0).slice(0,8);const opts=[...new Set([...PP_CULTOS,...prox.map(c=>c.nome+(c.h?" "+c.h:""))])];
+ m.innerHTML=`<div class="pp-hd" style="margin-bottom:18px"><button class="pp-b gh" id="meBk">${ppI("back",16)}Ministrações</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pp-b sec" id="meS">Salvar rascunho</button><button class="pp-b pri" id="meE">${x.st=="enviado"?"Salvar e reenviar":"Enviar para a Comunicação"}</button></div></div>
+ <div class="pp-edw"><div><input class="pp-tt" id="meT" placeholder="Título da mensagem" value="${esc(x.titulo||"")}">
+ <div class="pp-tl">${[["b","<b>N</b>"],["i","<i>I</i>"],["h","Subtítulo"],["ul","• Lista"],["ol","1. Lista"],["q","Citação"]].map(([k,l])=>`<button data-fx="${k}" type="button">${l}</button>`).join("")}<button type="button" id="meMic" style="margin-left:auto">${ppI("mic",15)}Ditar</button></div>
+ <div class="pp-ed" id="meX" contenteditable="true" data-ph="Desenvolvimento: introdução, pontos principais, ilustrações, aplicação e apelo…">${x.texto||""}</div><div class="pp-inf" id="meInf">${x.em?"Salvo em "+esc(x.em):"Salva sozinha enquanto você escreve."}</div></div>
+ <aside class="pp-c"><div class="pp-f"><span>Tipo</span><div class="pp-chs" id="meTp">${["Culto","Evento","Estudo","Outro"].map(t=>`<button type="button" class="${t==tipo?"on":""}" data-v="${t}">${t}</button>`).join("")}</div></div>
+ <div class="pp-f" id="meCw" ${tipo=="Culto"?"":"hidden"}><span>Qual culto</span><select id="meC"><option value="">Escolha o culto</option>${opts.map(o=>`<option ${o==cu?"selected":""}>${esc(o)}</option>`).join("")}</select></div>
+ <div class="pp-f" id="meOw" ${tipo=="Culto"?"hidden":""}><span>Nome do ${tipo.toLowerCase()}</span><input id="meO" value="${esc(tipo=="Culto"?"":cu.replace(/^(Evento|Estudo|Outro):\s*/,""))}" placeholder="Ex.: Encontro de Casais"></div>
+ <div class="pp-f"><span>Data</span><input type="date" id="meD" value="${esc(x.data||"")}"></div>
+ <div class="pp-f"><span>Texto-base</span><input id="meB" value="${esc(x.base||"")}" placeholder="Ex.: Lucas 14:15-24"></div>
+ <div class="pp-f"><span>Arquivo (Drive, PDF ou slides)</span><input id="meA" value="${esc(x.arq||"")}" placeholder="https://"></div>
+ <div class="pp-f" style="margin:0"><span>Status</span><div><span class="pp-tag ${x.st=="enviado"?"g":""}">${x.st=="enviado"?"Enviada para a Comunicação":"Rascunho"}</span></div></div>
+ ${x.id?`<button class="pp-b sec" id="meTl" style="width:100%;justify-content:center;margin-top:16px">${ppI("tela",16)}Pedir telas desta ministração</button>`:""}</aside></div>`;
+ let tipoSel=tipo;m.querySelectorAll("#meTp button").forEach(b=>b.onclick=()=>{tipoSel=b.dataset.v;m.querySelectorAll("#meTp button").forEach(z=>z.classList.toggle("on",z==b));$("#meCw").hidden=tipoSel!="Culto";$("#meOw").hidden=tipoSel=="Culto";const s=$("#meOw span");if(s)s.textContent="Nome do "+tipoSel.toLowerCase();auto()});
+ const ed=$("#meX");m.querySelectorAll("[data-fx]").forEach(b=>b.onmousedown=e=>{e.preventDefault();const k=b.dataset.fx;if(k=="b")document.execCommand("bold");if(k=="i")document.execCommand("italic");if(k=="h")document.execCommand("formatBlock",false,"h3");if(k=="ul")document.execCommand("insertUnorderedList");if(k=="ol")document.execCommand("insertOrderedList");if(k=="q")document.execCommand("formatBlock",false,"blockquote")});
+ const culto=()=>tipoSel=="Culto"?$("#meC").value:($("#meO").value.trim()?tipoSel+": "+$("#meO").value.trim():tipoSel);
+ let tm=null;const salvar=async st=>{const d={id:x.id||undefined,titulo:$("#meT").value.trim(),data:$("#meD").value,culto:culto(),base:$("#meB").value.trim(),texto:ed.innerHTML.slice(0,50000),arq:$("#meA").value.trim(),st:st||x.st||"rascunho"};
+  if(!d.titulo&&!ed.innerText.trim())return false;try{const {data,error}=await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"minist",d});if(error)throw error;x.id=data&&data.id||x.id;Object.assign(x,d,{id:x.id});$("#meInf").textContent="Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});return true}catch(e){toast(e.message||"Não salvou");$("#meInf").textContent="Não salvou. Verifique a internet.";return false}};
+ const auto=()=>{clearTimeout(tm);$("#meInf").textContent="Salvando…";tm=setTimeout(()=>salvar(),1600)};ed.oninput=auto;["meT","meD","meB","meA","meO"].forEach(i=>{const e=$("#"+i);if(e)e.oninput=auto});$("#meC").onchange=auto;
+ $("#meMic").onclick=()=>ppDitar($("#meMic"),t=>{ed.focus();document.execCommand("insertText",false,t+" ");auto()});
+ $("#meBk").onclick=async()=>{clearTimeout(tm);ppDitarParar();await salvar();await ppCarregar();PP.ed=null;ppDraw()};
+ $("#meS").onclick=async()=>{clearTimeout(tm);if(await salvar("rascunho"))toast("Rascunho salvo")};
+ $("#meE").onclick=async()=>{clearTimeout(tm);if(!$("#meT").value.trim())return toast("Coloque um título");if(await salvar("enviado")){ppDitarParar();await ppCarregar();PP.ed=null;ppDraw();toast("Enviada para a Comunicação")}};
+ const tl=$("#meTl");if(tl)tl.onclick=()=>ppPedido("telas",{minist:x.id})}
+
+/* ---------- Notas ---------- */
+function ppNotas(m){if(PP.nota)return ppNotaEd(m);let N=ppNotasL();const hj=ppHoje();
+ const F=[["todas","Todas"],["fix","Fixadas"],["lem","Com lembrete"],...PP_CAT];
+ N=N.filter(n=>PP.fil=="todas"||(PP.fil=="fix"?n.meta.fix:PP.fil=="lem"?n.meta.lem:n.meta.cat==PP.fil)).sort((a,b)=>(b.meta.fix?1:0)-(a.meta.fix?1:0));
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Bloco de notas</div><h1 class="pp-h1">Notas</h1><p class="pp-ld">Só você vê. Pedidos de oração, visitas, ideias de pregação e reuniões, com lembrete e lista de tarefas.</p></div><button class="pp-b pri" id="ppNovaN">${ppI("plus",16)}Nova nota</button></div>
+ <div class="pp-tb">${F.map(([k,l])=>`<button class="${PP.fil==k?"on":""}" data-fl="${k}">${l}</button>`).join("")}</div>
+ ${N.length?`<div class="pp-nts">${N.map(n=>{const ck=n.meta.ck||[],fe=ck.filter(c=>c.f).length,lem=n.meta.lem,ven=lem&&lem.slice(0,10)<=hj&&!n.meta.feito;const cat=PP_CAT.find(c=>c[0]==n.meta.cat);
+  return `<button class="pp-nt" data-no="${esc(n.id)}"><b>${n.meta.fix?ppI("pin",13)+" ":""}${esc(n.t||"Sem título")}</b>${n.corpo.trim()?`<p>${esc(n.corpo.trim().slice(0,220))}</p>`:""}
+  <div class="pp-ntf">${cat?`<span class="pp-tag">${cat[1]}</span>`:""}${lem?`<span class="pp-tag ${ven?"r":"a"}">${ppI("sino",12)} ${D(lem.slice(0,10)).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".","")} ${lem.slice(11,16)}</span>`:""}${ck.length?`<span class="pp-tag ${fe==ck.length?"g":""}">${fe}/${ck.length}</span>`:""}<small>${esc(n.em||"")}</small></div></button>`}).join("")}</div>`
+ :'<div class="pp-c"><div class="pp-vz"><b>Nenhuma nota aqui</b>Crie uma nota com lembrete para não esquecer uma visita ou um pedido de oração.</div></div>'}`;
+ m.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{PP.fil=b.dataset.fl;ppDraw()});m.querySelector("#ppNovaN").onclick=()=>{PP.nota={meta:{}};ppDraw()};
+ m.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>{PP.nota=ppNotasL().find(n=>String(n.id)==b.dataset.no);ppDraw()})}
+function ppNotaEd(m){const x=PP.nota;const meta=JSON.parse(JSON.stringify(x.meta||{}));meta.ck=meta.ck||[];
+ const desenha=()=>{m.innerHTML=`<div class="pp-hd" style="margin-bottom:18px"><button class="pp-b gh" id="ntBk">${ppI("back",16)}Notas</button><div style="display:flex;gap:8px;flex-wrap:wrap">${x.id?`<button class="pp-b ou" id="ntDel">Apagar</button>`:""}<button class="pp-b pri" id="ntOk">Salvar</button></div></div>
+ <div class="pp-edw"><div><input class="pp-tt" id="ntT" placeholder="Título" value="${esc(x.t||"")}">
+ <div class="pp-tl"><span style="font-size:12px;color:#8a877f;padding:0 6px;align-self:center">Só você vê esta nota</span><button type="button" id="ntMic" style="margin-left:auto">${ppI("mic",15)}Ditar</button></div>
+ <textarea class="pp-ed" id="ntX" style="width:100%;box-sizing:border-box;resize:vertical;font-family:Inter,sans-serif;font-size:15px;line-height:1.65;min-height:300px" placeholder="Escreva aqui…">${esc(x.corpo||"")}</textarea>
+ <div class="pp-c" style="margin-top:16px"><div class="pp-ct"><b>Lista de tarefas</b><small>${meta.ck.filter(c=>c.f).length}/${meta.ck.length}</small></div><div id="ntCk">${meta.ck.map((c,i)=>`<div class="pp-ck"><input type="checkbox" data-cf="${i}" ${c.f?"checked":""} aria-label="Concluído"><input type="text" data-ct="${i}" value="${esc(c.t)}" placeholder="Tarefa"><button class="pp-x" data-cd="${i}" aria-label="Remover tarefa">${ppI("x",14)}</button></div>`).join("")}</div><button class="pp-b gh" id="ntAdd" style="padding-left:0">${ppI("plus",15)}Adicionar tarefa</button></div>
+ <div class="pp-inf" id="ntInf">${x.em?"Salvo em "+esc(x.em):""}</div></div>
+ <aside class="pp-c"><div class="pp-f"><span>Categoria</span><div class="pp-chs">${PP_CAT.map(([k,l])=>`<button type="button" class="${meta.cat==k?"on":""}" data-cat="${k}">${l}</button>`).join("")}</div></div>
+ <div class="pp-f"><span>Lembrete</span><div class="pp-2"><input type="date" id="ntLd" value="${esc((meta.lem||"").slice(0,10))}"><input type="time" id="ntLh" value="${esc((meta.lem||"").slice(11,16)||"09:00")}"></div></div>
+ ${meta.lem?`<label class="pp-ck" style="margin:-4px 0 10px"><input type="checkbox" id="ntFe" ${meta.feito?"checked":""}><span style="font-size:13px">Lembrete resolvido</span></label>`:""}
+ <div class="pp-f"><span>Pessoa ou grupo (opcional)</span><input id="ntP" value="${esc(meta.quem||"")}" placeholder="Ex.: família Souza, célula Centro"></div>
+ <label class="pp-ck"><input type="checkbox" id="ntFx" ${meta.fix?"checked":""}><span style="font-size:13px">Fixar no topo</span></label>
+ <a class="pp-b sec" id="ntGc" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:10px;${meta.lem?"":"display:none"}">${ppI("agenda",16)}Pôr no Google Agenda</a></aside></div>`;ligar()};
+ const ler=()=>{meta.cat=meta.cat||"";const d=$("#ntLd").value,h=$("#ntLh").value||"09:00";meta.lem=d?d+"T"+h:"";meta.quem=$("#ntP").value.trim();meta.fix=$("#ntFx").checked;const fe=$("#ntFe");meta.feito=fe?fe.checked:false;
+  m.querySelectorAll("[data-ct]").forEach(i=>{meta.ck[+i.dataset.ct].t=i.value});m.querySelectorAll("[data-cf]").forEach(i=>{meta.ck[+i.dataset.cf].f=i.checked});x.t=$("#ntT").value.trim();x.corpo=$("#ntX").value};
+ const gc=()=>{const a=$("#ntGc");if(!a)return;if(!meta.lem){a.style.display="none";return}a.style.display="";const st=meta.lem.replace(/[-:]/g,"")+"00",en=new Date(D(meta.lem.slice(0,10)).getTime());
+  const fim=meta.lem.slice(0,10).replace(/-/g,"")+"T"+String(Math.min(23,+meta.lem.slice(11,13)+1)).padStart(2,"0")+meta.lem.slice(14,16)+"00";
+  a.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.t||"Lembrete")+"&dates="+st+"/"+fim+"&details="+encodeURIComponent((x.corpo||"").slice(0,500))};
+ let tm=null;const salvar=async()=>{ler();const txt=ppNotaTxt(x.corpo||"",{cat:meta.cat,lem:meta.lem,quem:meta.quem,fix:meta.fix,feito:meta.feito,ck:meta.ck.filter(c=>c.t&&c.t.trim())});
+  if(!x.t&&!txt.trim())return;const d={id:x.id||undefined,t:x.t,txt,em:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+  const {data,error}=await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"nota",d});if(error){toast(error.message);return}x.id=data&&data.id||x.id;x.em=d.em;const i=$("#ntInf");if(i)i.textContent="Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})};
+ const auto=()=>{clearTimeout(tm);const i=$("#ntInf");if(i)i.textContent="Salvando…";tm=setTimeout(salvar,1200)};
+ function ligar(){["ntT","ntX","ntP","ntLh"].forEach(i=>$("#"+i).oninput=()=>{auto();gc()});$("#ntLd").onchange=()=>{ler();desenha();auto()};$("#ntFx").onchange=auto;const fe=$("#ntFe");if(fe)fe.onchange=auto;
+  m.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{ler();meta.cat=meta.cat==b.dataset.cat?"":b.dataset.cat;desenha();auto()});
+  m.querySelectorAll("[data-ct]").forEach(i=>i.oninput=auto);m.querySelectorAll("[data-cf]").forEach(i=>i.onchange=()=>{ler();desenha();auto()});
+  m.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{ler();meta.ck.splice(+b.dataset.cd,1);desenha();auto()});
+  $("#ntAdd").onclick=()=>{ler();meta.ck.push({t:"",f:false});desenha();const L=m.querySelectorAll("[data-ct]");if(L.length)L[L.length-1].focus()};
+  $("#ntMic").onclick=()=>ppDitar($("#ntMic"),t=>{const a=$("#ntX");a.value=(a.value?a.value.replace(/\s*$/," "):"")+t;auto()});
+  $("#ntBk").onclick=async()=>{clearTimeout(tm);ppDitarParar();await salvar();await ppCarregar();PP.nota=null;ppDraw()};
+  $("#ntOk").onclick=async()=>{clearTimeout(tm);await salvar();toast("Nota salva")};
+  const dl=$("#ntDel");if(dl)dl.onclick=()=>ppConfirma("Apagar esta nota?","Ela some do seu bloco de notas.","Apagar",async()=>{await sb.rpc("pastor_salvar",{tok:TOKP,tipo:"apagar_nota",d:{id:x.id}});await ppCarregar();PP.nota=null;ppDraw()});gc()}
+ desenha()}
+function ppAvisarLembretes(){if(!("Notification" in window)||Notification.permission!="granted")return;const ag=new Date(),k=iso(ag)+"T"+String(ag.getHours()).padStart(2,"0")+":"+String(ag.getMinutes()).padStart(2,"0");
+ PP.avisados=PP.avisados||new Set();ppNotasL().forEach(n=>{if(n.meta.lem&&n.meta.lem<=k&&n.meta.lem.slice(0,10)==iso(ag)&&!n.meta.feito&&!PP.avisados.has(n.id)){PP.avisados.add(n.id);try{new Notification("Lembrete · "+(n.t||"nota"),{body:n.corpo.slice(0,120)})}catch(e){}}})}
+
+/* ---------- Solicitações ---------- */
+const PP_TIPOS={pibnews:["PIB News","Aviso no boletim","até quarta 12h","news"],arte:["Arte ou post","Feed, stories, telão","1 semana antes","img"],video:["Vídeo ou Reels","Convite, recorte, testemunho","10 dias antes","vid"],telas:["Telas da ministração","Versículos e tópicos no telão","esboço até sexta","tela"],evento:["Evento","Divulgação e cobertura","3 semanas antes","agenda"],equip:["Equipamentos","Som, microfone, projetor","3 dias antes","spk"],outro:["Outra coisa","Conte o que precisa","sem prazo fixo","spark"]};
+function ppSolic(m){const T=PAX.telas||[],P=ppMeusPedidos(),and=P.filter(p=>ppEtapa(p.s).n<4),fei=P.filter(p=>ppEtapa(p.s).n>=4),tp=ppTelasPend();
+ const tabs=[["andamento","Em andamento",and.length],["telas","Telas para aprovar",tp.length],["historico","Concluídas",fei.length]];
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Solicitações</div><h1 class="pp-h1">Pedidos para a Comunicação</h1><p class="pp-ld">Um só lugar para pedir e acompanhar: avisos, artes, vídeos, telas, eventos e equipamentos. Pode escrever ou mandar por áudio.</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pp-b sec" id="ppAud">${ppI("mic",16)}Pedir por áudio</button><button class="pp-b pri" id="ppNovaS">${ppI("plus",16)}Nova solicitação</button></div></div>
+ <div class="pp-tb">${tabs.map(([k,l,n])=>`<button class="${PP.sol==k?"on":""}" data-sl="${k}">${l}${n?` · ${n}`:""}</button>`).join("")}</div><div class="pp-c" style="padding:8px 16px" id="ppSl"></div>`;
+ const box=m.querySelector("#ppSl");
+ const linha=p=>{const e=ppEtapa(p.s);return `<div class="pp-row" style="cursor:default"><div><span class="pp-rt">${esc(p.t||"Pedido")}</span><span class="pp-rs">${esc(p.f||"")}${p.d?" · para "+ppData(p.d):""}${p.rec?" · pedido em "+new Date(p.rec).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):""}${p.d&&p.d<ppHoje()&&e.n<4?' · <b style="color:#a3262f">atrasado</b>':""}</span><div class="pp-stp" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=e.n?"on":""}"></i>`).join("")}</div></div><span class="pp-tag ${e.c}">${e.l}</span></div>`};
+ if(PP.sol=="andamento")box.innerHTML=and.length?and.map(linha).join(""):'<div class="pp-vz"><b>Nada em andamento</b>Quando você pedir algo, acompanhe cada etapa aqui.</div>';
+ if(PP.sol=="historico")box.innerHTML=fei.length?fei.map(linha).join(""):'<div class="pp-vz"><b>Nada concluído ainda</b></div>';
+ if(PP.sol=="telas")box.innerHTML=T.length?T.map(t=>{const s=t.st||"aprovacao";return `<button class="pp-row" data-tl="${esc(t.id)}">${ppIc("tela")}<div><span class="pp-rt">${esc(t.tit||"Telas")}</span><span class="pp-rs">${(t.fl||[]).length} tela(s)${t.d?" · culto "+ppData(t.d):""}</span></div><span class="pp-tag ${s=="aprovado"?"g":s=="ajuste"?"r":"p"}">${s=="aprovado"?"Aprovadas":s=="ajuste"?"Ajuste pedido":"Para aprovar"}</span></button>`}).join(""):'<div class="pp-vz"><b>Nenhuma tela por aqui</b>Peça as telas da ministração e elas voltam aqui para você aprovar.</div>';
+ m.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{PP.sol=b.dataset.sl;ppDraw()});m.querySelector("#ppNovaS").onclick=()=>ppTipo();m.querySelector("#ppAud").onclick=()=>ppPedido("audio",{});
+ m.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>ppTela(T.find(t=>String(t.id)==b.dataset.tl)))}
+function ppTipo(){ppModal(`<div class="pp-mh"><div><div class="pp-ey">Nova solicitação</div><h2>O que você precisa?</h2></div><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div>
+ <div class="pp-mb"><div class="pp-ty"><button class="au" data-tp="audio">${ppIc("mic",17)}<b>Mandar por áudio</b><small>Fale o pedido; o app escreve para a equipe</small></button>${Object.entries(PP_TIPOS).map(([k,[l,s,p,ic]])=>`<button data-tp="${k}">${ppIc(ic,17)}<b>${l}</b><small>${s} · ${p}</small></button>`).join("")}</div></div>`,"lg",md=>md.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>ppPedido(b.dataset.tp,{})))}
+function ppPedido(k,pre){if(k=="audio")return ppAudio(pre);const P=(typeof PF!="undefined"&&PF[k])||{l:"Outra coisa",f:"Outro",lead:3,prazo:"",q:[["t","O que precisa? *","txt"],["d","Para quando?","date"],["brief","Detalhes","area"]]};const chips={};const cul=PA.cultos||[],mi=PA.minist||[];
+ const campo=([id,l,tp,o])=>{const v=pre[id]!=null?String(pre[id]):"";
+  if(tp=="area")return `<label class="pp-f"><span>${l}</span><textarea id="pf_${id}" rows="4" placeholder="${esc(o||"")}">${esc(v)}</textarea></label>`;
+  if(tp=="chips"||tp=="um")return `<div class="pp-f"><span>${l}</span><div class="pp-chs" data-pfc="${id}" data-um="${tp=="um"?1:""}">${o.map(x=>`<button type="button" class="${v==x?"on":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
+  if(tp=="culto")return `<label class="pp-f"><span>${l}</span><select id="pf_${id}"><option value="">Escolha</option>${cul.filter(c=>ppDias(c.d)>=0).map(c=>`<option value="${c.d}|${esc(c.h)}|${esc(c.nome)}">${ppData(c.d)} · ${esc(c.nome)} ${esc(c.h)}</option>`).join("")}</select></label>`;
+  if(tp=="minist")return `<label class="pp-f"><span>${l}</span><select id="pf_${id}"><option value="">Ainda vou escrever</option>${mi.map(x=>`<option value="${esc(x.id)}" ${String(x.id)==v?"selected":""}>${esc(x.titulo||"Sem título")}</option>`).join("")}</select></label>`;
+  return `<label class="pp-f"><span>${l}</span><input id="pf_${id}" type="${tp=="date"?"date":tp=="time"?"time":"text"}" placeholder="${esc(o||"")}" value="${esc(v)}"></label>`};
+ if(k=="telas"&&pre.minist){const x=mi.find(y=>String(y.id)==String(pre.minist));if(x){pre.t=pre.t||x.titulo;pre.base=pre.base||x.base}}
+ ppModal(`<div class="pp-mh"><div><div class="pp-ey">Solicitação</div><h2>${esc(P.l)}</h2></div><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div>
+ <div class="pp-mb">${P.prazo?`<div class="pp-prz">${esc(P.prazo)}</div>`:""}${P.q.map(campo).join("")}<div id="pfAv"></div></div>
+ <div class="pp-mf"><button class="pp-b sec" id="pfMic">${ppI("mic",16)}Ditar detalhes</button><button class="pp-b pri" id="pfOk">Enviar pedido</button></div>`,"",md=>{
+  md.querySelectorAll("[data-pfc]").forEach(g=>{const id=g.dataset.pfc,um=!!g.dataset.um;chips[id]=new Set([...g.querySelectorAll("button.on")].map(b=>b.dataset.v));g.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(um){chips[id].clear();g.querySelectorAll("button").forEach(z=>z.classList.remove("on"))}if(chips[id].has(v)){chips[id].delete(v);b.classList.remove("on")}else{chips[id].add(v);b.classList.add("on")}})});
+  const g=id=>{const e=md.querySelector("#pf_"+id);return e?e.value.trim():""};
+  const dia=()=>{const c=g("culto");if(c)return c.split("|")[0];return g("d")};
+  if(k=="telas"&&pre.minist){const x=mi.find(y=>String(y.id)==String(pre.minist));if(x&&x.data){const s=md.querySelector("#pf_culto");if(s){const o=[...s.options].find(o=>o.value.startsWith(x.data));if(o)s.value=o.value}}}
+  const aviso=()=>{const d=dia(),a=md.querySelector("#pfAv");if(!d){a.innerHTML="";return}const n=ppDias(d);a.innerHTML=`<div class="pp-prz ${n<(P.lead||0)?"cur":"ok"}">${n<0?"Essa data já passou.":n<(P.lead||0)?`Prazo curto: a Comunicação pede ${P.lead} dias para ${P.l.toLowerCase()}. Vamos tentar.`:`Prazo bom: ${n} dia${n>1?"s":""} até lá.`}</div>`};
+  md.querySelectorAll("#pf_d,#pf_culto").forEach(e=>e.onchange=aviso);aviso();
+  md.querySelector("#pfMic").onclick=()=>{const a=md.querySelector("#pf_brief")||md.querySelector("#pf_texto")||md.querySelector("#pf_qtd");if(!a)return toast("Este pedido não tem campo de detalhes");ppDitar(md.querySelector("#pfMic"),t=>{a.value=(a.value?a.value.replace(/\s*$/," "):"")+t})};
+  md.querySelector("#pfOk").onclick=async()=>{for(const [id,l,tp] of P.q.filter(x=>/\*$/.test(x[1]))){const v=tp=="chips"||tp=="um"?[...(chips[id]||[])].length:g(id);if(!v)return toast("Preencha: "+l.replace(" *",""))}
+   let titulo=g("t");if(k=="equip")titulo=[...(chips.itens||[])].join(", ");if(k=="telas"&&!titulo){const c=g("culto");titulo=c?"Telas · culto "+fmt(c.split("|")[0]):"Telas"}
+   const linhas=P.q.filter(([id])=>!["t","brief"].includes(id)).map(([id,l,tp])=>{let v="";if(tp=="chips"||tp=="um")v=[...(chips[id]||[])].join(", ");else if(tp=="culto"){const c=g(id);v=c?(()=>{const [d,h,n]=c.split("|");return `${n} · ${fmt(d)} ${h}`})():""}else if(tp=="minist"){const x=mi.find(y=>String(y.id)==g(id));v=x?x.titulo:""}else if(tp=="date")v=g(id)?fmt(g(id)):"";else v=g(id);return v?`${l.replace(" *","").replace("?","")}: ${v}`:""}).filter(Boolean);
+   await ppEnviar({t:titulo,f:P.f,d:dia(),brief:[...linhas,g("brief")].filter(Boolean).join("\n")},md.querySelector("#pfOk"))}})}
+async function ppEnviar(d,b){b.disabled=true;b.textContent="Enviando…";const {error}=await sb.rpc("pastor_pedido",{tok:TOKP,d});if(error){b.disabled=false;b.textContent="Enviar pedido";return toast(error.message)}
+ ppDitarParar();await ppCarregar();ppFecha();PP.tab="solic";PP.sol="andamento";ppDraw();toast("Pedido enviado. Já está no quadro da Comunicação.")}
+function ppAudio(pre){const ok=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+ ppModal(`<div class="pp-mh"><div><div class="pp-ey">Solicitação por áudio</div><h2>Fale o que você precisa</h2></div><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div>
+ <div class="pp-mb">${ok?`<div class="pp-rcb"><button class="pp-b pri" id="auB">${ppI("mic",16)}Começar a falar</button><span id="auS">Diga o que é, para quando e os detalhes. O texto aparece abaixo e você pode corrigir antes de enviar.</span></div>`:`<div class="pp-prz cur">Este navegador não transcreve voz. Use o Chrome ou o Safari atualizado, ou digite abaixo.</div>`}
+ <label class="pp-f"><span>Resumo em uma linha</span><input id="auT" placeholder="Ex.: Arte para o culto de Ano Novo"></label>
+ <label class="pp-f"><span>O que você falou</span><textarea id="auX" rows="7" placeholder="A transcrição aparece aqui"></textarea></label>
+ <label class="pp-f"><span>Para quando?</span><input type="date" id="auD"></label></div>
+ <div class="pp-mf"><button class="pp-b pri" id="auOk">Enviar pedido</button></div>`,"",md=>{
+  const x=md.querySelector("#auX"),b=md.querySelector("#auB");if(b)b.onclick=()=>ppDitar(b,t=>{x.value=(x.value?x.value.replace(/\s*$/," "):"")+t;const ti=md.querySelector("#auT");if(!ti.value)ti.value=t.split(/[.,;]/)[0].slice(0,70)},md.querySelector("#auS"));
+  md.querySelector("#auOk").onclick=()=>{const t=md.querySelector("#auT").value.trim()||x.value.trim().slice(0,70);if(!x.value.trim()&&!t)return toast("Fale ou escreva o pedido");ppEnviar({t:"Por áudio · "+t,f:"Outro",d:md.querySelector("#auD").value,brief:"Pedido ditado pelo pastor:\n"+x.value.trim()},md.querySelector("#auOk"))}})}
+function ppTela(t){if(!t)return;const F=t.fl||[],s=t.st||"aprovacao";
+ ppModal(`<div class="pp-mh"><div><div class="pp-ey">Telas${t.d?" · culto "+ppData(t.d):""}</div><h2>${esc(t.tit||"Telas")}</h2></div><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div>
+ <div class="pp-mb"><div class="pp-tls">${F.map((f,i)=>/^image/.test(f.type||"")?`<img src="${f.url}" alt="Tela ${i+1}">`:`<a class="pp-b sec" href="${f.url}" target="_blank" rel="noopener">Abrir ${esc(f.name||"arquivo")}</a>`).join("")||'<p class="pp-rs">Sem arquivos.</p>'}</div>
+ ${s=="aprovado"?'<div class="pp-prz ok" style="margin-top:14px">Você aprovou estas telas.</div>':`<label class="pp-f" style="margin-top:16px" id="tlF" hidden><span>O que precisa mudar?</span><textarea id="tlT" rows="3" placeholder="Ex.: tela 4, trocar a versão do versículo para NVI"></textarea></label>`}</div>
+ ${s=="aprovado"?"":`<div class="pp-mf"><button class="pp-b sec" id="tlAj">Pedir ajuste</button><button class="pp-b pri" id="tlAp">${ppI("ok",16)}Aprovar telas</button></div>`}`,"lg",md=>{
+  const r=async(st,aj)=>{const {error}=await sb.rpc("pastor_tela_resp",{tok:TOKP,tid:String(t.id),st,aj:aj||""});if(error)return toast(error.message);t.st=st;ppFecha();ppDraw();toast(st=="aprovado"?"Telas aprovadas. A Comunicação foi avisada.":"Ajuste enviado para a Comunicação.")};
+  const ap=md.querySelector("#tlAp");if(ap)ap.onclick=()=>r("aprovado");const aj=md.querySelector("#tlAj");if(aj)aj.onclick=()=>{const f=md.querySelector("#tlF");if(f.hidden){f.hidden=false;aj.textContent="Enviar ajuste";md.querySelector("#tlT").focus();return}const v=md.querySelector("#tlT").value.trim();if(!v)return toast("Escreva o que precisa mudar");r("ajuste",v)}})}
+
+/* ---------- Agenda ---------- */
+function ppAgenda(m){const L=[...(PA.cultos||[]).map(c=>({d:c.d,t:c.nome,s:c.h,k:"Culto"})),...(PA.eventos||[]).map(e=>({d:e.d,t:e.n,s:[e.h,e.local].filter(Boolean).join(" · "),k:"Evento"}))].filter(x=>x.d&&ppDias(x.d)>=0).sort((a,b)=>(a.d+(a.s||"")).localeCompare(b.d+(b.s||"")));
+ const meus=new Set((PA.minist||[]).map(x=>x.data));const sem={};L.forEach(x=>{const d=D(x.d),i=new Date(d);i.setDate(d.getDate()-d.getDay());const k=iso(i);(sem[k]=sem[k]||[]).push(x)});
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Agenda</div><h1 class="pp-h1">Cultos e eventos</h1><p class="pp-ld">A agenda da igreja nas próximas semanas. Os dias em que você tem ministração escrita aparecem marcados.</p></div></div>
+ ${Object.keys(sem).length?Object.entries(sem).map(([k,X])=>`<div class="pp-sec">Semana de ${D(k).toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</div><div class="pp-c" style="padding:6px 20px">${X.map(x=>`<div class="pp-age"><div class="pp-agd"><b>${D(x.d).getDate()}</b><small>${D(x.d).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</small></div><div><b>${esc(x.t||"")}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small>${meus.has(x.d)?' <span class="pp-tag g" style="margin-left:6px">Sua ministração</span>':""}</div></div>`).join("")}</div>`).join("")
+ :'<div class="pp-c"><div class="pp-vz"><b>Agenda vazia</b>Nenhum culto ou evento cadastrado nos próximos dias.</div></div>'}`}
+
+/* ---------- utilidades: modal, confirmação, ditado ---------- */
+function ppModal(html,cls,fn){ppFecha();const w=document.createElement("div");w.className="pp-mw";w.innerHTML=`<div class="pp-md ${cls||""}" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(w);
+ w.onclick=e=>{if(e.target==w)ppFecha()};w.querySelectorAll("[data-x]").forEach(b=>b.onclick=ppFecha);document.addEventListener("keydown",ppEsc);if(fn)fn(w.firstElementChild)}
+function ppEsc(e){if(e.key=="Escape")ppFecha()}
+function ppFecha(){ppDitarParar();document.querySelectorAll(".pp-mw").forEach(w=>w.remove());document.removeEventListener("keydown",ppEsc)}
+function ppConfirma(t,s,ok,fn){ppModal(`<div class="pp-mh"><h2>${esc(t)}</h2></div><div class="pp-mb"><p class="pp-rs" style="margin:0">${esc(s)}</p></div><div class="pp-mf"><button class="pp-b sec" data-x>Cancelar</button><button class="pp-b pri" id="cfOk">${esc(ok)}</button></div>`,"",md=>md.querySelector("#cfOk").onclick=async()=>{ppFecha();await fn()})}
+function ppDitar(btn,onTxt,stEl){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast("Este navegador não transcreve voz. Use o Chrome ou o Safari.");
+ if(PP.rec){const mesmo=PP.rec._btn==btn;ppDitarParar();if(mesmo)return}
+ const r=new SR();r.lang="pt-BR";r.continuous=true;r.interimResults=false;r._btn=btn;r._html=btn.innerHTML;
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)onTxt(e.results[i][0].transcript.trim())};
+ r.onerror=e=>{if(e.error=="not-allowed")toast("Permita o uso do microfone para ditar.");ppDitarParar()};r.onend=()=>{if(PP.rec==r){try{r.start()}catch(e){ppDitarParar()}}};
+ try{r.start()}catch(e){return}PP.rec=r;btn.classList.add("rec");btn.innerHTML='<span class="pp-pulse"></span>Parar';if(stEl){r._st=stEl;r._stx=stEl.textContent;stEl.textContent="Ouvindo… fale com calma. Toque em Parar quando terminar."}}
+function ppDitarParar(){const r=PP.rec;if(!r)return;PP.rec=null;try{r.stop()}catch(e){}if(r._btn){r._btn.classList.remove("rec");r._btn.innerHTML=r._html}if(r._st)r._st.textContent=r._stx}
+
+if(TOKP)pastorApp2();else if(new URLSearchParams(location.search).has("pastores"))pastoresEntrar();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
 </script></body></html>
