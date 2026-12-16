@@ -2797,7 +2797,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-16c";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-16d";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -6936,7 +6936,8 @@ body.pp-body{margin:0;background:#fafafa;color:#0a0a0a;font-family:Geist,Inter,-
 }`;
 
 /* ---------- carregar ---------- */
-async function ppCarregar(){const [a,b,c]=await Promise.all([sb.rpc("pastor_ver",{tok:TOKP}).catch(()=>({})),sb.rpc("pastor_extra",{tok:TOKP}).catch(()=>({})),sb.rpc("pastor_producao",{tok:TOKP}).catch(()=>({}))]);
+async function ppCarregar(){const q=async(n)=>{try{const r=await sb.rpc(n,{tok:TOKP});return r||{}}catch(e){return {}}};const lim=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r({}),ms))]);
+ const [a,b,c]=await Promise.all([lim(q("pastor_ver"),15000),lim(q("pastor_extra"),15000),lim(q("pastor_producao"),15000)]);
  PA=(a&&a.data)||{};PAX=(b&&b.data)||PAX||{};PP.V=Array.isArray(c&&c.data)?c.data:(PP.V||[]);PP.hojeI=PA.hoje||hojeISO();PP.sync=new Date()}
 
 async function pastorApp2(){document.body.className="pp-body";document.title="PIB Cuiabá · Área do pastor";
@@ -6945,8 +6946,8 @@ async function pastorApp2(){document.body.className="pp-body";document.title="PI
  [...document.body.children].forEach(e=>{if(e.tagName!="SCRIPT"&&!["toast","md"].includes(e.id)&&!String(e.id||"").startsWith("pp"))e.style.display="none"});
  const w=document.createElement("div");w.id="ppRoot";document.body.appendChild(w);
  w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Carregando…</b></div>';
- await ppCarregar();if(!PA.pastor){w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Esse link não vale mais.</b>Peça um link novo para a Comunicação.</div>';return}
- ppDraw();setInterval(async()=>{if(document.hidden||PP.ed||PP.nota||document.querySelector(".pp-mw"))return;await ppCarregar();ppDraw(true)},60000);
+ try{await ppCarregar()}catch(e){}if(!PA||!PA.pastor){w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Não deu para abrir sua área.</b>Verifique a internet e toque em <a href="" style="color:#2541d4">tentar de novo</a>. Se continuar, peça um link novo para a Comunicação.</div>';return}
+ try{ppDraw()}catch(e){console.error(e);w.innerHTML='<div class="pp-vz" style="padding-top:30vh"><b>Algo deu errado ao montar a tela.</b>'+esc(String(e&&e.message||e))+'</div>'}setInterval(async()=>{if(document.hidden||PP.ed||PP.nota||document.querySelector(".pp-mw"))return;await ppCarregar();ppDraw(true)},60000);
  ppAvisarLembretes();setInterval(ppAvisarLembretes,60000)}
 
 /* ---------- moldura ---------- */
