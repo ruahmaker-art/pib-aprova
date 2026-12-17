@@ -2797,7 +2797,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="pib-2026-12-16d";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="pib-2026-12-16e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -7201,6 +7201,273 @@ function ppDitar(btn,onTxt,stEl){const SR=window.SpeechRecognition||window.webki
  r.onerror=e=>{if(e.error=="not-allowed")toast("Permita o uso do microfone para ditar.");ppDitarParar()};r.onend=()=>{if(PP.rec==r){try{r.start()}catch(e){ppDitarParar()}}};
  try{r.start()}catch(e){return}PP.rec=r;btn.classList.add("rec");btn.innerHTML='<span class="pp-pulse"></span>Parar';if(stEl){r._st=stEl;r._stx=stEl.textContent;stEl.textContent="Ouvindo… fale com calma. Toque em Parar quando terminar."}}
 function ppDitarParar(){const r=PP.rec;if(!r)return;PP.rec=null;try{r.stop()}catch(e){}if(r._btn){r._btn.classList.remove("rec");r._btn.innerHTML=r._html}if(r._st)r._st.textContent=r._stx}
+
+/* ---------- v3: Pedir, Ao vivo, Agenda (Google), Bíblia, Suporte · sem agentes visíveis ---------- */
+const PP_NAV3=[["inicio","Início","inicio"],["pedir","Pedir","plus"],["aovivo","Ao vivo","live"],["agenda","Agenda","agenda"],["minist","Ministrações","minist"],["notas","Notas","notas"],["biblia","Bíblia","bible"],["suporte","Suporte","help"]];
+const PP_BN3=["inicio","pedir","aovivo","agenda","mais"];
+Object.assign(PP_IC,{live:'<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+ bible:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20V4M12 6v8M9 9h6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
+ mais:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',prev:'<path d="M15 5l-7 7 7 7"/>'});
+Object.assign(PP_TINT,{live:['#dc2626','#fef2f2'],bible:['#92400e','#fef3c7'],help:['#0891b2','#ecfeff'],plus:['#2541d4','#eef1fe']});
+const PP_CSS3=`
+.pp-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pp-ph button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #ededed;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:150px;transition:border-color .15s,transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pp-ph button:hover{border-color:#2541d4;transform:translateY(-1px)}.pp-ph b{font-size:15px;font-weight:600;letter-spacing:-.01em}.pp-ph small{font-size:13px;color:#737373;line-height:1.4}.pp-ph em{font-style:normal;font-size:12px;color:#a3a3a3;margin-top:auto}
+.pp-ph button.au{background:#0a0a0a;border-color:#0a0a0a;color:#fff;grid-column:span 2}.pp-ph button.au small{color:#a3a3a3}.pp-ph button.au .pp-agi{background:#262626;color:#fff}
+.pp-lvk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.pp-lvk div{background:#fff;border:1px solid #ededed;border-radius:14px;padding:12px 14px}.pp-lvk b{font-size:22px;font-weight:650;letter-spacing:-.03em;display:block}.pp-lvk span{font-size:12.5px;color:#737373;display:flex;align-items:center;gap:6px}
+.pp-lvk i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.pp-live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#dc2626;font-weight:600;background:#fef2f2;padding:5px 10px;border-radius:99px}
+.pp-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pp-cal .h{font-size:12px;color:#8a8a8a;text-align:center;padding:4px 0}
+.pp-cal button{all:unset;box-sizing:border-box;cursor:pointer;min-height:84px;border-radius:12px;background:#fff;border:1px solid #f0f0f0;padding:6px 7px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.pp-cal button.fo{background:transparent;border-color:transparent;color:#c4c4c4}.pp-cal button.hj{border-color:#2541d4}.pp-cal button.sel{background:#eef1fe;border-color:#c7d0fb}
+.pp-cal button>b{font-size:13px;font-weight:600}.pp-cal button.hj>b{color:#2541d4}
+.pp-cal span{font-size:11px;line-height:1.25;padding:2px 5px;border-radius:5px;background:var(--t);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-mood{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pp-mo{border-radius:18px;padding:18px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:var(--t);color:var(--c);position:relative;overflow:hidden}
+.pp-mo .d{font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:.9}.pp-mo .m{font-size:13px;font-weight:600;opacity:.8}
+.pp-mo b{font-size:16px;font-weight:650;letter-spacing:-.02em;color:#0a0a0a;display:block}.pp-mo small{font-size:12.5px;color:#525252;display:block;margin-top:3px}
+.pp-mo a{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;color:#0a0a0a}
+.pp-sync{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#067647;background:#ecfdf3;padding:5px 10px;border-radius:99px;font-weight:500}
+.pp-bb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.pp-bbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pp-bbar select{font:inherit;font-size:14px;border:1px solid #e5e5e5;border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.pp-bt{font-size:17.5px;line-height:1.85;color:#1f1f1f}.pp-bt p{margin:0}
+.pp-bt .v{cursor:pointer;border-radius:4px;transition:background .1s}.pp-bt .v:hover{background:#f5f7ff}.pp-bt .v.on{background:#fff4c2}
+.pp-bt sup{font-size:11px;color:#2541d4;font-weight:600;margin-right:3px;vertical-align:4px}
+.pp-bt h2{font-size:22px;font-weight:650;letter-spacing:-.03em;margin:0 0 14px}
+.pp-sel{position:sticky;bottom:20px;display:flex;align-items:center;gap:10px;background:#0a0a0a;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;margin-top:16px;box-shadow:0 12px 30px rgba(0,0,0,.2);flex-wrap:wrap}
+.pp-sel span{flex:1;font-size:13.5px;min-width:140px}.pp-sel .pp-b{height:34px;background:#262626;color:#fff;border:0}
+.pp-bres{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:11px 2px;border-top:1px solid #f2f2f2;font-size:13.5px;line-height:1.5;color:#404040}.pp-bres:first-child{border-top:0}
+.pp-bres b{display:block;font-size:12.5px;color:#2541d4;font-weight:600;margin-bottom:2px}.pp-bres mark{background:#fff4c2;color:inherit;border-radius:3px}
+.pp-mais{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pp-mais button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #ededed;border-radius:14px;font-size:14.5px;font-weight:500}
+@media (max-width:960px){.pp-ph button.au{grid-column:auto}.pp-lvk{grid-template-columns:repeat(3,minmax(0,1fr))}.pp-cal button{min-height:52px;padding:5px}.pp-cal span{font-size:0;height:5px;padding:0;width:5px;border-radius:50%;background:var(--c)}.pp-bb{grid-template-columns:1fr}.pp-bt{font-size:16.5px}.pp-mood{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pp-mo{min-height:136px;padding:14px;border-radius:16px}.pp-mo .d{font-size:32px}.pp-mo b{font-size:14.5px}.pp-mo a{top:10px;right:10px;width:28px;height:28px}}
+`;
+{const st=document.createElement("style");st.id="ppCss3";st.textContent=PP_CSS3;PP.css3=st}
+
+/* moldura nova */
+function ppBadge3(k){if(k=="pedir")return 0;if(k=="aovivo")return ppTelasPend().length+ppParaAprovar().length;return 0}
+ppDraw=function(silencio){const r=document.getElementById("ppRoot");if(PP.css3&&!PP.css3.isConnected)document.head.appendChild(PP.css3);
+ const nm=((PA.pastor.tit||"")+" "+PA.pastor.n).trim(),ini=String(PA.pastor.n||"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();const y=silencio?scrollY:0;
+ const it=(k,l,ic,s)=>{const n=ppBadge3(k);return `<button class="${PP.tab==k||(k=="mais"&&!PP_BN3.includes(PP.tab))?"on":""}" data-pt="${k}">${ppI(ic,s)}${l}${n?`<em>${n}</em>`:""}</button>`};
+ r.innerHTML=`<div class="pp"><aside class="pp-sd"><div class="pp-br"><img src="${SYMD}" alt=""><div><b>Área do pastor</b><small>PIB Cuiabá</small></div></div>
+ <nav class="pp-nv" aria-label="Seções">${PP_NAV3.map(([k,l,ic])=>it(k,l,ic,18)).join("")}</nav>
+ <div class="pp-me"><span class="pp-av">${esc(ini)}</span><div><b>${esc(nm)}</b><button id="ppSair">Trocar de pastor</button></div></div></aside>
+ <div><header class="pp-tp"><img src="${SYMD}" alt=""><b>${esc(nm)}</b><button data-pt="suporte" aria-label="Suporte">${ppI("help",20)}</button></header>
+ <main class="pp-mn"><div class="pp-wr" id="ppM"></div></main></div>
+ <nav class="pp-bn" aria-label="Seções">${PP_BN3.map(k=>k=="mais"?it("mais","Mais","mais",20):(()=>{const x=PP_NAV3.find(n=>n[0]==k);return it(x[0],x[1],x[2],20)})()).join("")}</nav></div>`;
+ r.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>b.dataset.pt=="mais"?ppMais():ppIr(b.dataset.pt));
+ r.querySelector("#ppSair").onclick=()=>{lsS(PA_LS,null);location.href=location.pathname+"?pastores"};
+ const m=r.querySelector("#ppM");clearInterval(PP.lvT);
+ ({inicio:ppInicio3,pedir:ppPedir,aovivo:ppAoVivo,agenda:ppAgenda3,minist:ppMinist,notas:ppNotas,biblia:ppBiblia,suporte:ppSuporte,solic:ppAoVivo,agentes:ppInicio3})[PP.tab](m);
+ if(silencio)scrollTo(0,y)};
+function ppMais(){ppModal(`<div class="pp-mh"><h2>Mais</h2><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div><div class="pp-mb"><div class="pp-mais">${[["minist","Ministrações"],["notas","Notas"],["biblia","Bíblia"],["suporte","Suporte"]].map(([k,l])=>`<button data-mt="${k}">${ppIc(k=="minist"?"minist":k=="notas"?"sino":k=="biblia"?"bible":"help",17)}${l}</button>`).join("")}</div></div>`,"",md=>md.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{ppFecha();ppIr(b.dataset.mt)}))}
+
+/* Início sem agentes: números, atenção, destaques do mês */
+function ppInicio3(m){const h=new Date().getHours(),A=ppAgentes().filter(a=>a.k!="ti"),urg=A.flatMap(a=>a.itens.filter(i=>i.u)),sug=A.flatMap(a=>a.itens.filter(i=>!i.u)).slice(0,4);const ev=ppEventosMes(ppHoje().slice(0,7)).filter(e=>ppDias(e.d)>=0).slice(0,4);
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div><h1 class="pp-h1">${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}, ${esc(ppNome())}.</h1></div><button class="pp-b pri" data-go="pedir">${ppI("plus",16)}Novo pedido</button></div>
+ ${ppKpis()}
+ <div class="pp-c"><div class="pp-ct"><b>Precisa da sua atenção</b><small>${urg.length?urg.length+" "+(urg.length>1?"itens":"item"):"tudo em dia"}</small></div>
+ ${urg.length?urg.slice(0,6).map((i,n)=>ppItem(i,"u"+n)).join(""):'<p class="pp-rs" style="margin:0">Nada urgente agora.</p>'}</div>
+ ${sug.length?`<div class="pp-sec">Sugestões para a semana</div><div class="pp-c">${sug.map((i,n)=>ppItem(i,"s"+n)).join("")}</div>`:""}
+ ${ev.length?`<div class="pp-sec" style="display:flex;justify-content:space-between;align-items:center">Destaques do mês <button class="pp-b gh" data-go="agenda">Ver agenda ${ppI("seta",14)}</button></div><div class="pp-mood">${ev.map(ppMoodCard).join("")}</div>`:""}`;
+ m.querySelectorAll("[data-it]").forEach(b=>{const id=b.dataset.it,n=+id.slice(1),i=(id[0]=="u"?urg:sug)[n];if(i)b.onclick=()=>ppAcao(i.a)});
+ m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ppIr(b.dataset.go));
+ m.querySelectorAll("[data-kp]").forEach(k=>k.onclick=()=>{const v=k.dataset.kp;if(v=="aprovar"&&ppTelasPend().length)ppStories();else if(v=="aprovar"||v=="andamento")ppIr("aovivo");else if(v=="notas")ppIr("notas",{fil:"lem"});else ppIr("minist")})}
+/* ações das sugestões levam para as abas novas */
+{const _ac=ppAcao;ppAcao=function(a){if(!a)return;const k=a[1];if(k=="#telas"||k=="#andamento")return ppIr("aovivo");return _ac(a)}}
+
+/* Pedir: tudo num lugar só */
+function ppPedir(m){const P=ppMeusPedidos().filter(p=>!/suporte/i.test(String(p.f||""))).slice(0,4);
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Pedir</div><h1 class="pp-h1">O que você precisa?</h1><p class="pp-ld">Escolha o tipo de pedido. Cada um tem as perguntas certas e cai direto no quadro da Comunicação. Depois é só acompanhar no Ao vivo.</p></div></div>
+ <div class="pp-ph"><button class="au" data-tp="audio">${ppIc("mic",18)}<b>Pedir por áudio</b><small>Fale o pedido com suas palavras. O app escreve e você confere antes de enviar.</small><em>mais rápido</em></button>
+ <button data-tp="audioaj">${ppIc("mic",18).replace("--c:#fff;--t:#262626","--c:#dc2626;--t:#fef2f2")}<b>Ajuste por áudio</b><small>Fale o que precisa mudar numa peça que já foi feita.</small><em>áudio</em></button>
+ ${Object.entries(PP_TIPOS).map(([k,[l,s,p,ic]])=>`<button data-tp="${k}">${ppIc(ic,18)}<b>${l}</b><small>${s}</small><em>Prazo: ${p}</em></button>`).join("")}</div>
+ ${P.length?`<div class="pp-sec" style="display:flex;justify-content:space-between;align-items:center">Seus últimos pedidos <button class="pp-b gh" data-go="aovivo">Acompanhar ao vivo ${ppI("seta",14)}</button></div><div class="pp-c" style="padding:6px 18px">${P.map(p=>{const e=ppEtapa(p.s);return `<div class="pp-row" style="cursor:default"><div><span class="pp-rt">${esc(p.t||"Pedido")}</span><span class="pp-rs">${esc(p.f||"")}${p.d?" · para "+ppData(p.d):""}</span></div><span class="pp-tag ${e.c}">${e.l}</span></div>`}).join("")}</div>`:""}`;
+ m.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>b.dataset.tp=="audioaj"?ppAudio({ajuste:true}):ppPedido(b.dataset.tp,{}));m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ppIr(b.dataset.go))}
+/* depois de enviar, vai para o Ao vivo */
+ppEnviar=async function(d,b){b.disabled=true;b.textContent="Enviando…";const {error}=await sb.rpc("pastor_pedido",{tok:TOKP,d});if(error){b.disabled=false;b.textContent="Enviar";return toast(error.message)}
+ ppDitarParar();await ppCarregar();ppFecha();if(/suporte/i.test(d.f||"")){PP.tab="suporte";ppDraw();return toast("Recebemos. A equipe vai olhar e responder.")}PP.tab="aovivo";PP.lvF="meus";ppDraw();toast("Pedido enviado. Acompanhe aqui no Ao vivo.")};
+
+/* Ao vivo: produção da Comunicação em tempo real */
+const PP_ETS=[["fila","Na fila","#2541d4"],["prod","Em produção","#ea580c"],["aj","Em ajuste","#dc2626"],["apr","Para aprovar","#7c3aed"],["ok","Prontos","#059669"]];
+function ppEt(s){s=String(s||"").toLowerCase();if(!s||s=="entrada"||s=="novo")return "fila";if(s=="aprovação")return "apr";if(s=="ajuste")return "aj";if(s=="aprovado"||s=="concluído"||s=="entregue")return "ok";return "prod"}
+function ppAoVivo(m){PP.lvF=PP.lvF||"meus";const V=PP.V||[],meusV=V.filter(x=>x.meu);
+ const extras=(PAX.pedidos||[]).filter(p=>!/suporte/i.test(String(p.f||""))&&!meusV.some(x=>String(x.n||"").toLowerCase().includes(String(p.t||"").toLowerCase().slice(0,16)))).map(p=>({n:p.t,c:p.f,s:p.s||"entrada",d:p.d,meu:true,rec:p.rec}));
+ const L=PP.lvF=="meus"?[...meusV,...extras]:[...V,...extras];const tp=ppTelasPend(),hj=ppHoje();
+ const cnt=k=>L.filter(x=>ppEt(x.s)==k).length;
+ const quem=x=>(x.r||[]).map(n=>String(n).split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ")).join(", ");
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Ao vivo</div><h1 class="pp-h1">O que a Comunicação está fazendo</h1><p class="pp-ld">Cada pedido, em que etapa está e com quem. Atualiza sozinho a cada 30 segundos.</p></div><span class="pp-live"><span class="pp-pulse"></span>ao vivo · ${PP.sync?PP.sync.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""}</span></div>
+ ${tp.length?`<div class="pp-c" style="margin-bottom:14px;border-color:#ddd6fe"><div class="pp-ct"><b>Telas esperando sua aprovação</b><button class="pp-b pri" id="lvSt">Aprovar agora</button></div>${tp.map(t=>`<button class="pp-row" data-tl="${esc(t.id)}">${ppIc("tela")}<div><span class="pp-rt">${esc(t.tit||"Telas")}</span><span class="pp-rs">${(t.fl||[]).length} tela(s)${t.d?" · culto "+ppData(t.d):""}</span></div><span class="pp-b sec">Ver e aprovar</span></button>`).join("")}</div>`:""}
+ <div class="pp-tb"><button class="${PP.lvF=="meus"?"on":""}" data-lf="meus">Meus pedidos · ${[...meusV,...extras].length}</button><button class="${PP.lvF=="todos"?"on":""}" data-lf="todos">Toda a igreja · ${V.length+extras.length}</button></div>
+ <div class="pp-lvk">${PP_ETS.map(([k,l,c])=>`<div><b>${cnt(k)}</b><span><i style="background:${c}"></i>${l}</span></div>`).join("")}</div>
+ ${L.length?PP_ETS.filter(([k])=>cnt(k)).map(([k,l,c])=>`<div class="pp-sec">${l}</div><div class="pp-c" style="padding:4px 18px">${L.filter(x=>ppEt(x.s)==k).map(x=>{const atr=x.d&&x.d<hj&&k!="ok",n=PP_ETS.findIndex(e=>e[0]==k);
+  return `<div class="pp-row" style="cursor:default"><div><span class="pp-rt">${esc(x.n||"Pedido")}</span><span class="pp-rs">${esc(x.c||"")}${x.d?` · ${atr?'<b style="color:#dc2626">atrasado</b> · ':""}prazo ${ppData(x.d)}`:""}${quem(x)?" · com "+esc(quem(x)):""}</span><div class="pp-stp" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=(k=="aj"?1:n)?"on":""}"></i>`).join("")}</div></div><span class="pp-tag" style="background:${c}14;color:${c}">${l}</span></div>`}).join("")}</div>`).join("")
+ :`<div class="pp-c"><div class="pp-vz"><b>${PP.lvF=="meus"?"Nenhum pedido seu em andamento":"Nada em produção agora"}</b>${PP.lvF=="meus"?'Faça um pedido em <a href="#" data-go="pedir" style="color:#2541d4">Pedir</a> e acompanhe aqui.':""}</div></div>`}`;
+ m.querySelectorAll("[data-lf]").forEach(b=>b.onclick=()=>{PP.lvF=b.dataset.lf;ppDraw()});m.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();ppIr(b.dataset.go)});
+ m.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>ppTela((PAX.telas||[]).find(t=>String(t.id)==b.dataset.tl)));const lst=m.querySelector("#lvSt");if(lst)lst.onclick=()=>ppStories();
+ PP.lvT=setInterval(async()=>{if(document.hidden||PP.tab!="aovivo"||document.querySelector(".pp-mw"))return;await ppCarregar();if(PP.tab=="aovivo")ppDraw(true)},30000)}
+
+/* Agenda da igreja (vem do Google Agenda da PIB pela sincronização do app) */
+const PP_CORS=[["#2541d4","#eef1fe"],["#7c3aed","#f4f0ff"],["#ea580c","#fff4ed"],["#059669","#ecfdf5"],["#db2777","#fdf2f8"],["#0891b2","#ecfeff"]];
+function ppEventosMes(ym){const E=[...(PA.eventos||[]).map(e=>({d:e.d,t:e.n||e.t,h:e.h||e.i||"",loc:e.local||e.loc||"",k:"ev"})),...(PA.cultos||[]).map(c=>({d:c.d,t:c.nome,h:c.h,loc:"",k:"culto"}))].filter(x=>x.d&&String(x.d).startsWith(ym));
+ return E.sort((a,b)=>(a.d+(a.h||"")).localeCompare(b.d+(b.h||"")))}
+function ppCor(t){let h=0;for(const c of String(t||""))h=(h*31+c.charCodeAt(0))>>>0;return PP_CORS[h%PP_CORS.length]}
+function ppGcal(x){const d=String(x.d).replace(/-/g,""),hh=String(x.h||"").match(/(\d{1,2})(?::|h)?(\d{2})?/);let dates=d+"/"+String(+d+1);
+ if(hh){const H=String(+hh[1]).padStart(2,"0"),M=hh[2]||"00",H2=String(Math.min(23,+hh[1]+2)).padStart(2,"0");dates=`${d}T${H}${M}00/${d}T${H2}${M}00`}
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.t||"Evento")+"&dates="+dates+"&location="+encodeURIComponent(x.loc||"PIB Cuiabá")+"&ctz=America/Cuiaba"}
+function ppMoodCard(x){const [c,t]=x.k=="culto"?["#0a0a0a","#f5f5f5"]:ppCor(x.t),d=D(x.d);
+ return `<div class="pp-mo" style="--c:${c};--t:${t}"><a href="${ppGcal(x)}" target="_blank" rel="noopener" aria-label="Pôr no meu Google Agenda">${ppI("plus",15)}</a><div><div class="d">${d.getDate()}</div><div class="m">${d.toLocaleDateString("pt-BR",{weekday:"long"})}</div></div><div><b>${esc(x.t||"")}</b><small>${esc([x.h,x.loc].filter(Boolean).join(" · ")||(x.k=="culto"?"Culto":"Evento"))}</small></div></div>`}
+function ppAgenda3(m){const hj=ppHoje();PP.mes=PP.mes||hj.slice(0,7);const [Y,Mo]=PP.mes.split("-").map(Number);const E=ppEventosMes(PP.mes),dest=E.filter(x=>x.k=="ev");
+ const ini=new Date(Y,Mo-1,1),off=ini.getDay(),dias=new Date(Y,Mo,0).getDate();const cel=[];for(let i=0;i<off;i++)cel.push(null);for(let d=1;d<=dias;d++)cel.push(d);while(cel.length%7)cel.push(null);
+ const ds=d=>`${Y}-${String(Mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;PP.dia=PP.dia&&PP.dia.startsWith(PP.mes)?PP.dia:(hj.startsWith(PP.mes)?hj:ds(1));
+ const doDia=E.filter(x=>x.d==PP.dia),meus=new Set((PA.minist||[]).map(x=>x.data));
+ const nomeMes=ini.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Agenda da igreja</div><h1 class="pp-h1">${nomeMes.charAt(0).toUpperCase()+nomeMes.slice(1)}</h1><p class="pp-ld" style="margin-top:10px"><span class="pp-sync">${ppI("ok",13)}Sincronizada com o Google Agenda da PIB Cuiabá</span></p></div>
+ <div style="display:flex;gap:6px"><button class="pp-b sec" id="agP" aria-label="Mês anterior">${ppI("prev",16)}</button><button class="pp-b sec" id="agH">Hoje</button><button class="pp-b sec" id="agN" aria-label="Próximo mês">${ppI("seta",16)}</button></div></div>
+ ${dest.length?`<div class="pp-sec">Destaques de ${ini.toLocaleDateString("pt-BR",{month:"long"})}</div><div class="pp-mood">${dest.slice(0,8).map(ppMoodCard).join("")}</div>`:""}
+ <div class="pp-sec">Calendário</div>
+ <div class="pp-g" style="grid-template-columns:minmax(0,1fr) 320px;align-items:start" id="agW"><div class="pp-c" style="padding:14px"><div class="pp-cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="h">${x}</div>`).join("")}
+ ${cel.map(d=>{if(!d)return '<button class="fo" disabled></button>';const k=ds(d),X=E.filter(x=>x.d==k);return `<button class="${k==hj?"hj":""} ${k==PP.dia?"sel":""}" data-dd="${k}"><b>${d}</b>${X.slice(0,3).map(x=>{const [c,t]=x.k=="culto"?["#404040","#f5f5f5"]:ppCor(x.t);return `<span style="--c:${c};--t:${t}">${esc(x.t)}</span>`}).join("")}${X.length>3?`<span style="--c:#737373;--t:transparent">+${X.length-3}</span>`:""}</button>`}).join("")}</div></div>
+ <div class="pp-c"><div class="pp-ct"><b>${(t=>t.charAt(0).toUpperCase()+t.slice(1))(D(PP.dia).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))}</b></div>
+ ${doDia.length?doDia.map(x=>`<div class="pp-age"><div class="pp-agd"><b>${esc(String(x.h||"").replace(/:00$/,"h")||"—")}</b></div><div style="flex:1;min-width:0"><b>${esc(x.t)}</b><small>${x.k=="culto"?"Culto":"Evento"}${x.loc?" · "+esc(x.loc):""}</small>${meus.has(x.d)&&x.k=="culto"?' <span class="pp-tag g" style="margin-top:4px">Sua ministração</span>':""}</div><a class="pp-x" href="${ppGcal(x)}" target="_blank" rel="noopener" aria-label="Pôr no meu Google Agenda">${ppI("plus",16)}</a></div>`).join(""):'<p class="pp-rs" style="margin:0">Nada marcado neste dia.</p>'}</div></div>`;
+ const mv=n=>{const d=new Date(Y,Mo-1+n,1);PP.mes=iso(d).slice(0,7);PP.dia=null;ppDraw()};m.querySelector("#agP").onclick=()=>mv(-1);m.querySelector("#agN").onclick=()=>mv(1);m.querySelector("#agH").onclick=()=>{PP.mes=hj.slice(0,7);PP.dia=hj;ppDraw()};
+ m.querySelectorAll("[data-dd]").forEach(b=>b.onclick=()=>{PP.dia=b.dataset.dd;ppDraw(true)});
+ if(matchMedia("(max-width:960px)").matches){const w=m.querySelector("#agW");if(w)w.style.gridTemplateColumns="1fr"}}
+
+/* Suporte: feedback sobre o app */
+function ppSuporte(m){const H=(PAX.pedidos||[]).filter(p=>/suporte/i.test(String(p.f||"")));
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Suporte</div><h1 class="pp-h1">Fale com a equipe do app</h1><p class="pp-ld">Algo travou, não funcionou ou você quer que mude? Conte aqui. Vale também elogio e ideia nova.</p></div></div>
+ <div class="pp-edw"><div class="pp-c"><div class="pp-f"><span>Sobre o quê?</span><div class="pp-chs" id="suT">${["Algo travou ou deu erro","Quero que mude","Ideia nova","Elogio"].map((t,i)=>`<button type="button" class="${i==0?"on":""}" data-v="${t}">${t}</button>`).join("")}</div></div>
+ <div class="pp-f"><span>Onde no app?</span><select id="suO">${["Início","Pedir","Ao vivo","Agenda","Ministrações","Notas","Bíblia","Entrar no app","Outro lugar"].map(o=>`<option>${o}</option>`).join("")}</select></div>
+ <div class="pp-f"><span>Conte com detalhes</span><textarea id="suX" rows="6" placeholder="O que aconteceu, o que você esperava e, se der, como repetir o problema."></textarea></div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="pp-b sec" id="suMic">${ppI("mic",16)}Ditar</button><button class="pp-b pri" id="suOk">Enviar para a equipe</button></div>
+ <p class="pp-inf">Junto vai o tipo de aparelho e a versão do app, para a equipe achar o problema mais rápido.</p></div>
+ <div class="pp-c"><div class="pp-ct"><b>Seus chamados</b><small>${H.length}</small></div>${H.length?H.map(p=>{const e=ppEtapa(p.s);return `<div class="pp-row" style="cursor:default"><div><span class="pp-rt">${esc(String(p.t||"").replace(/^Suporte · /,""))}</span><span class="pp-rs">${p.rec?new Date(p.rec).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):""}</span></div><span class="pp-tag ${e.n>=4?"g":"b"}">${e.n>=4?"Resolvido":e.n==0?"Recebido":"Em análise"}</span></div>`}).join(""):'<p class="pp-rs" style="margin:0">Nenhum chamado ainda.</p>'}</div></div>`;
+ let tipo="Algo travou ou deu erro";m.querySelectorAll("#suT button").forEach(b=>b.onclick=()=>{tipo=b.dataset.v;m.querySelectorAll("#suT button").forEach(z=>z.classList.toggle("on",z==b))});
+ m.querySelector("#suMic").onclick=()=>ppDitar(m.querySelector("#suMic"),t=>{const a=m.querySelector("#suX");a.value=(a.value?a.value.replace(/\s*$/," "):"")+t});
+ m.querySelector("#suOk").onclick=()=>{const x=m.querySelector("#suX").value.trim();if(!x)return toast("Conte o que aconteceu");const o=m.querySelector("#suO").value;
+  const v=(document.documentElement.innerHTML.match(/pib-\d{4}-\d\d-\d\d[a-z]/)||[""])[0];
+  ppEnviar({t:`Suporte · ${tipo} · ${o}`,f:"Suporte do app",d:"",brief:`${x}\n\n—\nTipo: ${tipo}\nOnde: ${o}\nAparelho: ${navigator.userAgent}\nTela: ${innerWidth}×${innerHeight}\nVersão: ${v}`},m.querySelector("#suOk"))}}
+
+/* Bíblia online (textos do bolls.life, sem cadastro) */
+const PP_BV=[["ARA","Almeida Revista e Atualizada"],["NAA","Nova Almeida Atualizada"],["NVT","Nova Versão Transformadora"],["MENS","A Mensagem"],["NTLH","Nova Tradução na Linguagem de Hoje"],["ALM21","Almeida Século 21"],["ARC09","Almeida Revista e Corrigida"],["ACF11","Almeida Corrigida Fiel"],["NBV07","Nova Bíblia Viva"],["KJA","King James Atualizada"],["OL","O Livro"],["TB10","Tradução Brasileira"],["VFL","Versão Fácil de Ler"]];
+const PP_LIV="Gênesis|GEN|50,Êxodo|EXO|40,Levítico|LEV|27,Números|NUM|36,Deuteronômio|DEU|34,Josué|JOS|24,Juízes|JDG|21,Rute|RUT|4,1 Samuel|1SA|31,2 Samuel|2SA|24,1 Reis|1KI|22,2 Reis|2KI|25,1 Crônicas|1CH|29,2 Crônicas|2CH|36,Esdras|EZR|10,Neemias|NEH|13,Ester|EST|10,Jó|JOB|42,Salmos|PSA|150,Provérbios|PRO|31,Eclesiastes|ECC|12,Cânticos|SNG|8,Isaías|ISA|66,Jeremias|JER|52,Lamentações|LAM|5,Ezequiel|EZK|48,Daniel|DAN|12,Oseias|HOS|14,Joel|JOL|3,Amós|AMO|9,Obadias|OBA|1,Jonas|JON|4,Miqueias|MIC|7,Naum|NAM|3,Habacuque|HAB|3,Sofonias|ZEP|3,Ageu|HAG|2,Zacarias|ZEC|14,Malaquias|MAL|4,Mateus|MAT|28,Marcos|MRK|16,Lucas|LUK|24,João|JHN|21,Atos|ACT|28,Romanos|ROM|16,1 Coríntios|1CO|16,2 Coríntios|2CO|13,Gálatas|GAL|6,Efésios|EPH|6,Filipenses|PHP|4,Colossenses|COL|4,1 Tessalonicenses|1TH|5,2 Tessalonicenses|2TH|3,1 Timóteo|1TI|6,2 Timóteo|2TI|4,Tito|TIT|3,Filemom|PHM|1,Hebreus|HEB|13,Tiago|JAS|5,1 Pedro|1PE|5,2 Pedro|2PE|3,1 João|1JN|5,2 João|2JN|1,3 João|3JN|1,Judas|JUD|1,Apocalipse|REV|22".split(",").map((s,i)=>{const [n,u,c]=s.split("|");return {id:i+1,n,u,c:+c}});
+const ppBLs=k=>{try{return localStorage.getItem("pp_b_"+k)}catch(e){return null}},ppBSs=(k,v)=>{try{localStorage.setItem("pp_b_"+k,v)}catch(e){}};
+PP.b={v:ppBLs("v")||"ARA",l:+(ppBLs("l")||43),c:+(ppBLs("c")||1),sel:new Set(),cache:{},q:"",res:null};
+const ppBLimpa=t=>String(t||"").replace(/<sup>[\s\S]*?<\/sup>/gi,"").replace(/<S>[\s\S]*?<\/S>/g,"").replace(/<(?!\/?(i|b|mark|br)\b)[^>]*>/gi,"").replace(/\s+/g," ").trim();
+function ppBRef(){const B=PP.b,L=PP_LIV[B.l-1],vs=[...B.sel].sort((a,b)=>a-b);if(!vs.length)return `${L.n} ${B.c}`;let s=[],a=vs[0],p=vs[0];for(const v of vs.slice(1)){if(v==p+1){p=v;continue}s.push(a==p?a:a+"-"+p);a=p=v}s.push(a==p?a:a+"-"+p);return `${L.n} ${B.c}:${s.join(",")}`}
+async function ppBCap(){const B=PP.b,k=`${B.v}/${B.l}/${B.c}`;if(B.cache[k])return B.cache[k];const r=await fetch(`https://bolls.life/get-text/${B.v}/${B.l}/${B.c}/`).then(x=>x.ok?x.json():null).catch(()=>null);if(Array.isArray(r))B.cache[k]=r;return r}
+function ppBiblia(m){const B=PP.b,L=PP_LIV[B.l-1];
+ m.innerHTML=`<div class="pp-hd"><div><div class="pp-ey">Bíblia</div><h1 class="pp-h1">${esc(L.n)} ${B.c}</h1></div>
+ <form id="bbF" style="display:flex;gap:6px;flex:1;max-width:420px;min-width:240px"><label class="pp-f" style="flex:1;margin:0"><span class="sr" style="position:absolute;left:-9999px">Pesquisar</span><input id="bbQ" placeholder="Pesquisar palavra ou frase" value="${esc(B.q)}"></label><button class="pp-b pri" aria-label="Pesquisar">${ppI("busca",16)}</button></form></div>
+ <div class="pp-bbar"><select id="bbV" aria-label="Versão">${PP_BV.map(([k,n])=>`<option value="${k}" ${k==B.v?"selected":""}>${k} · ${n}</option>`).join("")}</select>
+ <select id="bbL" aria-label="Livro">${PP_LIV.map(x=>`<option value="${x.id}" ${x.id==B.l?"selected":""}>${x.n}</option>`).join("")}</select>
+ <select id="bbC" aria-label="Capítulo">${Array.from({length:L.c},(_,i)=>`<option ${i+1==B.c?"selected":""}>${i+1}</option>`).join("")}</select>
+ <button class="pp-b sec" id="bbA" aria-label="Capítulo anterior">${ppI("prev",16)}</button><button class="pp-b sec" id="bbN" aria-label="Próximo capítulo">${ppI("seta",16)}</button>
+ <a class="pp-b gh" href="https://www.bible.com/bible/129/${L.u}.${B.c}.NVI" target="_blank" rel="noopener">Ler na NVI ${ppI("ext",14)}</a></div>
+ <div class="pp-bb"><div class="pp-c" style="padding:26px 30px" id="bbT"><p class="pp-rs">Carregando…</p></div><div class="pp-c" id="bbR"><div class="pp-ct"><b>Pesquisa</b><small>${B.v}</small></div><p class="pp-rs" style="margin:0">Digite uma palavra ou frase para achar versículos. Toque nos versículos do texto para selecionar e copiar.</p></div></div>`;
+ const ir=(l,c)=>{B.l=l;B.c=c;B.sel.clear();ppBSs("l",l);ppBSs("c",c);ppDraw();scrollTo(0,0)};
+ m.querySelector("#bbV").onchange=e=>{B.v=e.target.value;ppBSs("v",B.v);B.res=null;ppDraw(true)};m.querySelector("#bbL").onchange=e=>ir(+e.target.value,1);m.querySelector("#bbC").onchange=e=>ir(B.l,+e.target.value);
+ m.querySelector("#bbA").onclick=()=>B.c>1?ir(B.l,B.c-1):B.l>1&&ir(B.l-1,PP_LIV[B.l-2].c);m.querySelector("#bbN").onclick=()=>B.c<L.c?ir(B.l,B.c+1):B.l<66&&ir(B.l+1,1);
+ m.querySelector("#bbF").onsubmit=async e=>{e.preventDefault();B.q=m.querySelector("#bbQ").value.trim();if(B.q.length<3)return toast("Digite pelo menos 3 letras");ppBBusca(m)};
+ if(B.res)ppBBusca(m,true);
+ ppBCap().then(r=>{const t=m.querySelector("#bbT");if(!t)return;if(!Array.isArray(r)){t.innerHTML='<div class="pp-vz"><b>Não carregou</b>Verifique a internet e tente de novo.</div>';return}
+  t.innerHTML=`<div class="pp-bt"><p>${r.map(v=>`<span class="v ${B.sel.has(v.verse)?"on":""}" data-vs="${v.verse}"><sup>${v.verse}</sup>${ppBLimpa(v.text)} </span>`).join("")}</p></div><div id="bbS"></div>`;
+  const bar=()=>{const s=t.querySelector("#bbS");if(!B.sel.size){s.innerHTML="";return}s.innerHTML=`<div class="pp-sel"><span>${esc(ppBRef())} · ${B.v}</span><button class="pp-b" id="bbCp">${ppI("copy",15)}Copiar</button><button class="pp-b" id="bbNt">${ppI("notas",15)}Pôr numa nota</button><button class="pp-b" id="bbLp" aria-label="Limpar seleção">${ppI("x",15)}</button></div>`;
+   const txt=()=>r.filter(v=>B.sel.has(v.verse)).map(v=>ppBLimpa(v.text).replace(/<[^>]+>/g,"")).join(" ")+` (${ppBRef()}, ${B.v})`;
+   s.querySelector("#bbCp").onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast("Copiado")}catch(e){toast("Não consegui copiar")}};
+   s.querySelector("#bbNt").onclick=()=>{PP.tab="notas";PP.nota={t:ppBRef(),corpo:txt(),meta:{cat:"pregacao"}};ppDraw()};
+   s.querySelector("#bbLp").onclick=()=>{B.sel.clear();t.querySelectorAll(".v.on").forEach(x=>x.classList.remove("on"));bar()}};
+  t.querySelectorAll("[data-vs]").forEach(sp=>sp.onclick=()=>{const v=+sp.dataset.vs;B.sel.has(v)?B.sel.delete(v):B.sel.add(v);sp.classList.toggle("on");bar()});bar()})}
+async function ppBBusca(m,cache){const B=PP.b,box=m.querySelector("#bbR");if(!box)return;
+ if(!cache||!B.res){box.innerHTML='<div class="pp-ct"><b>Pesquisa</b></div><p class="pp-rs">Procurando…</p>';const r=await fetch(`https://bolls.life/v2/find/${B.v}?search=${encodeURIComponent(B.q)}&match_case=false&match_whole=false&limit=40&page=1`).then(x=>x.ok?x.json():null).catch(()=>null);B.res=r}
+ const R=(B.res&&B.res.results)||[];box.innerHTML=`<div class="pp-ct"><b>“${esc(B.q)}”</b><small>${B.res&&B.res.total!=null?B.res.total+" resultado(s)":""}</small></div>${R.length?R.map((x,i)=>`<button class="pp-bres" data-bi="${i}"><b>${esc(PP_LIV[x.book-1]?PP_LIV[x.book-1].n:"")} ${x.chapter}:${x.verse}</b>${ppBLimpa(x.text)}</button>`).join(""):'<p class="pp-rs" style="margin:0">Nada encontrado nesta versão.</p>'}`;
+ box.querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{const x=R[+b.dataset.bi];B.l=x.book;B.c=x.chapter;B.sel=new Set([x.verse]);ppBSs("l",B.l);ppBSs("c",B.c);ppDraw();setTimeout(()=>{const e=document.querySelector(`[data-vs="${x.verse}"]`);if(e)e.scrollIntoView({block:"center"})},400)})}
+if(PP.tab=="solic"||PP.tab=="agentes")PP.tab="inicio";
+
+/* ---------- Aprovação em stories (estilo Tinder): direita aprova, esquerda pede ajuste ---------- */
+const PP_CSS_ST=`
+.pps{position:fixed;inset:0;background:#0a0a0a;z-index:9500;display:flex;flex-direction:column;color:#fff;touch-action:none}
+.pps-tp{padding:14px 18px 8px;display:flex;flex-direction:column;gap:10px;max-width:1000px;width:100%;margin:0 auto;box-sizing:border-box}
+.pps-br{display:flex;gap:4px}.pps-br i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.pps-br i.on{background:#fff}
+.pps-hd{display:flex;align-items:center;gap:12px}.pps-hd>div{flex:1;min-width:0}.pps-hd b{font-size:15px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pps-hd small{font-size:12.5px;color:#a3a3a3}
+.pps-hd button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}.pps-hd button:hover{background:#1f1f1f}
+.pps-st{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 18px;min-height:0}
+.pps-cd{position:relative;width:min(960px,100%);height:100%;max-height:calc(100dvh - 230px);border-radius:20px;overflow:hidden;background:#171717;display:flex;align-items:center;justify-content:center;transition:transform .25s ease,opacity .25s;will-change:transform;user-select:none}
+.pps-cd img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.pps-cd .vz{color:#a3a3a3;font-size:14px;text-align:center;padding:20px}
+.pps-tap{position:absolute;top:0;bottom:0;width:30%;z-index:2;background:none;border:0;cursor:pointer}.pps-tap.l{left:0}.pps-tap.r{right:0}
+.pps-stamp{position:absolute;top:22px;padding:8px 14px;border-radius:10px;font-size:16px;font-weight:700;letter-spacing:.04em;border:2px solid;opacity:0;z-index:3;transition:opacity .1s}
+.pps-stamp.ok{left:22px;color:#22c55e;border-color:#22c55e;transform:rotate(-8deg)}.pps-stamp.aj{right:22px;color:#f87171;border-color:#f87171;transform:rotate(8deg)}
+.pps-ac{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 18px calc(22px + env(safe-area-inset-bottom))}
+.pps-ac button{all:unset;cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .12s}.pps-ac button:active{transform:scale(.94)}
+.pps-ac .aj{width:64px;height:64px;background:#1f1f1f;color:#f87171;border:1px solid #333}.pps-ac .ok{width:76px;height:76px;background:#fff;color:#0a0a0a}.pps-ac .ob{width:52px;height:52px;background:#1f1f1f;color:#fff;border:1px solid #333}
+.pps-lb{display:flex;justify-content:space-between;max-width:420px;margin:0 auto;width:100%;font-size:11.5px;color:#737373;padding:0 20px;box-sizing:border-box}
+.pps-sh{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#0a0a0a;border-radius:22px 22px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));z-index:9;max-width:640px;margin:0 auto;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+.pps-sh h3{margin:0 0 4px;font-size:19px;font-weight:650;letter-spacing:-.02em}.pps-sh p{margin:0 0 14px;font-size:13px;color:#737373}
+.pps-sh textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;border:1px solid #e5e5e5;border-radius:12px;padding:12px;min-height:110px;outline:none;resize:vertical}
+.pps-sh textarea:focus{border-color:#2541d4;box-shadow:0 0 0 3px rgba(37,65,212,.12)}
+.pps-fim{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;flex:1;padding:20px}.pps-fim b{font-size:24px;font-weight:650;letter-spacing:-.03em}.pps-fim span{color:#a3a3a3;font-size:14px}
+@media (prefers-reduced-motion:reduce){.pps-cd{transition:none}}
+@media (max-width:960px){.pps-cd{height:auto;min-height:220px}.pps-cd img{width:100%;height:auto}.pps-st{padding:6px 12px}}
+`;
+{const st=document.createElement("style");st.id="ppCssSt";st.textContent=PP_CSS_ST;PP.cssSt=st}
+function ppStories(lista,iniId){if(PP.cssSt&&!PP.cssSt.isConnected)document.head.appendChild(PP.cssSt);
+ const L=(lista||ppTelasPend()).slice();if(!L.length)return toast("Nada esperando sua aprovação");
+ let i=Math.max(0,L.findIndex(t=>String(t.id)==String(iniId))),s=0,feitos={ok:0,aj:0};
+ const w=document.createElement("div");w.className="pps";w.setAttribute("role","dialog");w.setAttribute("aria-label","Aprovar telas");document.body.appendChild(w);
+ const fecha=()=>{ppDitarParar();document.removeEventListener("keydown",tec);w.remove();ppCarregar().then(()=>ppDraw(true))};
+ const img=t=>(t.fl||[]).filter(f=>/^image/.test(f.type||"")||/\.(png|jpe?g|webp|gif)$/i.test(f.name||""));
+ function desenha(){const t=L[i];if(!t){w.innerHTML=`<div class="pps-tp"><div class="pps-hd"><div></div><button id="psX" aria-label="Fechar">${ppI("x",22)}</button></div></div><div class="pps-fim">${ppIc("ok",22)}<b>Tudo revisado</b><span>${feitos.ok} aprovado(s) · ${feitos.aj} com ajuste pedido. A Comunicação já foi avisada.</span><button class="pp-b" style="background:#fff;color:#0a0a0a;margin-top:10px" id="psF">Voltar ao app</button></div>`;w.querySelector("#psX").onclick=fecha;w.querySelector("#psF").onclick=fecha;return}
+  const F=img(t),n=Math.max(1,F.length);s=Math.min(s,n-1);const outros=(t.fl||[]).filter(f=>!F.includes(f));
+  w.innerHTML=`<div class="pps-tp"><div class="pps-br">${Array.from({length:n},(_,k)=>`<i class="${k<=s?"on":""}"></i>`).join("")}</div>
+  <div class="pps-hd">${ppIc("tela",17).replace('class="pp-agi"','class="pp-agi" style="--c:#fff;--t:#262626"')}<div><b>${esc(t.tit||"Telas")}</b><small>${t.d?"Culto "+ppData(t.d)+" · ":""}tela ${s+1} de ${n} · ${i+1}/${L.length} para aprovar</small></div><button id="psX" aria-label="Fechar">${ppI("x",22)}</button></div></div>
+  <div class="pps-st"><div class="pps-cd" id="psC"><span class="pps-stamp ok">APROVAR</span><span class="pps-stamp aj">AJUSTE</span>
+  ${F.length?`<img src="${F[s].url}" alt="Tela ${s+1}">`:`<div class="vz">Sem imagem para mostrar.${outros.length?`<br><br>${outros.map(f=>`<a href="${f.url}" target="_blank" rel="noopener" style="color:#fff">Abrir ${esc(f.name||"arquivo")}</a>`).join("<br>")}`:""}</div>`}
+  ${n>1?'<button class="pps-tap l" id="psA" aria-label="Tela anterior"></button><button class="pps-tap r" id="psN" aria-label="Próxima tela"></button>':""}</div></div>
+  <div class="pps-ac"><button class="aj" id="psAj" aria-label="Pedir ajuste">${ppI("x",28)}</button><button class="ob" id="psOb" aria-label="Aprovar com observação">${ppI("solic",22)}</button><button class="ok" id="psOk" aria-label="Aprovar">${ppI("ok",32)}</button></div>
+  <div class="pps-lb"><span>arraste ← ajuste</span><span>observação</span><span>aprovar →</span></div>`;
+  w.querySelector("#psX").onclick=fecha;const a=w.querySelector("#psA"),nx=w.querySelector("#psN");
+  if(a)a.onclick=e=>{e.stopPropagation();if(s>0){s--;desenha()}};if(nx)nx.onclick=e=>{e.stopPropagation();if(s<n-1){s++;desenha()}};
+  w.querySelector("#psOk").onclick=()=>sai(1);w.querySelector("#psAj").onclick=()=>folha("aj");w.querySelector("#psOb").onclick=()=>folha("ob");arrasta(w.querySelector("#psC"))}
+ function arrasta(c){let x0=null,dx=0,id=null;const ok=c.querySelector(".pps-stamp.ok"),aj=c.querySelector(".pps-stamp.aj");
+  c.onpointerdown=e=>{if(e.target.closest(".pps-tap")&&Math.abs(dx)<4){}x0=e.clientX;dx=0;id=e.pointerId;c.setPointerCapture(id);c.style.transition="none"};
+  c.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;ok.style.opacity=Math.max(0,Math.min(1,dx/120));aj.style.opacity=Math.max(0,Math.min(1,-dx/120))};
+  c.onpointerup=c.onpointercancel=e=>{if(x0==null)return;x0=null;c.style.transition="";if(dx>120)return sai(1);if(dx<-120){c.style.transform="";aj.style.opacity=0;return folha("aj")}c.style.transform="";ok.style.opacity=aj.style.opacity=0;
+   if(Math.abs(dx)<6){const r=c.getBoundingClientRect(),px=e.clientX-r.left;const F=img(L[i]);if(F.length>1){if(px<r.width*.3&&s>0){s--;desenha()}else if(px>r.width*.7&&s<F.length-1){s++;desenha()}}}dx=0}}
+ async function resp(st,aj){const t=L[i];const {error}=await sb.rpc("pastor_tela_resp",{tok:TOKP,tid:String(t.id),st,aj:aj||""});if(error){toast(error.message);return false}t.st=st;t.aj=aj||"";return true}
+ async function sai(ok,aj){const c=w.querySelector("#psC");if(c){c.style.transform=`translateX(${ok?"120%":"-120%"}) rotate(${ok?12:-12}deg)`;c.style.opacity=0}
+  const r=await resp(ok?"aprovado":"ajuste",aj);if(!r){desenha();return}ok?feitos.ok++:feitos.aj++;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}setTimeout(()=>{i++;s=0;desenha()},220)}
+ function folha(tipo){const aj=tipo=="aj",F=img(L[i]);const sh=document.createElement("div");sh.className="pps-sh";
+  sh.innerHTML=`<h3>${aj?"O que precisa mudar?":"Aprovar com observação"}</h3><p>${aj?`Escreva ou fale. ${F.length>1?`A tela ${s+1} já vai marcada.`:""}`:"A observação vai junto com a aprovação para a Comunicação."}</p>
+  ${aj?`<div class="pp-chs" style="margin-bottom:10px">${["Trocar versão do versículo","Corrigir texto","Mudar a ordem","Letra maior","Tirar esta tela"].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("")}</div>`:""}
+  <textarea id="psT" placeholder="${aj?"Ex.: na tela 4, usar a NAA e tirar o subtítulo":"Ex.: ficou ótimo, só confirmar a data no rodapé"}"></textarea>
+  <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;flex-wrap:wrap"><button class="pp-b sec" id="psM">${ppI("mic",16)}Falar ${aj?"o ajuste":"a observação"}</button><div style="display:flex;gap:8px"><button class="pp-b gh" id="psV">Voltar</button><button class="pp-b pri" id="psE" ${aj?'style="background:#dc2626"':""}>${aj?"Pedir ajuste":"Aprovar"}</button></div></div>`;
+  w.appendChild(sh);const ta=sh.querySelector("#psT");setTimeout(()=>ta.focus(),50);
+  sh.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{ta.value=(ta.value?ta.value.replace(/\s*$/,"; "):"")+b.dataset.q;b.classList.add("on")});
+  sh.querySelector("#psM").onclick=()=>ppDitar(sh.querySelector("#psM"),t=>{ta.value=(ta.value?ta.value.replace(/\s*$/," "):"")+t});
+  sh.querySelector("#psV").onclick=()=>{ppDitarParar();sh.remove()};
+  sh.querySelector("#psE").onclick=()=>{let v=ta.value.trim();if(aj&&!v)return toast("Diga o que precisa mudar");ppDitarParar();if(aj&&F.length>1&&!/tela\s*\d/i.test(v))v=`Tela ${s+1}: `+v;sh.remove();sai(!aj,v)}}
+ function tec(e){if(w.querySelector(".pps-sh"))return;if(e.key=="Escape")fecha();if(e.key=="ArrowRight"){const F=img(L[i]||{});if(s<F.length-1){s++;desenha()}else sai(1)}if(e.key=="ArrowLeft"){if(s>0){s--;desenha()}else folha("aj")}}
+ document.addEventListener("keydown",tec);desenha()}
+ppTela=function(t){if(!t)return;if((t.st||"aprovacao")=="aprovacao")return ppStories(ppTelasPend(),t.id);ppStories([t])};
+{const _ac2=ppAcao;ppAcao=function(a){if(a&&a[1]=="#telas")return ppStories();return _ac2(a)}}
+
+/* Pedido por áudio: novo pedido ou ajuste em algo já feito */
+ppAudio=function(pre){const ok=!!(window.SpeechRecognition||window.webkitSpeechRecognition);let tipo=pre&&pre.ajuste?"aj":"novo";
+ ppModal(`<div class="pp-mh"><div><div class="pp-ey">Pedido por áudio</div><h2>Fale o que você precisa</h2></div><button class="pp-x" data-x aria-label="Fechar">${ppI("x")}</button></div>
+ <div class="pp-mb"><div class="pp-tb" id="auK"><button class="${tipo=="novo"?"on":""}" data-k="novo">Novo pedido</button><button class="${tipo=="aj"?"on":""}" data-k="aj">Ajuste em algo pronto</button></div>
+ ${ok?`<div class="pp-rcb"><button class="pp-b pri" id="auB">${ppI("mic",16)}Começar a falar</button><span id="auS">Diga o que é, para quando e os detalhes. O texto aparece abaixo e você pode corrigir antes de enviar.</span></div>`:`<div class="pp-prz cur">Este navegador não transcreve voz. Use o Chrome ou o Safari atualizado, ou digite abaixo.</div>`}
+ <label class="pp-f" id="auPw" ${tipo=="aj"?"":"hidden"}><span>Qual peça precisa de ajuste?</span><select id="auP"><option value="">Escolha ou diga no áudio</option>${ppMeusPedidos().filter(p=>!/suporte/i.test(String(p.f||""))).map(p=>`<option>${esc(p.t||"")}</option>`).join("")}</select></label>
+ <label class="pp-f"><span>Resumo em uma linha</span><input id="auT" placeholder="Ex.: Arte para o culto de Ano Novo"></label>
+ <label class="pp-f"><span>O que você falou</span><textarea id="auX" rows="6" placeholder="A transcrição aparece aqui"></textarea></label>
+ <label class="pp-f"><span>Para quando?</span><input type="date" id="auD"></label></div>
+ <div class="pp-mf"><button class="pp-b pri" id="auOk">Enviar</button></div>`,"",md=>{
+  md.querySelectorAll("#auK button").forEach(b=>b.onclick=()=>{tipo=b.dataset.k;md.querySelectorAll("#auK button").forEach(z=>z.classList.toggle("on",z==b));md.querySelector("#auPw").hidden=tipo!="aj";md.querySelector("#auT").placeholder=tipo=="aj"?"Ex.: Mudar a data na arte do Natal":"Ex.: Arte para o culto de Ano Novo"});
+  const x=md.querySelector("#auX"),b=md.querySelector("#auB");if(b)b.onclick=()=>ppDitar(b,t=>{x.value=(x.value?x.value.replace(/\s*$/," "):"")+t;const ti=md.querySelector("#auT");if(!ti.value)ti.value=t.split(/[.,;]/)[0].slice(0,70)},md.querySelector("#auS"));
+  md.querySelector("#auOk").onclick=()=>{const t=md.querySelector("#auT").value.trim()||x.value.trim().slice(0,70),pc=md.querySelector("#auP").value;if(!x.value.trim()&&!t)return toast("Fale ou escreva o pedido");
+   ppEnviar(tipo=="aj"?{t:"Ajuste · "+(pc||t),f:"Ajuste",d:md.querySelector("#auD").value,brief:`Ajuste pedido pelo pastor${pc?" na peça: "+pc:""}\n\n${x.value.trim()}`}:{t:"Por áudio · "+t,f:"Outro",d:md.querySelector("#auD").value,brief:"Pedido ditado pelo pastor:\n"+x.value.trim()},md.querySelector("#auOk"))}})};
 
 if(TOKP)pastorApp2();else if(new URLSearchParams(location.search).has("pastores"))pastoresEntrar();else if(TOKM)membrosApp();else if(TOKV)voluntarioPublico();else if(TOKK)checkinPublico();else if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
